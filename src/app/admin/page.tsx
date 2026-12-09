@@ -30,10 +30,6 @@ export default function AdminPage() {
     const router = useRouter();
     const supabase = createClient();
 
-    useEffect(() => {
-        checkAdminAndLoadData();
-    }, []);
-
     const checkAdminAndLoadData = async () => {
         const { data: { user } } = await supabase.auth.getUser();
 
@@ -66,6 +62,11 @@ export default function AdminPage() {
 
         setLoading(false);
     };
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        checkAdminAndLoadData();
+    }, []);
 
     if (loading) {
         return (

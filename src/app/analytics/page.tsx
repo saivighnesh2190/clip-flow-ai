@@ -47,18 +47,6 @@ export default function AnalyticsPage() {
     const router = useRouter();
     const supabase = createClient();
 
-    useEffect(() => {
-        const checkAuth = async () => {
-            const { data: { user } } = await supabase.auth.getUser();
-            if (!user) {
-                router.push("/login");
-                return;
-            }
-            loadData();
-        };
-        checkAuth();
-    }, [supabase.auth, router, timeRange]);
-
     const loadData = async () => {
         setLoading(true);
 
@@ -90,6 +78,18 @@ export default function AnalyticsPage() {
         setPlatformStats(newPlatformStats);
         setLoading(false);
     };
+
+    useEffect(() => {
+        const checkAuth = async () => {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) {
+                router.push("/login");
+                return;
+            }
+            loadData();
+        };
+        checkAuth();
+    }, [supabase.auth, router, timeRange]);
 
     const handleCreateGoal = async () => {
         const goal = await createGoal({

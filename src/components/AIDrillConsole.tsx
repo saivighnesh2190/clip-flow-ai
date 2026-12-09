@@ -39,7 +39,7 @@ interface HintTier {
     description: string;
     content: string;
     unlocked: boolean;
-    icon: any;
+    icon: React.ElementType;
 }
 
 export default function AIDrillConsole({ stats, initialTopic }: AIDrillConsoleProps) {

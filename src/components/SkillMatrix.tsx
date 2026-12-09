@@ -40,7 +40,7 @@ interface DomainSkill {
     id: string;
     name: string;
     category: string;
-    icon: any;
+    icon: React.ElementType;
     accentColor: string;
     badgeColor: string;
     cfTags: string[];
