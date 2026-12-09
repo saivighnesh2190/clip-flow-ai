@@ -121,7 +121,7 @@ export default function PlatformConnection({
                                     <h3 className="font-semibold text-sm text-foreground tracking-tight flex items-center gap-2">
                                         <span>{platform.name}</span>
                                         <span className="font-mono text-[10px] text-muted-foreground uppercase">
-                                            // Cartridge
+                                            {'// Cartridge'}
                                         </span>
                                     </h3>
                                     <p className="text-[11px] text-muted-foreground">
