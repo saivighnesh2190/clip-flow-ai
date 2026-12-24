@@ -64,18 +64,17 @@ export default function AnalyticsPage() {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme !== "light";
 
-  const chartGridColor = isDark
-    ? "rgba(255,255,255,0.08)"
-    : "rgba(17,19,24,0.08)";
-  const chartAxisColor = isDark ? "#949ba8" : "#555c68";
+  const chartGridColor = isDark ? "#20242d" : "#d4cdc0";
+  const chartAxisColor = isDark ? "#8f96a4" : "#59544b";
+  const mintColor = isDark ? "#34d399" : "#047857";
+  const amberColor = isDark ? "#fbbf24" : "#b45309";
   const tooltipStyle = {
-    backgroundColor: isDark ? "#191c22" : "#ffffff",
-    border: isDark
-      ? "1px solid rgba(255,255,255,0.12)"
-      : "1px solid rgba(17,19,24,0.12)",
-    borderRadius: "10px",
-    color: isDark ? "#f2f4f7" : "#111318",
-    fontSize: "12px",
+    backgroundColor: isDark ? "#0e1015" : "#fbfaf6",
+    border: isDark ? "1px solid #323846" : "1px solid #b4ab9a",
+    borderRadius: "4px",
+    color: isDark ? "#f2f0ea" : "#141310",
+    fontSize: "11px",
+    fontFamily: "var(--font-mono)",
   };
 
   const loadData = useCallback(async () => {
@@ -277,16 +276,16 @@ export default function AnalyticsPage() {
                     <Bar
                       dataKey="leetcode"
                       stackId="a"
-                      fill="#f59e0b"
+                      fill={amberColor}
                       name="LeetCode"
                       radius={[0, 0, 0, 0]}
                     />
                     <Bar
                       dataKey="codeforces"
                       stackId="a"
-                      fill="#2f95ff"
+                      fill={mintColor}
                       name="Codeforces"
-                      radius={[4, 4, 0, 0]}
+                      radius={[2, 2, 0, 0]}
                     />
                   </BarChart>
                 </ResponsiveContainer>
@@ -322,9 +321,9 @@ export default function AnalyticsPage() {
                     <Line
                       type="monotone"
                       dataKey="rating"
-                      stroke="#2f95ff"
+                      stroke={mintColor}
                       strokeWidth={2}
-                      dot={{ fill: "#2f95ff", r: 3 }}
+                      dot={{ fill: mintColor, r: 3 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>

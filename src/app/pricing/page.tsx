@@ -3,235 +3,206 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Check, Minus, Info, ArrowRight } from "lucide-react";
+import { Check, Minus, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Pricing — ClipFlow",
   description:
-    "ClipFlow is currently free to use. Paid tiers are planned and not yet available.",
+    "ClipFlow is free to use today. Paid tiers describe planned roadmap options only.",
 };
 
 const plans = [
   {
+    code: "T01",
     name: "Free",
     price: "$0",
     priceInr: "₹0",
-    period: "forever",
-    description: "Everything currently built into ClipFlow.",
+    period: "FOREVER",
+    badge: "ACTIVE",
+    active: true,
+    description: "Every feature shipped in ClipFlow today.",
     features: [
-      "LeetCode & Codeforces tracking",
-      "Unified workspace & skill matrix",
-      "Gemini insights with your own API key",
-      "Daily analytics & streak history",
-      "Goals & progress tracking",
+      "LeetCode & Codeforces live sync",
+      "Unified Console & 6-domain Skill Matrix",
+      "Gemini diagnostics (bring your own key)",
+      "Goals, streaks & daily snapshots",
     ],
-    notIncluded: [
-      "Hosted AI quota",
-      "Exportable cohort reports",
-      "Team leaderboards",
-    ],
+    excluded: ["Managed AI quota", "Club leaderboards", "CSV/PDF exports"],
     cta: "Open Workspace",
     href: "/dashboard",
-    badge: "Current Plan",
-    highlighted: true,
   },
   {
+    code: "T02",
     name: "Pro",
     price: "$5",
-    priceInr: "₹415",
-    period: "/month",
-    description: "Planned tier for heavy individual practice.",
+    priceInr: "₹415/mo",
+    period: "PLANNED / MO",
+    badge: "ROADMAP",
+    active: false,
+    description: "Planned tier for heavy individual prep.",
     features: [
       "Everything in Free",
       "Managed AI message quota",
       "1-year analytics retention",
-      "CSV & PDF progress exports",
-      "Priority issue triage",
+      "CSV & PDF exports",
     ],
-    notIncluded: ["Team features"],
-    cta: "Preview Roadmap",
+    excluded: ["Team controls"],
+    cta: "Preview Tier",
     href: "/checkout?plan=pro",
-    badge: "Planned",
-    highlighted: false,
   },
   {
+    code: "T03",
     name: "Team",
     price: "$15",
-    priceInr: "₹1,245",
-    period: "/month",
+    priceInr: "₹1,245/mo",
+    period: "PLANNED / MO",
+    badge: "ROADMAP",
+    active: false,
     description: "Planned tier for coding clubs & cohorts.",
     features: [
       "Everything in Pro",
       "Up to 5 team members",
       "Shared goals & streaks",
       "Club leaderboard views",
-      "Admin controls",
     ],
-    notIncluded: [],
-    cta: "Preview Roadmap",
+    excluded: [],
+    cta: "Preview Tier",
     href: "/checkout?plan=team",
-    badge: "Planned",
-    highlighted: false,
   },
 ];
 
-const faqItems = [
+const faqs = [
   {
-    question: "Is anything paid right now?",
-    answer:
-      "No. Every feature currently built into ClipFlow is free. The Pro and Team columns describe planned tiers if billing is added later.",
+    q: "Is anything paid right now?",
+    a: "No. Everything built today is free and MIT-licensed. Pro and Team are roadmap descriptions only.",
   },
   {
-    question: "How do AI features work without billing?",
-    answer:
-      "You bring your own free Gemini API key in Profile. Requests go through your quota, keeping hosting costs zero.",
+    q: "How does AI work without billing?",
+    a: "Add your free Gemini API key inside Profile. Usage draws from your personal Google AI quota.",
   },
   {
-    question: "What payment methods do you accept?",
-    answer:
-      "None yet. No payment gateway is connected, so the checkout route is a non-functional preview.",
+    q: "Can I be charged on checkout?",
+    a: "No payment gateway is connected. The checkout route is a disabled preview.",
   },
   {
-    question: "Will core tracking stay free?",
-    answer:
-      "Yes. Core progress tracking, analytics, and the open-source codebase are intended to remain free.",
+    q: "Will core tracking stay free?",
+    a: "Yes. Core syncing, Skill Matrix, and analytics are designed to remain free.",
   },
 ];
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen apple-canvas-ambient text-foreground">
+    <main className="min-h-screen terminal-canvas text-foreground">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-28 pb-12 md:pt-36 md:pb-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
-            Pricing
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] text-foreground mb-5">
-            Simple, transparent pricing.
-          </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            ClipFlow is free to use today. Pro and Team tiers below outline the
-            planned roadmap—no payment gateway is connected.
-          </p>
+      <section className="pt-[108px] pb-14 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="index-label mb-3">PRICING // TRANSPARENT SPEC</p>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.04em] text-foreground leading-[1.03] mb-4">
+              Free today.
+              <br />
+              No card required<span className="text-mint">.</span>
+            </h1>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Every shipped feature is free and open source. Pro and Team outline
+              potential future tiers—no billing is integrated.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Cards */}
-      <section className="pb-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {plans.map((plan) => (
+      <section className="py-14 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bento-frame rounded-lg overflow-hidden grid-cols-1 md:grid-cols-3">
+            {plans.map((p) => (
               <div
-                key={plan.name}
-                className={`surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${
-                  plan.highlighted
-                    ? "border-primary/45 ring-1 ring-primary/15"
-                    : ""
-                }`}
+                key={p.name}
+                className="bento-cell p-7 flex flex-col justify-between gap-8"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <h2 className="text-lg font-semibold text-foreground tracking-tight">
-                      {plan.name}
-                    </h2>
+                  <div className="flex items-center justify-between mb-6 font-mono text-[10px]">
+                    <span className="text-muted-foreground">
+                      {p.code} // {p.name.toUpperCase()}
+                    </span>
                     <span
-                      className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
-                        plan.highlighted
-                          ? "bg-primary/10 text-primary border-primary/25"
-                          : "bg-secondary text-muted-foreground border-border"
+                      className={`px-2 py-0.5 rounded-[3px] font-semibold ${
+                        p.active
+                          ? "bg-mint-soft text-mint"
+                          : "border border-border text-muted-foreground"
                       }`}
                     >
-                      {plan.badge}
+                      {p.badge}
                     </span>
                   </div>
 
-                  <div className="flex items-baseline gap-1.5 tabular-nums">
-                    <span className="text-4xl font-semibold tracking-tight text-foreground">
-                      {plan.price}
+                  <div className="flex items-baseline gap-2 tabular-nums">
+                    <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                      {p.price}
                     </span>
-                    <span className="text-xs font-mono text-muted-foreground">
-                      {plan.period}
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      {p.period}
                     </span>
                   </div>
-                  <p className="text-xs font-mono text-muted-foreground mt-1 tabular-nums">
-                    {plan.priceInr}
-                    {plan.period !== "forever" ? "/mo" : ""}
+                  <p className="font-mono text-[11px] text-muted-foreground mt-1 tabular-nums">
+                    {p.priceInr}
                   </p>
                   <p className="text-sm text-muted-foreground mt-3 mb-6">
-                    {plan.description}
+                    {p.description}
                   </p>
 
-                  <ul className="space-y-2.5 pt-5 border-t border-border/70">
-                    {plan.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-center gap-2.5 text-sm text-foreground"
-                      >
-                        <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                        <span>{feature}</span>
+                  <ul className="space-y-2.5 pt-5 border-t border-border text-sm">
+                    {p.features.map((f) => (
+                      <li key={f} className="flex items-center gap-2.5 text-foreground">
+                        <Check className="w-4 h-4 text-mint shrink-0" />
+                        <span>{f}</span>
                       </li>
                     ))}
-                    {plan.notIncluded.map((feature) => (
+                    {p.excluded.map((f) => (
                       <li
-                        key={feature}
-                        className="flex items-center gap-2.5 text-sm text-muted-foreground/60"
+                        key={f}
+                        className="flex items-center gap-2.5 text-muted-foreground/60"
                       >
-                        <Minus className="w-4 h-4 text-muted-foreground/40 shrink-0" />
-                        <span>{feature}</span>
+                        <Minus className="w-4 h-4 shrink-0" />
+                        <span>{f}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="pt-8">
-                  <Button
-                    className={`w-full h-10 rounded-full text-sm font-medium ${
-                      plan.highlighted
-                        ? "apple-button-prominent"
-                        : "apple-glass-pill"
-                    }`}
-                    variant={plan.highlighted ? "default" : "outline"}
-                    asChild
-                  >
-                    <Link
-                      href={plan.href}
-                      className="flex items-center justify-center gap-2"
-                    >
-                      {plan.cta}
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </Button>
-                </div>
+                <Button
+                  variant={p.active ? "mint" : "outline"}
+                  size="lg"
+                  className="w-full"
+                  asChild
+                >
+                  <Link href={p.href}>
+                    {p.cta}
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                </Button>
               </div>
             ))}
-          </div>
-
-          <div className="mt-10 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <Info className="w-4 h-4 text-primary shrink-0" />
-            <span>
-              Billing is not live. Paid tiers are shown for roadmap clarity only.
-            </span>
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-20 border-t border-border/60 bg-secondary/20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-center mb-10">
-            Pricing FAQ
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {faqItems.map((item) => (
-              <div key={item.question} className="surface-card rounded-2xl p-6">
-                <h3 className="font-semibold text-sm text-foreground mb-2">
-                  {item.question}
-                </h3>
+      <section className="py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="index-label mb-3">NOTES // BILLING FAQ</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-border divide-y md:divide-y-0 divide-border">
+            {faqs.map((item, i) => (
+              <div
+                key={item.q}
+                className={`py-6 ${i % 2 === 1 ? "md:pl-8 md:border-l border-border" : "md:pr-8"} ${
+                  i >= 2 ? "md:border-t border-border" : ""
+                }`}
+              >
+                <h2 className="font-display font-semibold text-base text-foreground mb-2">
+                  {item.q}
+                </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  {item.answer}
+                  {item.a}
                 </p>
               </div>
             ))}

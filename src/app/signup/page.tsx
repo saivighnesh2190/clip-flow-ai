@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/BrandMark";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, ArrowUpRight } from "lucide-react";
 
 export default function SignupPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -66,19 +66,17 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <main className="min-h-screen flex items-center justify-center p-4 apple-canvas-ambient text-foreground">
-        <div className="w-full max-w-md p-8 surface-elevated rounded-2xl text-center">
-          <div className="w-12 h-12 mx-auto rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-4">
-            <CheckCircle2 className="w-6 h-6 text-emerald-500" />
-          </div>
-          <h2 className="text-xl font-semibold text-foreground mb-2">
-            Check your email
-          </h2>
-          <p className="text-muted-foreground text-sm mb-6 leading-relaxed">
-            We sent a confirmation link to{" "}
+      <main className="min-h-screen terminal-canvas flex items-center justify-center p-4">
+        <div className="panel crosshair-corner rounded-md p-8 max-w-md w-full text-center space-y-4">
+          <CheckCircle2 className="w-8 h-8 text-mint mx-auto" />
+          <h1 className="font-display text-2xl font-bold text-foreground">
+            Confirm your email
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Sent a confirmation link to{" "}
             <strong className="text-foreground">{formData.email}</strong>.
           </p>
-          <Button asChild variant="outline" className="rounded-full apple-glass-pill text-xs">
+          <Button variant="outline" size="sm" asChild>
             <Link href="/login">Back to Sign in</Link>
           </Button>
         </div>
@@ -87,81 +85,80 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-4 py-8 apple-canvas-ambient text-foreground">
-      <div className="w-full max-w-md">
-        <Link
-          href="/"
-          className="flex items-center justify-center gap-2.5 mb-5 group"
-        >
-          <BrandMark size="md" className="transition-transform group-hover:scale-105" />
-          <span className="text-lg font-semibold tracking-tight text-foreground">
+    <main className="min-h-screen terminal-canvas text-foreground grid grid-cols-1 lg:grid-cols-12">
+      <div className="hidden lg:flex lg:col-span-6 border-r border-border p-12 flex-col justify-between bg-surface-1 relative overflow-hidden">
+        <div className="absolute inset-0 hero-rule-grid pointer-events-none" />
+        <Link href="/" className="relative z-10 inline-flex items-center gap-2.5 w-fit">
+          <BrandMark />
+          <span className="font-display text-base font-bold tracking-tight">
             ClipFlow
           </span>
         </Link>
 
-        <div className="p-6 sm:p-7 surface-elevated rounded-2xl">
-          <div className="text-center mb-5">
-            <h1 className="text-xl font-semibold tracking-tight text-foreground mb-1">
-              Create your account
+        <div className="relative z-10 space-y-5 max-w-md">
+          <p className="index-label">ONBOARD // FREE ACCOUNT</p>
+          <h2 className="font-display text-4xl font-bold tracking-[-0.035em] leading-[1.04]">
+            Save daily snapshots, goals, and encrypted API keys<span className="text-mint">.</span>
+          </h2>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            No passwords requested for LeetCode or Codeforces—only public
+            handles.
+          </p>
+          <Button variant="outline" size="sm" asChild>
+            <Link href="/dashboard">
+              Try Without Account
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </Button>
+        </div>
+
+        <p className="relative z-10 font-mono text-[11px] text-muted-foreground">
+          MIT LICENSED • FREE &amp; OPEN SOURCE
+        </p>
+      </div>
+
+      <div className="lg:col-span-6 flex items-center justify-center p-6 sm:p-10">
+        <div className="w-full max-w-sm space-y-5">
+          <Link href="/" className="lg:hidden inline-flex items-center gap-2.5 mb-2">
+            <BrandMark />
+            <span className="font-display text-base font-bold tracking-tight">
+              ClipFlow
+            </span>
+          </Link>
+
+          <div>
+            <p className="index-label mb-2">SESSION // REGISTER</p>
+            <h1 className="font-display text-3xl font-bold tracking-[-0.03em] text-foreground">
+              Create account
             </h1>
-            <p className="text-muted-foreground text-xs">
-              Start tracking LeetCode &amp; Codeforces progress for free
-            </p>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs">
+            <div className="p-3 rounded-[4px] bg-rose-soft border border-[var(--signal-rose)]/30 text-rose-signal font-mono text-xs">
               {error}
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-2 mb-4">
-            <Button
-              variant="outline"
-              className="w-full h-9 rounded-full apple-glass-pill text-xs font-medium"
-              type="button"
-              onClick={handleGoogleSignup}
-            >
-              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
-                <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-              </svg>
+          <div className="grid grid-cols-2 gap-2.5">
+            <Button variant="outline" type="button" onClick={handleGoogleSignup}>
               Google
             </Button>
-            <Button
-              variant="outline"
-              className="w-full h-9 rounded-full apple-glass-pill text-xs font-medium"
-              type="button"
-              onClick={handleGithubSignup}
-            >
-              <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-              </svg>
+            <Button variant="outline" type="button" onClick={handleGithubSignup}>
               GitHub
             </Button>
           </div>
 
-          <div className="relative mb-4">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-border" />
-            </div>
-            <div className="relative flex justify-center text-[10px] uppercase tracking-wider">
-              <span className="bg-card px-2.5 text-muted-foreground">
-                Or with email
-              </span>
-            </div>
+          <div className="flex items-center gap-3 font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+            <span className="flex-1 h-px bg-border" />
+            <span>or email</span>
+            <span className="flex-1 h-px bg-border" />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label
-                  htmlFor="firstName"
-                  className="block text-xs font-medium text-foreground mb-1"
-                >
-                  First name
+                <label htmlFor="firstName" className="index-label block mb-1.5">
+                  First
                 </label>
                 <input
                   type="text"
@@ -171,16 +168,13 @@ export default function SignupPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, firstName: e.target.value })
                   }
-                  className="w-full h-9 px-3 rounded-xl surface-input text-sm"
+                  className="w-full h-9 px-3 rounded-[4px] field-input font-mono text-xs"
                   placeholder="Aarav"
                 />
               </div>
               <div>
-                <label
-                  htmlFor="lastName"
-                  className="block text-xs font-medium text-foreground mb-1"
-                >
-                  Last name
+                <label htmlFor="lastName" className="index-label block mb-1.5">
+                  Last
                 </label>
                 <input
                   type="text"
@@ -190,16 +184,13 @@ export default function SignupPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, lastName: e.target.value })
                   }
-                  className="w-full h-9 px-3 rounded-xl surface-input text-sm"
+                  className="w-full h-9 px-3 rounded-[4px] field-input font-mono text-xs"
                   placeholder="Sharma"
                 />
               </div>
             </div>
             <div>
-              <label
-                htmlFor="email"
-                className="block text-xs font-medium text-foreground mb-1"
-              >
+              <label htmlFor="email" className="index-label block mb-1.5">
                 Email
               </label>
               <input
@@ -210,15 +201,12 @@ export default function SignupPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="w-full h-9 px-3 rounded-xl surface-input text-sm"
+                className="w-full h-9 px-3 rounded-[4px] field-input font-mono text-xs"
                 placeholder="you@example.com"
               />
             </div>
             <div>
-              <label
-                htmlFor="password"
-                className="block text-xs font-medium text-foreground mb-1"
-              >
+              <label htmlFor="password" className="index-label block mb-1.5">
                 Password
               </label>
               <input
@@ -230,55 +218,41 @@ export default function SignupPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, password: e.target.value })
                 }
-                className="w-full h-9 px-3 rounded-xl surface-input text-sm"
-                placeholder="At least 8 characters"
+                className="w-full h-9 px-3 rounded-[4px] field-input font-mono text-xs"
+                placeholder="min 8 chars"
               />
             </div>
-
-            <div className="flex items-start gap-2 pt-1">
+            <label className="flex items-start gap-2 pt-1 text-xs text-muted-foreground cursor-pointer">
               <input
                 type="checkbox"
-                id="terms"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
-                className="mt-0.5 rounded accent-primary"
+                className="mt-0.5 accent-[var(--signal-mint)]"
                 required
               />
-              <label htmlFor="terms" className="text-xs text-muted-foreground">
-                I acknowledge ClipFlow is an open-source student project.
-              </label>
-            </div>
-
+              <span>I acknowledge ClipFlow is an open-source student project.</span>
+            </label>
             <Button
               type="submit"
+              variant="mint"
               size="lg"
-              className="w-full h-10 rounded-full apple-button-prominent font-medium text-sm mt-1"
+              className="w-full"
               disabled={isLoading || !agreed}
             >
               {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-              {isLoading ? "Creating account..." : "Create account"}
+              {isLoading ? "Creating..." : "Create Account"}
             </Button>
           </form>
 
-          <p className="text-center text-xs text-muted-foreground mt-4">
-            Already have an account?{" "}
-            <Link
-              href="/login"
-              className="text-primary font-medium hover:underline"
-            >
-              Sign in
+          <div className="flex items-center justify-between pt-2 border-t border-border font-mono text-[11px] text-muted-foreground">
+            <Link href="/" className="hover:text-foreground transition-colors">
+              ← Home
             </Link>
-          </p>
+            <Link href="/login" className="text-mint hover:underline">
+              Sign in →
+            </Link>
+          </div>
         </div>
-
-        <p className="text-center mt-4">
-          <Link
-            href="/"
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to home
-          </Link>
-        </p>
       </div>
     </main>
   );

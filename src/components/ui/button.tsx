@@ -1,34 +1,33 @@
-import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
-import { cva, type VariantProps } from "class-variance-authority"
-
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-all duration-150 active:translate-y-[0.5px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all duration-150 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/60 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "apple-button-prominent",
-        apple: "apple-button-prominent",
-        glass: "apple-glass-pill text-foreground",
+        default: "btn-ink",
+        mint: "btn-mint font-semibold",
+        apple: "btn-ink",
+        glass: "btn-outline-hairline",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 shadow-sm border border-white/20 active:translate-y-[1px]",
-        outline:
-          "apple-glass-pill text-foreground hover:bg-secondary",
+          "bg-destructive text-white hover:opacity-90 border border-destructive",
+        outline: "btn-outline-hairline",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "bg-secondary text-secondary-foreground border border-border hover:bg-accent",
         ghost:
-          "hover:bg-accent text-muted-foreground hover:text-foreground",
+          "hover:bg-secondary text-muted-foreground hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 py-2 has-[>svg]:px-3",
-        sm: "h-8 rounded-full gap-1.5 px-3 has-[>svg]:px-2.5 text-xs",
-        lg: "h-11 rounded-full px-6 has-[>svg]:px-4 text-base",
-        icon: "size-9 rounded-full",
-        "icon-sm": "size-8 rounded-full",
-        "icon-lg": "size-10 rounded-full",
+        default: "h-9 px-4 py-2 text-xs font-mono uppercase tracking-wider",
+        sm: "h-8 px-3 text-[11px] font-mono uppercase tracking-wider",
+        lg: "h-11 px-6 text-xs font-mono uppercase tracking-wider",
+        icon: "size-8",
+        "icon-sm": "size-7",
+        "icon-lg": "size-10",
       },
     },
     defaultVariants: {
@@ -36,7 +35,7 @@ const buttonVariants = cva(
       size: "default",
     },
   }
-)
+);
 
 function Button({
   className,
@@ -46,9 +45,9 @@ function Button({
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
+    asChild?: boolean;
   }) {
-  const Comp = asChild ? Slot : "button"
+  const Comp = asChild ? Slot : "button";
 
   return (
     <Comp
@@ -58,7 +57,7 @@ function Button({
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
-  )
+  );
 }
 
-export { Button, buttonVariants }
+export { Button, buttonVariants };

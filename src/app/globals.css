@@ -6,145 +6,133 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-geist), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-  /* Core Brand & Telemetry Tokens */
-  --color-brand: var(--primary);
-  --color-jade: #10b981;
-  --color-amber: #f59e0b;
-  --color-rose: #f43f5e;
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-signal-mint: var(--signal-mint);
+  --color-signal-amber: var(--signal-amber);
+  --color-signal-rose: var(--signal-rose);
+  --color-line-strong: var(--line-strong);
+
+  --color-chart-1: var(--signal-mint);
+  --color-chart-2: var(--signal-amber);
+  --color-chart-3: var(--signal-rose);
+  --color-chart-4: var(--foreground);
+  --color-chart-5: var(--muted-foreground);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
 }
 
+/* ── Warm Archival Paper (Light Mode) ──────────────────────────── */
 :root {
-  --radius: 0.875rem;
-  --background: #f6f7f9;
-  --foreground: #111318;
-  --surface-1: #ffffff;
-  --surface-2: #f1f3f6;
-  --surface-3: #e8ebf0;
-  --surface-dock: rgba(255, 255, 255, 0.96);
-  --surface-border: rgba(17, 19, 24, 0.08);
-  --surface-border-strong: rgba(17, 19, 24, 0.14);
-  --surface-highlight: rgba(255, 255, 255, 0.95);
-  --surface-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -10px rgba(15, 23, 42, 0.08);
-  --surface-shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.06), 0 16px 32px -12px rgba(15, 23, 42, 0.12);
-  --surface-shadow-elevated: 0 4px 14px rgba(15, 23, 42, 0.06), 0 24px 56px -18px rgba(15, 23, 42, 0.14);
+  --radius: 6px;
+  --background: #f2efe7;
+  --foreground: #141310;
 
-  --card: #ffffff;
-  --card-foreground: #111318;
-  --popover: #ffffff;
-  --popover-foreground: #111318;
-  --primary: #0066cc;
-  --primary-foreground: #ffffff;
-  --secondary: #f0f2f5;
-  --secondary-foreground: #111318;
-  --muted: #eceff3;
-  --muted-foreground: #555c68;
-  --accent: #e9edf2;
-  --accent-foreground: #111318;
-  --destructive: #dc2626;
-  --border: rgba(17, 19, 24, 0.09);
-  --input: rgba(17, 19, 24, 0.12);
-  --ring: #0066cc;
-  --chart-1: #0066cc;
-  --chart-2: #10b981;
-  --chart-3: #d97706;
-  --chart-4: #e11d48;
-  --chart-5: #0ea5e9;
-  --sidebar: #f2f4f7;
-  --sidebar-foreground: #111318;
-  --sidebar-primary: #0066cc;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgba(17, 19, 24, 0.05);
-  --sidebar-accent-foreground: #111318;
-  --sidebar-border: rgba(17, 19, 24, 0.09);
-  --sidebar-ring: #0066cc;
+  --surface-1: #fbfaf6;
+  --surface-2: #e9e4d8;
+  --surface-3: #ded7c7;
+  --surface-bar: #f2efe7;
+
+  --border: #d4cdc0;
+  --line-strong: #b4ab9a;
+  --input: #c6beb0;
+
+  --card: #fbfaf6;
+  --card-foreground: #141310;
+  --popover: #fbfaf6;
+  --popover-foreground: #141310;
+
+  --primary: #047857;
+  --primary-foreground: #fbfaf6;
+  --secondary: #e9e4d8;
+  --secondary-foreground: #141310;
+  --muted: #e9e4d8;
+  --muted-foreground: #59544b;
+  --accent: #e1dbc9;
+  --accent-foreground: #141310;
+  --destructive: #be123c;
+  --ring: #047857;
+
+  --signal-mint: #047857;
+  --signal-mint-soft: rgba(4, 120, 87, 0.1);
+  --signal-amber: #b45309;
+  --signal-amber-soft: rgba(180, 83, 9, 0.11);
+  --signal-rose: #be123c;
+  --signal-rose-soft: rgba(190, 18, 60, 0.09);
+
+  --grid-hairline: rgba(20, 19, 16, 0.045);
+  --topbar-height: 60px;
 }
 
+/* ── Matte Obsidian Terminal (Dark Mode) ───────────────────────── */
 .dark {
-  --background: #0d0e11;
-  --foreground: #f2f4f7;
-  --surface-1: #14161b;
-  --surface-2: #1a1d24;
-  --surface-3: #22262f;
-  --surface-dock: rgba(18, 20, 25, 0.94);
-  --surface-border: rgba(255, 255, 255, 0.08);
-  --surface-border-strong: rgba(255, 255, 255, 0.15);
-  --surface-highlight: rgba(255, 255, 255, 0.07);
-  --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -14px rgba(0, 0, 0, 0.65);
-  --surface-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 20px 44px -14px rgba(0, 0, 0, 0.75);
-  --surface-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.45), 0 32px 72px -20px rgba(0, 0, 0, 0.8);
+  --background: #08090c;
+  --foreground: #f2f0ea;
 
-  --card: #14161b;
-  --card-foreground: #f2f4f7;
-  --popover: #191c22;
-  --popover-foreground: #f2f4f7;
-  --primary: #2f95ff;
-  --primary-foreground: #ffffff;
-  --secondary: rgba(255, 255, 255, 0.055);
-  --secondary-foreground: #f2f4f7;
-  --muted: rgba(255, 255, 255, 0.05);
-  --muted-foreground: #949ba8;
-  --accent: rgba(255, 255, 255, 0.08);
-  --accent-foreground: #f2f4f7;
-  --destructive: #f43f5e;
-  --border: rgba(255, 255, 255, 0.09);
-  --input: rgba(255, 255, 255, 0.11);
-  --ring: #2f95ff;
-  --chart-1: #2f95ff;
-  --chart-2: #34d399;
-  --chart-3: #fbbf24;
-  --chart-4: #fb7185;
-  --chart-5: #38bdf8;
-  --sidebar: #111317;
-  --sidebar-foreground: #f2f4f7;
-  --sidebar-primary: #2f95ff;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgba(255, 255, 255, 0.06);
-  --sidebar-accent-foreground: #f2f4f7;
-  --sidebar-border: rgba(255, 255, 255, 0.09);
-  --sidebar-ring: #2f95ff;
+  --surface-1: #0e1015;
+  --surface-2: #14171e;
+  --surface-3: #1c2029;
+  --surface-bar: #08090c;
+
+  --border: #20242d;
+  --line-strong: #323846;
+  --input: #2b303c;
+
+  --card: #0e1015;
+  --card-foreground: #f2f0ea;
+  --popover: #14171e;
+  --popover-foreground: #f2f0ea;
+
+  --primary: #34d399;
+  --primary-foreground: #08090c;
+  --secondary: #14171e;
+  --secondary-foreground: #f2f0ea;
+  --muted: #14171e;
+  --muted-foreground: #8f96a4;
+  --accent: #1c2029;
+  --accent-foreground: #f2f0ea;
+  --destructive: #fb7185;
+  --ring: #34d399;
+
+  --signal-mint: #34d399;
+  --signal-mint-soft: rgba(52, 211, 153, 0.1);
+  --signal-amber: #fbbf24;
+  --signal-amber-soft: rgba(251, 191, 36, 0.1);
+  --signal-rose: #fb7185;
+  --signal-rose-soft: rgba(251, 113, 133, 0.1);
+
+  --grid-hairline: rgba(242, 240, 234, 0.032);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/40;
+    @apply border-border;
   }
 
   html {
@@ -152,167 +140,297 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    @apply bg-background text-foreground font-sans antialiased;
+    selection-color: var(--primary-foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--signal-mint);
+    color: var(--primary-foreground);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
 }
 
-/* Subtle Atmospheric Canvas — neutral slate & restrained cobalt light falloff */
-.apple-canvas-ambient {
+/* Precision Canvas — clean matte paper/obsidian, whisper-faint top rail grid */
+.terminal-canvas {
   background-color: var(--background);
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -12%, rgba(47, 149, 255, 0.075), transparent 68%),
-    radial-gradient(ellipse 50% 35% at 88% 12%, rgba(16, 185, 129, 0.035), transparent 62%);
-  background-attachment: fixed;
+    radial-gradient(ellipse 65% 38% at 72% 0%, var(--signal-mint-soft), transparent 72%);
 }
 
-:root:not(.dark) .apple-canvas-ambient {
+/* Hero Architectural Hairline Rule Overlay (masked softly to upper zone) */
+.hero-rule-grid {
   background-image:
-    radial-gradient(ellipse 80% 48% at 50% -12%, rgba(0, 102, 204, 0.055), transparent 66%),
-    radial-gradient(ellipse 50% 35% at 88% 12%, rgba(16, 185, 129, 0.025), transparent 60%);
+    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
 }
 
-/* Core Unified Surface System */
+/* Structural Panel Primitives */
+.panel {
+  background-color: var(--surface-1);
+  border: 1px solid var(--border);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.panel-interactive:hover {
+  border-color: var(--line-strong);
+}
+
+.panel-inset {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* Hairline Joined Bento Grid */
+.bento-frame {
+  background-color: var(--border);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 1px;
+}
+
+.bento-cell {
+  background-color: var(--surface-1);
+  transition: background-color 0.16s ease;
+}
+
+.bento-cell:hover {
+  background-color: color-mix(in srgb, var(--surface-1) 88%, var(--surface-2));
+}
+
+/* Corner Crosshair Tick Decoration (subtle drafting-instrument detail) */
+.crosshair-corner {
+  position: relative;
+}
+
+.crosshair-corner::before,
+.crosshair-corner::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  border-color: var(--line-strong);
+}
+
+.crosshair-corner::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+}
+
+.crosshair-corner::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--line-strong);
+  border-right: 1px solid var(--line-strong);
+}
+
+/* Sharp Tactile Inputs */
+.field-input {
+  background-color: var(--surface-2);
+  border: 1px solid var(--input);
+  color: var(--foreground);
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.field-input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.78;
+}
+
+.field-input:focus {
+  outline: none;
+  background-color: var(--surface-1);
+  border-color: var(--signal-mint);
+  box-shadow: 0 0 0 2px var(--signal-mint-soft);
+}
+
+/* Architectural Sticky Header Bar */
+.topbar-surface {
+  background-color: var(--surface-bar);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* High-Contrast Primary Button (solid ink — zero glossy gradient) */
+.btn-ink {
+  background-color: var(--foreground);
+  color: var(--background);
+  border: 1px solid var(--foreground);
+  transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-ink:hover {
+  opacity: 0.88;
+}
+
+.btn-ink:active {
+  transform: translateY(1px);
+}
+
+/* Electric Mint Signal Button (reserved for high-intent terminal actions) */
+.btn-mint {
+  background-color: var(--signal-mint);
+  color: var(--primary-foreground);
+  border: 1px solid var(--signal-mint);
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+
+.btn-mint:hover {
+  filter: brightness(1.06);
+}
+
+.btn-mint:active {
+  transform: translateY(1px);
+}
+
+/* Sharp Ghost / Hairline Outline Control */
+.btn-outline-hairline {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--line-strong);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-outline-hairline:hover {
+  background-color: var(--surface-2);
+  border-color: var(--foreground);
+}
+
+/* Compatibility aliases mapped to new crisp system */
+.apple-canvas-ambient {
+  background-color: var(--background);
+}
+
 .surface-card,
 .apple-glass,
 .hardware-cartridge {
-  position: relative;
   background-color: var(--surface-1);
-  border: 1px solid var(--surface-border);
-  box-shadow:
-    inset 0 1px 0 var(--surface-highlight),
-    var(--surface-shadow);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid var(--border);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.dark .surface-card,
-.dark .apple-glass,
-.dark .hardware-cartridge {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 48%);
-}
-
-.surface-card-interactive:hover,
-.hardware-cartridge:hover {
-  border-color: var(--surface-border-strong);
-  box-shadow:
-    inset 0 1px 0 var(--surface-highlight),
-    var(--surface-shadow-hover);
+.surface-card-interactive:hover {
+  border-color: var(--line-strong);
 }
 
 .surface-elevated {
-  position: relative;
   background-color: var(--surface-1);
-  border: 1px solid var(--surface-border-strong);
-  box-shadow:
-    inset 0 1px 0 var(--surface-highlight),
-    var(--surface-shadow-elevated);
+  border: 1px solid var(--line-strong);
 }
 
 .surface-inset {
   background-color: var(--surface-2);
-  border: 1px solid var(--surface-border);
+  border: 1px solid var(--border);
 }
 
 .surface-input {
   background-color: var(--surface-2);
   border: 1px solid var(--input);
   color: var(--foreground);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.surface-input::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.78;
 }
 
 .surface-input:focus {
   outline: none;
   background-color: var(--surface-1);
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+  border-color: var(--signal-mint);
+  box-shadow: 0 0 0 2px var(--signal-mint-soft);
 }
 
-/* Tactile Pill Control */
+.apple-button-prominent {
+  background-color: var(--foreground);
+  color: var(--background);
+  border: 1px solid var(--foreground);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.apple-button-prominent:hover {
+  opacity: 0.88;
+}
+
 .apple-glass-pill {
-  position: relative;
   background-color: var(--surface-1);
-  border: 1px solid var(--surface-border-strong);
-  box-shadow: inset 0 1px 0 var(--surface-highlight), 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  border: 1px solid var(--line-strong);
+  color: var(--foreground);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .apple-glass-pill:hover {
   background-color: var(--surface-2);
-  border-color: var(--surface-border-strong);
 }
 
-/* Prominent Cobalt Action Control */
-.apple-button-prominent {
-  position: relative;
-  background: linear-gradient(180deg, #2589f5 0%, #0066cc 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 1px 2px rgba(0, 0, 0, 0.18),
-    0 4px 14px -4px rgba(0, 102, 204, 0.45);
-  transition: background 0.16s ease, box-shadow 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.apple-button-prominent:hover {
-  background: linear-gradient(180deg, #3a96ff 0%, #0570db 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    0 2px 4px rgba(0, 0, 0, 0.2),
-    0 8px 20px -4px rgba(0, 102, 204, 0.52);
-  transform: translateY(-0.5px);
-}
-
-.apple-button-prominent:active {
-  transform: translateY(0.5px);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
-}
-
-/* Subtle Accent Rim (restrained single-hue cobalt, replaces rainbow glow) */
-.apple-intelligence-aura {
-  position: relative;
-  border-color: color-mix(in srgb, var(--primary) 26%, var(--surface-border));
-}
-
-/* Frosted Floating Island Header — high opacity prevents scroll bleed-through */
-.apple-island-dock {
-  background-color: var(--surface-dock);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid var(--surface-border-strong);
-  box-shadow:
-    inset 0 1px 0 var(--surface-highlight),
-    0 8px 28px -10px rgba(0, 0, 0, 0.22);
-}
-
-:root:not(.dark) .apple-island-dock {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 20px -6px rgba(15, 23, 42, 0.1);
-}
-
-/* Segmented Control Track */
 .tactical-switcher {
   background-color: var(--surface-2);
-  border: 1px solid var(--surface-border);
-  padding: 3px;
-  border-radius: 9999px;
+  border: 1px solid var(--border);
+  padding: 2px;
+  border-radius: 6px;
 }
 
-/* Status Dots */
-.status-beacon-green {
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+.apple-intelligence-aura {
+  border-color: color-mix(in srgb, var(--signal-mint) 36%, var(--border));
 }
 
-.status-beacon-amber {
-  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+/* Status Indicators */
+.dot-mint {
+  background-color: var(--signal-mint);
+}
+.dot-amber {
+  background-color: var(--signal-amber);
+}
+.dot-rose {
+  background-color: var(--signal-rose);
 }
 
-.status-beacon-blue {
-  box-shadow: 0 0 0 3px rgba(47, 149, 255, 0.18);
+.text-mint {
+  color: var(--signal-mint);
+}
+.text-amber-signal {
+  color: var(--signal-amber);
+}
+.text-rose-signal {
+  color: var(--signal-rose);
 }
 
-/* Clean Motion Utilities */
+.bg-mint-soft {
+  background-color: var(--signal-mint-soft);
+}
+.bg-amber-soft {
+  background-color: var(--signal-amber-soft);
+}
+.bg-rose-soft {
+  background-color: var(--signal-rose-soft);
+}
+
+/* Crisp Editorial Index Label */
+.index-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -325,7 +443,7 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -340,21 +458,18 @@
   }
 }
 
-/* Scrollbar Refinement */
+/* Minimal Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(128, 134, 150, 0.28);
-  border-radius: 9999px;
+  background: var(--line-strong);
+  border-radius: 3px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(128, 134, 150, 0.48);
+  background: var(--muted-foreground);
 }

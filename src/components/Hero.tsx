@@ -2,77 +2,83 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Play, ShieldCheck, Code2, Sparkles, Activity } from "lucide-react";
+import { ArrowUpRight, Terminal } from "lucide-react";
 import CommandCenterMockup from "@/components/CommandCenterMockup";
 
 export default function Hero() {
   return (
-    <section className="relative pt-24 pb-16 sm:pt-28 md:pb-24 overflow-hidden border-b border-border/60">
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Hero Headline */}
-        <div className="text-center max-w-3xl mx-auto mb-7">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.035em] text-foreground leading-[1.06] mb-5">
-            Master DSA without the blind spots.
-          </h1>
+    <section className="relative pt-[60px] border-b border-border overflow-hidden">
+      {/* Subtle architectural drafting grid masked to upper hero */}
+      <div className="absolute inset-0 hero-rule-grid pointer-events-none" />
 
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Unified analytics across LeetCode and Codeforces. Spot pattern gaps
-            early, track contest ratings over time, and drill with progressive
-            zero-spoiler hints.
-          </p>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Sharp Editorial Statement */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="flex items-center gap-3">
+              <span className="w-2 h-2 rounded-[2px] dot-mint" aria-hidden="true" />
+              <span className="index-label">
+                00 // ALGORITHMIC TELEMETRY
+              </span>
+            </div>
+
+            <h1 className="font-display text-[2.65rem] sm:text-5xl xl:text-[3.65rem] font-bold tracking-[-0.04em] text-foreground leading-[0.98]">
+              Stop grinding
+              <br />
+              in the dark
+              <span className="text-mint">.</span>
+            </h1>
+
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed max-w-md">
+              One precision instrument for LeetCode and Codeforces. Expose
+              pattern gaps, read real rating momentum, and unlock 4-tier
+              zero-spoiler hints only when stuck.
+            </p>
+
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button size="lg" variant="default" asChild>
+                <Link href="/dashboard">
+                  Open Workspace
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <a href="#diagnostic-demo">
+                  <Terminal className="w-3.5 h-3.5 text-mint" />
+                  Run Diagnostic
+                </a>
+              </Button>
+            </div>
+
+            {/* Compact Hairline Spec Ledger */}
+            <div className="pt-6 border-t border-border grid grid-cols-3 gap-4 tabular-nums">
+              <div>
+                <p className="font-mono text-lg font-bold text-foreground">
+                  LC+CF
+                </p>
+                <p className="index-label mt-1">Live Sync</p>
+              </div>
+              <div className="border-l border-border pl-4">
+                <p className="font-mono text-lg font-bold text-foreground">
+                  4-Tier
+                </p>
+                <p className="index-label mt-1">Hint Ladder</p>
+              </div>
+              <div className="border-l border-border pl-4">
+                <p className="font-mono text-lg font-bold text-mint">
+                  $0
+                </p>
+                <p className="index-label mt-1">Open Source</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Live Interactive Telemetry Frame */}
+          <div className="lg:col-span-7">
+            <CommandCenterMockup />
+          </div>
         </div>
-
-        {/* Call to Action Row */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
-          <Button
-            size="lg"
-            className="w-full sm:w-auto h-11 px-6 text-sm font-medium apple-button-prominent rounded-full"
-            asChild
-          >
-            <Link href="/dashboard" className="flex items-center justify-center gap-2">
-              Open Workspace Free
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
-
-          <Button
-            variant="outline"
-            size="lg"
-            className="w-full sm:w-auto h-11 px-6 text-sm font-medium apple-glass-pill rounded-full"
-            asChild
-          >
-            <a
-              href="#diagnostic-demo"
-              className="flex items-center justify-center gap-2"
-            >
-              <Play className="w-3.5 h-3.5 text-primary" />
-              Try Live Diagnostic
-            </a>
-          </Button>
-        </div>
-
-        {/* Restrained Trust Line */}
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground mb-12">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-            Public handles only — no passwords
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Activity className="w-3.5 h-3.5 text-primary" />
-            LeetCode &amp; Codeforces sync
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-            Gemini pattern analysis
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Code2 className="w-3.5 h-3.5 text-muted-foreground" />
-            Free &amp; open source
-          </span>
-        </div>
-
-        {/* Interactive Product Preview */}
-        <CommandCenterMockup />
       </div>
     </section>
   );

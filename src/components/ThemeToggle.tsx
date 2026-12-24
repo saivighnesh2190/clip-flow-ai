@@ -16,7 +16,7 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <div
-        className="w-8 h-8 rounded-full apple-glass-pill shrink-0"
+        className="w-8 h-8 rounded-[5px] border border-border shrink-0"
         aria-hidden="true"
       />
     );
@@ -28,11 +28,11 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="w-8 h-8 rounded-full apple-glass-pill flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
+      className="w-8 h-8 rounded-[5px] border border-border hover:border-[var(--line-strong)] hover:bg-surface-2 flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Light mode" : "Dark mode"}
+      title={isDark ? "Paper Light Mode" : "Obsidian Dark Mode"}
     >
-      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+      {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
     </button>
   );
 }

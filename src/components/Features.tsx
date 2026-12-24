@@ -1,193 +1,315 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import {
-  Terminal,
-  Cpu,
-  TrendingUp,
-  Lightbulb,
-  ShieldCheck,
-} from "lucide-react";
+  BarChart,
+  Bar,
+  XAxis,
+  Tooltip,
+  ResponsiveContainer,
+  Cell,
+} from "recharts";
+import { ArrowUpRight } from "lucide-react";
+
+const weeklyVelocity = [
+  { day: "M", solved: 3 },
+  { day: "T", solved: 5 },
+  { day: "W", solved: 2 },
+  { day: "T", solved: 6 },
+  { day: "F", solved: 4 },
+  { day: "S", solved: 7 },
+  { day: "S", solved: 5 },
+];
+
+const domainMatrix = [
+  { name: "Greedy & Invariants", pct: 88, tone: "dot-mint" },
+  { name: "Trees & Graphs", pct: 82, tone: "dot-mint" },
+  { name: "Dynamic Programming", pct: 64, tone: "bg-foreground" },
+  { name: "Binary Search", pct: 58, tone: "dot-amber" },
+  { name: "Monotonic Stack", pct: 31, tone: "dot-rose" },
+];
 
 export default function Features() {
+  const [hintStep, setHintStep] = useState(1);
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+
+  const isDark = resolvedTheme !== "light";
+  const barMint = isDark ? "#34d399" : "#047857";
+  const barDim = isDark ? "#2a303c" : "#d4cdc0";
+  const tickColor = isDark ? "#8f96a4" : "#59544b";
+
   return (
-    <section id="features" className="py-20 md:py-28 border-b border-border/60">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
-            Capabilities
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-4">
-            Engineered for deliberate practice.
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Replace stale spreadsheets with live multi-platform tracking,
-            automated gap analysis, and guided hints.
-          </p>
+    <section id="features" className="py-20 md:py-24 border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Left-aligned Editorial Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+          <div className="lg:col-span-7">
+            <p className="index-label mb-3">01 // ARCHITECTURE</p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.035em] text-foreground leading-[1.06]">
+              Instruments built for
+              <br />
+              deliberate practice.
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed lg:max-w-md lg:ml-auto">
+              Every module reads directly from public LeetCode and Codeforces
+              endpoints. No passwords, no stale sheets, no bloated fluff.
+            </p>
+          </div>
         </div>
 
-        {/* Clean Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {/* Card 1 */}
-          <div className="lg:col-span-2 surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+        {/* Joined 1px Hairline Bento Frame */}
+        <div className="bento-frame rounded-lg overflow-hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-12">
+          {/* Cell 1: Multi-platform Telemetry + Live Readout (7 cols) */}
+          <div className="bento-cell lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5">
-                <Terminal className="w-5 h-5" />
+              <div className="flex items-center justify-between mb-4">
+                <span className="index-label">A // UNIFIED INGESTION</span>
+                <span className="font-mono text-[10px] text-mint">
+                  READ-ONLY
+                </span>
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
-                Unified Multi-Platform Sync
+              <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-foreground mb-2">
+                Two competitive engines, one ledger.
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mb-6">
-                Connect your public handles from LeetCode and Codeforces.
-                ClipFlow pulls solve counts, difficulty distributions, and
-                contest standings into one workspace without asking for
-                passwords.
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-lg">
+                Pull solved counts, Easy/Medium/Hard ratios, contest ratings,
+                and problem tags simultaneously using only public handles.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-border/70 text-xs">
-              <div className="p-3.5 rounded-xl surface-inset">
-                <span className="text-muted-foreground block text-[11px] mb-0.5">
-                  LeetCode
+            <div className="font-mono text-xs bg-background border border-border rounded-[6px] p-4 space-y-2 overflow-x-auto">
+              <div className="flex items-center justify-between text-muted-foreground gap-4">
+                <span className="whitespace-nowrap">
+                  <span className="text-mint">GET</span> /api/stats?platform=leetcode
                 </span>
-                <span className="text-foreground font-semibold font-mono">
-                  GraphQL API
-                </span>
+                <span className="text-mint shrink-0">200 OK</span>
               </div>
-              <div className="p-3.5 rounded-xl surface-inset">
-                <span className="text-muted-foreground block text-[11px] mb-0.5">
-                  Codeforces
+              <div className="flex items-center justify-between text-muted-foreground gap-4">
+                <span className="whitespace-nowrap">
+                  <span className="text-mint">GET</span> /api/stats?platform=codeforces
                 </span>
-                <span className="text-foreground font-semibold font-mono">
-                  Official REST API
-                </span>
+                <span className="text-mint shrink-0">200 OK</span>
               </div>
-              <div className="p-3.5 rounded-xl surface-inset">
-                <span className="text-muted-foreground block text-[11px] mb-0.5">
-                  CodeChef
-                </span>
-                <span className="text-amber-600 dark:text-amber-400 font-semibold font-mono">
-                  In Development
+              <div className="pt-2 border-t border-border flex items-center justify-between text-[11px] gap-4">
+                <span className="text-foreground">merged.total_solved</span>
+                <span className="text-foreground font-semibold tabular-nums">
+                  407 // difficulty + tags normalized
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Card 2 */}
-          <div className="surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Cell 2: Real Recharts Weekly Velocity Bar Chart (5 cols) */}
+          <div className="bento-cell lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
-                Pattern Gap Diagnostics
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                Gemini evaluates your solved tag distribution to flag weak
-                domains like Monotonic Stacks, DP transitions, or graph cycles.
-              </p>
-            </div>
-
-            <div className="p-3.5 rounded-xl surface-inset text-xs">
-              <div className="flex items-center justify-between mb-2 tabular-nums">
-                <span className="text-muted-foreground">Skill Tree Depth</span>
-                <span className="text-primary font-mono font-semibold">
-                  6 Core Domains
+              <div className="flex items-center justify-between mb-4">
+                <span className="index-label">B // SOLVE VELOCITY</span>
+                <span className="font-mono text-[10px] text-foreground tabular-nums">
+                  32 / WK
                 </span>
               </div>
-              <div className="w-full bg-background h-1.5 rounded-full overflow-hidden border border-border/50">
-                <div className="bg-primary h-full rounded-full w-[78%]" />
-              </div>
-            </div>
-          </div>
-
-          {/* Card 3 */}
-          <div className="surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
-                Contest Rating Trajectory
+              <h3 className="font-display text-xl font-semibold tracking-tight text-foreground mb-2">
+                See consistency, not vanity totals.
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Track rating changes across Codeforces rounds and LeetCode
-                contests, plus daily consistency streaks in Analytics.
+                Daily snapshots build longitudinal velocity charts and real
+                streak tracking.
               </p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-mono tabular-nums">
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-                +142 rating delta
-              </span>
-              <span className="text-border">•</span>
-              <span className="text-muted-foreground">Sample trend</span>
+            <div className="h-[132px] w-full pt-2">
+              {mounted && (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={weeklyVelocity}
+                    margin={{ top: 4, right: 0, left: 0, bottom: 0 }}
+                  >
+                    <XAxis
+                      dataKey="day"
+                      tick={{ fontSize: 10, fill: tickColor, fontFamily: "var(--font-mono)" }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      cursor={{ fill: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)" }}
+                      contentStyle={{
+                        backgroundColor: isDark ? "#0e1015" : "#fbfaf6",
+                        border: `1px solid ${isDark ? "#323846" : "#b4ab9a"}`,
+                        borderRadius: "4px",
+                        fontSize: "11px",
+                        fontFamily: "var(--font-mono)",
+                        color: isDark ? "#f2f0ea" : "#141310",
+                      }}
+                    />
+                    <Bar dataKey="solved" radius={[3, 3, 0, 0]}>
+                      {weeklyVelocity.map((entry, idx) => (
+                        <Cell
+                          key={idx}
+                          fill={entry.solved >= 5 ? barMint : barDim}
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
 
-          {/* Card 4 */}
-          <div className="surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Cell 3: Interactive 4-Tier Hint Stepper (4 cols) */}
+          <div className="bento-cell lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-5">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-5">
-                <Lightbulb className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
-                Progressive Hint Ladder
+              <span className="index-label block mb-3">C // HINT PROTOCOL</span>
+              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground mb-1.5">
+                Zero-spoiler disclosure.
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Stuck on a hard problem? Unlock hints step by step: intuition
-                first, invariant second, edge cases third, pseudocode last.
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Click through the exact 4-tier ladder used inside the AI drill
+                coach.
               </p>
             </div>
 
-            <div className="mt-6 space-y-1.5 font-mono text-[11px]">
-              <div className="px-3 py-1.5 rounded-lg surface-inset text-muted-foreground flex items-center justify-between">
-                <span>T1 • Core Intuition</span>
-                <span className="text-emerald-600 dark:text-emerald-400">0%</span>
+            <div className="space-y-3">
+              <div className="grid grid-cols-4 gap-1">
+                {[1, 2, 3, 4].map((step) => (
+                  <button
+                    key={step}
+                    type="button"
+                    onClick={() => setHintStep(step)}
+                    className={`py-1.5 font-mono text-[10px] rounded-[3px] border transition-colors cursor-pointer ${
+                      hintStep === step
+                        ? "bg-foreground text-background border-foreground font-semibold"
+                        : "bg-background text-muted-foreground border-border hover:border-[var(--line-strong)]"
+                    }`}
+                  >
+                    T{step}
+                  </button>
+                ))}
               </div>
-              <div className="px-3 py-1.5 rounded-lg surface-inset text-muted-foreground flex items-center justify-between">
-                <span>T2 • Invariant</span>
-                <span className="text-primary">25%</span>
+
+              <div className="p-3 bg-background border border-border rounded-[4px] min-h-[68px] flex flex-col justify-center">
+                <span className="font-mono text-[10px] text-mint mb-1">
+                  {hintStep === 1 && "TIER 01 // 0% SPOILER — INTUITION"}
+                  {hintStep === 2 && "TIER 02 // 25% SPOILER — INVARIANT"}
+                  {hintStep === 3 && "TIER 03 // 60% SPOILER — EDGE CASES"}
+                  {hintStep === 4 && "TIER 04 // FULL — COMPLEXITY"}
+                </span>
+                <p className="text-xs text-foreground leading-snug">
+                  {hintStep === 1 && "Compare physical boundaries before naming any data structure."}
+                  {hintStep === 2 && "Define the strict monotonicity condition preserved across steps."}
+                  {hintStep === 3 && "Stress-test duplicates, empty inputs, and boundary sentinels."}
+                  {hintStep === 4 && "Verify amortized O(N) time and minimal auxiliary memory."}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Card 5 */}
-          <div className="lg:col-span-2 surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Cell 4: Pattern Gap Matrix Bars (5 cols) */}
+          <div className="bento-cell lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-5">
             <div>
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
-                Domain Readiness Breakdown
+              <span className="index-label block mb-3">D // SKILL MATRIX</span>
+              <h3 className="font-display text-lg font-semibold tracking-tight text-foreground mb-1.5">
+                Spot weak domains at a glance.
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mb-6">
-                Benchmark your topic distribution across the high-frequency
-                patterns behind technical screens so your next practice hour
-                targets the weakest link.
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Six core competitive domains scored against your verified tag
+                history.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-border/70 text-xs tabular-nums">
-              {[
-                { label: "Greedy", value: "88%", color: "text-emerald-600 dark:text-emerald-400" },
-                { label: "Graphs & DSU", value: "82%", color: "text-emerald-600 dark:text-emerald-400" },
-                { label: "Dynamic Prog.", value: "68%", color: "text-amber-600 dark:text-amber-400" },
-                { label: "Monotonic Stack", value: "31%", color: "text-rose-600 dark:text-rose-400" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="p-3 rounded-xl surface-inset text-center"
-                >
-                  <span className="text-muted-foreground block text-[11px] mb-0.5">
-                    {item.label}
+            <div className="space-y-2.5 tabular-nums">
+              {domainMatrix.map((d) => (
+                <div key={d.name} className="grid grid-cols-12 items-center gap-2 font-mono text-[11px]">
+                  <span className="col-span-6 text-foreground truncate">
+                    {d.name}
                   </span>
-                  <span className={`font-mono font-semibold ${item.color}`}>
-                    {item.value}
+                  <div className="col-span-4 h-[5px] bg-surface-2 overflow-hidden">
+                    <div
+                      className={`h-full ${d.tone}`}
+                      style={{ width: `${d.pct}%` }}
+                    />
+                  </div>
+                  <span className="col-span-2 text-right text-muted-foreground">
+                    {d.pct}%
                   </span>
                 </div>
               ))}
             </div>
           </div>
+
+          {/* Cell 5: Difficulty Ring Snapshot (3 cols) */}
+          <div className="bento-cell md:col-span-2 lg:col-span-3 p-6 sm:p-7 flex flex-col justify-between gap-4">
+            <span className="index-label">E // BALANCE</span>
+
+            <div className="flex items-center justify-center my-1">
+              <svg viewBox="0 0 100 100" className="w-28 h-28 -rotate-90">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--surface-2)" strokeWidth="9" />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="none"
+                  stroke="var(--signal-mint)"
+                  strokeWidth="9"
+                  strokeDasharray="88 251"
+                  strokeDashoffset="0"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="none"
+                  stroke="var(--signal-amber)"
+                  strokeWidth="9"
+                  strokeDasharray="128 251"
+                  strokeDashoffset="-92"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="40"
+                  fill="none"
+                  stroke="var(--signal-rose)"
+                  strokeWidth="9"
+                  strokeDasharray="24 251"
+                  strokeDashoffset="-224"
+                />
+              </svg>
+            </div>
+
+            <div className="grid grid-cols-3 gap-1 text-center font-mono text-[10px] tabular-nums">
+              <div>
+                <span className="text-mint block font-semibold">35%</span>
+                <span className="text-muted-foreground">E</span>
+              </div>
+              <div>
+                <span className="text-amber-signal block font-semibold">53%</span>
+                <span className="text-muted-foreground">M</span>
+              </div>
+              <div>
+                <span className="text-rose-signal block font-semibold">12%</span>
+                <span className="text-muted-foreground">H</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-5 flex justify-end">
+          <a
+            href="/features"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground hover:text-mint transition-colors"
+          >
+            Inspect full capability spec
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </div>
       </div>
     </section>

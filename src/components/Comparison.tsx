@@ -2,170 +2,77 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Check, Minus, ArrowRight } from "lucide-react";
+import { Check, Minus, ArrowUpRight } from "lucide-react";
 
 const matrixData = [
-  {
-    feature: "Multi-Platform Sync (LeetCode + Codeforces)",
-    clipflow: true,
-    sheets: false,
-    premium: false,
-    genericAi: false,
-  },
-  {
-    feature: "Public Handles Only (No Passwords)",
-    clipflow: true,
-    sheets: true,
-    premium: true,
-    genericAi: true,
-  },
-  {
-    feature: "Automated Pattern Gap Diagnostics",
-    clipflow: true,
-    sheets: false,
-    premium: false,
-    genericAi: "Manual",
-  },
-  {
-    feature: "4-Tier Zero-Spoiler Hint Ladder",
-    clipflow: true,
-    sheets: false,
-    premium: false,
-    genericAi: "Unreliable",
-  },
-  {
-    feature: "Contest Rating & Trend Charts",
-    clipflow: true,
-    sheets: "Manual",
-    premium: false,
-    genericAi: false,
-  },
-  {
-    feature: "Free & Open Source Core",
-    clipflow: true,
-    sheets: true,
-    premium: false,
-    genericAi: "Limited",
-  },
+  { feature: "Multi-Platform Sync (LC + CF)", clipflow: true, sheets: false, premium: false, ai: false },
+  { feature: "Public Handles Only (Zero Passwords)", clipflow: true, sheets: true, premium: true, ai: true },
+  { feature: "Automated Pattern Gap Matrix", clipflow: true, sheets: false, premium: false, ai: "Manual" },
+  { feature: "4-Tier Zero-Spoiler Hint Ladder", clipflow: true, sheets: false, premium: false, ai: "Leaky" },
+  { feature: "Contest Rating Curve & Velocity", clipflow: true, sheets: "Manual", premium: false, ai: false },
+  { feature: "Free & Open Source Core", clipflow: true, sheets: true, premium: false, ai: "Capped" },
 ];
 
-const plans = [
-  {
-    name: "Community Core",
-    price: "$0",
-    period: "forever free",
-    description:
-      "Full platform sync, skill matrix, analytics, and progressive hints for individual learners.",
-    features: [
-      "LeetCode & Codeforces live sync",
-      "Unified solved matrix & difficulty rings",
-      "Skill tree & domain gap view",
-      "Gemini insights with your own API key",
-      "Goals, streaks & analytics history",
-      "Open-source on GitHub",
-    ],
-    cta: "Open Workspace Free",
-    href: "/dashboard",
-    popular: true,
-  },
-  {
-    name: "Pro & Teams",
-    price: "$5",
-    period: "planned / mo",
-    description:
-      "Future roadmap tier for clubs, cohorts, and expanded reporting. Billing is not live yet.",
-    features: [
-      "Everything in Community Core",
-      "Managed AI quota options",
-      "1-year analytics & exports",
-      "Shared club leaderboards",
-      "Cohort progress views",
-      "Priority issue support",
-    ],
-    cta: "View Full Roadmap",
-    href: "/pricing",
-    popular: false,
-  },
-];
-
-function CellValue({ value }: { value: boolean | string }) {
-  if (typeof value === "boolean") {
-    return value ? (
-      <Check className="w-4 h-4 text-emerald-500" aria-label="Included" />
+function Mark({ val }: { val: boolean | string }) {
+  if (typeof val === "boolean") {
+    return val ? (
+      <Check className="w-4 h-4 text-mint" aria-label="Yes" />
     ) : (
-      <Minus className="w-4 h-4 text-muted-foreground/40" aria-label="Not included" />
+      <Minus className="w-4 h-4 text-muted-foreground/35" aria-label="No" />
     );
   }
-  return <span className="text-xs text-muted-foreground">{value}</span>;
+  return <span className="font-mono text-[11px] text-muted-foreground">{val}</span>;
 }
 
 export default function Comparison() {
   return (
-    <section
-      id="comparison"
-      className="py-20 md:py-28 border-b border-border/60 bg-secondary/20"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
-            Comparison &amp; Pricing
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-4">
-            Built differently from spreadsheets.
+    <section id="comparison" className="py-20 md:py-24 border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <div>
+          <p className="index-label mb-3">05 // BENCHMARK &amp; PRICING</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.035em] text-foreground">
+            Compare against your current setup.
           </h2>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Compare manual tracking, paid subscriptions, and generic chat tools
-            against a dedicated DSA workspace.
-          </p>
         </div>
 
-        {/* Comparison Table */}
-        <div className="surface-card rounded-2xl overflow-hidden mb-14">
+        {/* Architectural Spec Table */}
+        <div className="border border-border rounded-lg overflow-hidden bg-surface-1">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr className="border-b border-border bg-secondary/50 text-xs font-mono uppercase tracking-wider">
-                  <th className="px-5 py-4 text-muted-foreground font-medium">
+                <tr className="border-b border-border bg-surface-2 font-mono text-[10px] uppercase tracking-wider">
+                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
                     Capability
                   </th>
-                  <th className="px-5 py-4 text-primary font-semibold bg-primary/[0.06]">
+                  <th className="px-5 py-3.5 text-mint font-semibold bg-mint-soft/50">
                     ClipFlow
                   </th>
-                  <th className="px-5 py-4 text-muted-foreground font-medium">
+                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
                     Spreadsheets
                   </th>
-                  <th className="px-5 py-4 text-muted-foreground font-medium">
+                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
                     LC Premium
                   </th>
-                  <th className="px-5 py-4 text-muted-foreground font-medium">
+                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
                     Generic AI
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/70 text-sm">
+              <tbody className="divide-y divide-border text-sm">
                 {matrixData.map((row) => (
-                  <tr
-                    key={row.feature}
-                    className="hover:bg-secondary/35 transition-colors"
-                  >
+                  <tr key={row.feature} className="hover:bg-surface-2/40 transition-colors">
                     <td className="px-5 py-3.5 font-medium text-foreground">
                       {row.feature}
                     </td>
-                    <td className="px-5 py-3.5 bg-primary/[0.04]">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                        <Check className="w-4 h-4" />
-                        Native
+                    <td className="px-5 py-3.5 bg-mint-soft/25">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-mint">
+                        <Check className="w-3.5 h-3.5" />
+                        NATIVE
                       </span>
                     </td>
-                    <td className="px-5 py-3.5">
-                      <CellValue value={row.sheets} />
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <CellValue value={row.premium} />
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <CellValue value={row.genericAi} />
-                    </td>
+                    <td className="px-5 py-3.5"><Mark val={row.sheets} /></td>
+                    <td className="px-5 py-3.5"><Mark val={row.premium} /></td>
+                    <td className="px-5 py-3.5"><Mark val={row.ai} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -173,76 +80,97 @@ export default function Comparison() {
           </div>
         </div>
 
-        {/* Pricing Tier Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between ${
-                plan.popular ? "border-primary/40 ring-1 ring-primary/15" : ""
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <h3 className="text-lg font-semibold text-foreground tracking-tight">
-                    {plan.name}
-                  </h3>
-                  <span
-                    className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
-                      plan.popular
-                        ? "bg-primary/10 text-primary border-primary/25"
-                        : "bg-secondary text-muted-foreground border-border"
-                    }`}
-                  >
-                    {plan.popular ? "Available Now" : "Roadmap"}
-                  </span>
-                </div>
-
-                <div className="flex items-baseline gap-2 mb-3 tabular-nums">
-                  <span className="text-4xl font-semibold tracking-tight text-foreground">
-                    {plan.price}
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">
-                    {plan.period}
-                  </span>
-                </div>
-
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                  {plan.description}
-                </p>
-
-                <ul className="space-y-2.5 pt-5 border-t border-border/70">
-                  {plan.features.map((feat) => (
-                    <li
-                      key={feat}
-                      className="flex items-center gap-2.5 text-sm text-foreground"
-                    >
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+        {/* Hairline Joined 2-Column Pricing Ledger */}
+        <div className="bento-frame rounded-lg overflow-hidden grid-cols-1 md:grid-cols-2">
+          <div className="bento-cell p-7 sm:p-9 flex flex-col justify-between gap-8">
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
+                  Community Core
+                </span>
+                <span className="px-2 py-0.5 rounded-[3px] bg-mint-soft text-mint font-mono text-[10px] font-semibold">
+                  AVAILABLE
+                </span>
               </div>
-
-              <div className="pt-8">
-                <Button
-                  variant={plan.popular ? "default" : "outline"}
-                  className={`w-full h-10 text-sm font-medium rounded-full ${
-                    plan.popular ? "apple-button-prominent" : "apple-glass-pill"
-                  }`}
-                  asChild
-                >
-                  <Link
-                    href={plan.href}
-                    className="flex items-center justify-center gap-2"
-                  >
-                    {plan.cta}
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
+              <div className="flex items-baseline gap-2 tabular-nums mb-3">
+                <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                  $0
+                </span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  / FOREVER FREE
+                </span>
               </div>
+              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                Every feature shipped today—sync, skill matrix, rating charts,
+                goals, and Gemini drills via your own API key.
+              </p>
+              <ul className="space-y-2.5 pt-5 border-t border-border text-sm text-foreground">
+                {[
+                  "LeetCode & Codeforces live sync",
+                  "6-domain Skill Matrix & difficulty rings",
+                  "4-tier progressive hint ladder",
+                  "Goals, streaks & daily snapshots",
+                ].map((f) => (
+                  <li key={f} className="flex items-center gap-2.5">
+                    <Check className="w-4 h-4 text-mint shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-          ))}
+
+            <Button size="lg" variant="mint" className="w-full" asChild>
+              <Link href="/dashboard">
+                Open Workspace
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="bento-cell p-7 sm:p-9 flex flex-col justify-between gap-8">
+            <div>
+              <div className="flex items-center justify-between mb-6">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
+                  Pro &amp; Clubs
+                </span>
+                <span className="px-2 py-0.5 rounded-[3px] border border-border text-muted-foreground font-mono text-[10px]">
+                  ROADMAP
+                </span>
+              </div>
+              <div className="flex items-baseline gap-2 tabular-nums mb-3">
+                <span className="font-display text-5xl font-bold tracking-tight text-foreground">
+                  $5
+                </span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  / PLANNED MO
+                </span>
+              </div>
+              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                Future options for coding clubs and cohorts. Billing is not
+                connected—nothing can be charged.
+              </p>
+              <ul className="space-y-2.5 pt-5 border-t border-border text-sm text-muted-foreground">
+                {[
+                  "Everything in Community Core",
+                  "Managed AI quota options",
+                  "Club leaderboards & shared goals",
+                  "1-year exports & cohort views",
+                ].map((f) => (
+                  <li key={f} className="flex items-center gap-2.5">
+                    <Minus className="w-4 h-4 opacity-50 shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <Button size="lg" variant="outline" className="w-full" asChild>
+              <Link href="/pricing">
+                View Full Pricing Spec
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

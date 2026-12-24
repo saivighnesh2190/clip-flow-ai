@@ -9,38 +9,30 @@ interface WorkspaceDockProps {
 }
 
 export default function WorkspaceDock({
-  lastSyncTime = "Not synced yet",
+  lastSyncTime = "—",
   totalSolved = 0,
 }: WorkspaceDockProps) {
   return (
-    <footer className="mt-16 border-t border-border bg-card/70 backdrop-blur-md py-5 px-4">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+    <footer className="mt-10 border-t border-border bg-surface-1 py-4 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-          <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-            <Terminal className="w-3.5 h-3.5 text-primary" />
-            ClipFlow Workspace
+          <span className="inline-flex items-center gap-1.5 text-foreground font-semibold">
+            <Terminal className="w-3.5 h-3.5 text-mint" />
+            CLIPFLOW
           </span>
-          <span className="text-border hidden sm:inline">•</span>
-          <span className="font-mono text-[11px] tabular-nums">
-            Total solved: <strong className="text-foreground">{totalSolved}</strong>
+          <span className="opacity-40">//</span>
+          <span className="tabular-nums">
+            SOLVED: <strong className="text-foreground">{totalSolved}</strong>
           </span>
-          <span className="text-border hidden sm:inline">•</span>
-          <span className="font-mono text-[11px] tabular-nums">
-            Last sync: {lastSyncTime}
-          </span>
+          <span className="opacity-40">//</span>
+          <span className="tabular-nums">SYNC: {lastSyncTime}</span>
         </div>
 
-        <div className="flex items-center gap-4 text-xs">
-          <Link
-            href="/analytics"
-            className="hover:text-foreground transition-colors"
-          >
+        <div className="flex items-center gap-4 uppercase tracking-wider text-[10px]">
+          <Link href="/analytics" className="hover:text-foreground transition-colors">
             Analytics
           </Link>
-          <Link
-            href="/profile"
-            className="hover:text-foreground transition-colors"
-          >
+          <Link href="/profile" className="hover:text-foreground transition-colors">
             Profile
           </Link>
           <a

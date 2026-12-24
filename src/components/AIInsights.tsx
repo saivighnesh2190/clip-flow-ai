@@ -9,18 +9,17 @@ import {
   Sparkles,
   KeyRound,
   Compass,
-  Brain,
-  ArrowRight,
+  ArrowUpRight,
   Loader2,
   Lightbulb,
-  ChevronRight,
 } from "lucide-react";
 
 interface AIInsightsProps {
   stats: Record<string, unknown>;
+  isDemo?: boolean;
 }
 
-export default function AIInsights({ stats }: AIInsightsProps) {
+export default function AIInsights({ stats, isDemo = false }: AIInsightsProps) {
   const [quickInsight, setQuickInsight] = useState<string>("");
   const [recommendation, setRecommendation] = useState<{
     topic: string;
@@ -32,11 +31,7 @@ export default function AIInsights({ stats }: AIInsightsProps) {
     insight: boolean;
     recommendation: boolean;
     analysis: boolean;
-  }>({
-    insight: false,
-    recommendation: false,
-    analysis: false,
-  });
+  }>({ insight: false, recommendation: false, analysis: false });
   const [showAnalysis, setShowAnalysis] = useState(false);
   const [hasApiKey, setHasApiKey] = useState(false);
   const [apiKey, setApiKey] = useState<string | null>(null);
@@ -50,8 +45,7 @@ export default function AIInsights({ stats }: AIInsightsProps) {
         const key = await getGeminiApiKey();
         setApiKey(key);
         setHasApiKey(Boolean(key));
-      } catch (error) {
-        console.error("Error loading API key:", error);
+      } catch {
         setHasApiKey(false);
       } finally {
         setCheckingKey(false);
@@ -72,9 +66,7 @@ export default function AIInsights({ stats }: AIInsightsProps) {
       const data = await response.json();
       setQuickInsight(data.insight || "");
     } catch {
-      setQuickInsight(
-        "Unable to generate diagnostic. Please check your Gemini API key."
-      );
+      setQuickInsight("Unable to generate diagnostic. Verify your Gemini key.");
     } finally {
       setLoading((prev) => ({ ...prev, insight: false }));
     }
@@ -111,25 +103,66 @@ export default function AIInsights({ stats }: AIInsightsProps) {
       const data = await response.json();
       setDetailedAnalysis(data.analysis || "");
     } catch {
-      setDetailedAnalysis("Unable to generate comprehensive analysis.");
+      setDetailedAnalysis("Unable to generate full report.");
     } finally {
       setLoading((prev) => ({ ...prev, analysis: false }));
     }
   };
 
   useEffect(() => {
-    if (hasStats && apiKey) {
+    if (hasStats && apiKey && !isDemo) {
       fetchQuickInsight();
       fetchRecommendation();
     }
-  }, [hasStats, apiKey, fetchQuickInsight, fetchRecommendation]);
+  }, [hasStats, apiKey, isDemo, fetchQuickInsight, fetchRecommendation]);
+
+  if (isDemo) {
+    return (
+      <div className="space-y-4">
+        <div className="panel rounded-md p-5 space-y-3 border-[var(--signal-mint)]/35">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-mint uppercase tracking-wider font-semibold">
+              <Sparkles className="w-3.5 h-3.5" />
+              Diagnostic Preview
+            </span>
+            <Badge variant="gold">DEMO</Badge>
+          </div>
+          <p className="text-sm font-medium text-foreground leading-relaxed">
+            Strong graph and greedy foundation (1,620 CF), but bitmasks and
+            monotonic stack volume lag behind peers at Expert.
+          </p>
+        </div>
+
+        <div className="panel rounded-md p-5 space-y-3">
+          <span className="index-label block">PRESCRIBED FOCUS</span>
+          <p className="font-display font-semibold text-foreground text-base">
+            Bitmasks &amp; Monotonic Stacks
+          </p>
+          <div className="space-y-1.5 font-mono text-xs">
+            {[
+              "LC-739  Daily Temperatures",
+              "LC-84   Largest Rectangle",
+              "CF-1895C Torn Lucky Ticket",
+            ].map((item) => (
+              <div
+                key={item}
+                className="px-3 py-2 rounded-[4px] bg-background border border-border text-foreground"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (checkingKey) {
     return (
-      <div className="p-6 surface-card rounded-2xl text-center">
-        <div className="flex items-center justify-center gap-2 text-muted-foreground text-xs">
-          <Loader2 className="w-4 h-4 animate-spin text-primary" />
-          <span>Checking AI configuration...</span>
+      <div className="p-6 panel rounded-md text-center">
+        <div className="flex items-center justify-center gap-2 text-muted-foreground font-mono text-xs">
+          <Loader2 className="w-3.5 h-3.5 animate-spin text-mint" />
+          <span>Checking key status...</span>
         </div>
       </div>
     );
@@ -137,35 +170,30 @@ export default function AIInsights({ stats }: AIInsightsProps) {
 
   if (!hasApiKey) {
     return (
-      <div className="p-6 surface-card rounded-2xl apple-intelligence-aura">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
-            <KeyRound className="w-5 h-5 text-amber-500" />
+      <div className="p-5 panel rounded-md space-y-4">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-[4px] border border-[var(--signal-amber)]/35 bg-amber-soft flex items-center justify-center shrink-0">
+            <KeyRound className="w-4 h-4 text-amber-signal" />
           </div>
           <div>
-            <h3 className="font-semibold text-sm text-foreground tracking-tight">
-              Gemini AI Insights
+            <h3 className="font-display font-semibold text-sm text-foreground">
+              Gemini Key Standby
             </h3>
-            <p className="text-xs text-muted-foreground">API key required</p>
+            <p className="font-mono text-[10px] text-muted-foreground uppercase">
+              BYOK // ENCRYPTED
+            </p>
           </div>
         </div>
 
-        <p className="text-xs text-muted-foreground leading-relaxed mb-5">
-          Add your free Gemini API key in Profile to unlock personalized topic
-          recommendations and progressive zero-spoiler hints.
+        <p className="text-xs text-muted-foreground leading-relaxed">
+          Add your free Gemini API key in Profile to unlock live gap analysis
+          and the 4-tier zero-spoiler hint ladder.
         </p>
 
-        <Button
-          size="sm"
-          className="w-full h-9 rounded-full apple-button-prominent text-xs font-medium"
-          asChild
-        >
-          <Link
-            href="/profile"
-            className="flex items-center justify-center gap-1.5"
-          >
-            Add API Key
-            <ArrowRight className="w-3.5 h-3.5" />
+        <Button size="sm" variant="default" className="w-full" asChild>
+          <Link href="/profile">
+            Configure Key
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </Button>
       </div>
@@ -174,21 +202,13 @@ export default function AIInsights({ stats }: AIInsightsProps) {
 
   if (!hasStats) {
     return (
-      <div className="p-6 surface-card rounded-2xl">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-            <Compass className="w-5 h-5 text-primary" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-sm text-foreground tracking-tight">
-              Awaiting Stats
-            </h3>
-            <p className="text-xs text-muted-foreground">Connect a platform</p>
-          </div>
+      <div className="p-5 panel rounded-md space-y-2.5">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+          <Compass className="w-4 h-4 text-mint" />
+          <span>AWAITING DATA</span>
         </div>
         <p className="text-xs text-muted-foreground leading-relaxed">
-          Link your LeetCode or Codeforces handle above to generate tailored
-          practice insights.
+          Link a public handle to generate personalized diagnostics.
         </p>
       </div>
     );
@@ -196,125 +216,80 @@ export default function AIInsights({ stats }: AIInsightsProps) {
 
   return (
     <div className="space-y-4">
-      <div className="p-5 surface-card rounded-2xl apple-intelligence-aura">
-        <div className="flex items-center justify-between mb-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-primary" />
-            </div>
-            <div>
-              <h4 className="font-semibold text-sm text-foreground tracking-tight">
-                Quick Insight
-              </h4>
-              <p className="text-[11px] text-muted-foreground">Gemini Analysis</p>
-            </div>
-          </div>
-          <Badge variant="blue" className="text-[10px] py-0 px-2">
-            Live
-          </Badge>
+      <div className="p-5 panel rounded-md border-[var(--signal-mint)]/35 space-y-3">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-mint uppercase tracking-wider font-semibold">
+            <Sparkles className="w-3.5 h-3.5" />
+            Quick Diagnostic
+          </span>
+          <Badge variant="jade">LIVE</Badge>
         </div>
 
         {loading.insight ? (
-          <div className="flex items-center gap-2 py-3 text-xs text-muted-foreground">
-            <Loader2 className="w-4 h-4 animate-spin text-primary" />
-            <span>Analyzing profile...</span>
+          <div className="flex items-center gap-2 py-2 font-mono text-xs text-muted-foreground">
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-mint" />
+            <span>Analyzing...</span>
           </div>
         ) : (
-          <div className="p-3.5 rounded-xl surface-inset text-xs text-foreground leading-relaxed">
-            {quickInsight ||
-              "Solve two medium Greedy problems today to sharpen invariant recognition."}
-          </div>
-        )}
-      </div>
-
-      <div className="p-5 surface-card rounded-2xl">
-        <div className="flex items-center justify-between mb-3.5">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-              <Brain className="w-4 h-4 text-amber-500" />
-            </div>
-            <div>
-              <h4 className="font-semibold text-sm text-foreground tracking-tight">
-                Recommended Focus
-              </h4>
-              <p className="text-[11px] text-muted-foreground">Next Practice</p>
-            </div>
-          </div>
-          <Badge variant="gold" className="text-[10px] py-0 px-2">
-            Daily
-          </Badge>
-        </div>
-
-        {loading.recommendation ? (
-          <div className="flex items-center gap-2 py-3 text-xs text-muted-foreground">
-            <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
-            <span>Generating recommendations...</span>
-          </div>
-        ) : recommendation ? (
-          <div className="space-y-3">
-            <div>
-              <p className="font-semibold text-sm text-foreground tracking-tight">
-                {recommendation.topic}
-              </p>
-              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                {recommendation.reason}
-              </p>
-            </div>
-
-            <div className="space-y-1.5 pt-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Suggested Problems
-              </span>
-              <div className="flex flex-col gap-1.5">
-                {recommendation.problems.map((problem, index) => (
-                  <div
-                    key={index}
-                    className="p-2.5 rounded-lg surface-inset flex items-center justify-between text-xs text-foreground"
-                  >
-                    <span className="truncate pr-2 font-medium">{problem}</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <p className="text-xs text-muted-foreground">
-            Keep solving to unlock focused topic suggestions.
+          <p className="text-xs text-foreground leading-relaxed">
+            {quickInsight || "Solve two medium Greedy problems today."}
           </p>
         )}
       </div>
 
-      {!showAnalysis && (
+      <div className="p-5 panel rounded-md space-y-3">
+        <span className="index-label block">DAILY FOCUS</span>
+        {loading.recommendation ? (
+          <div className="flex items-center gap-2 py-2 font-mono text-xs text-muted-foreground">
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-signal" />
+            <span>Generating...</span>
+          </div>
+        ) : recommendation ? (
+          <div className="space-y-2.5">
+            <p className="font-display font-semibold text-sm text-foreground">
+              {recommendation.topic}
+            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {recommendation.reason}
+            </p>
+            <div className="space-y-1.5 pt-1 font-mono text-xs">
+              {recommendation.problems.map((p, i) => (
+                <div
+                  key={i}
+                  className="px-3 py-2 rounded-[4px] bg-background border border-border text-foreground truncate"
+                >
+                  {p}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="text-xs text-muted-foreground">
+            Keep solving to unlock recommendations.
+          </p>
+        )}
+      </div>
+
+      {!showAnalysis ? (
         <Button
           onClick={fetchDetailedAnalysis}
           variant="outline"
           size="sm"
-          className="w-full h-9 rounded-full apple-glass-pill text-xs font-medium text-foreground"
+          className="w-full"
         >
-          <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-          Generate Full Report
+          <Lightbulb className="w-3.5 h-3.5 text-amber-signal" />
+          Full Report
         </Button>
-      )}
-
-      {showAnalysis && (
-        <div className="p-5 surface-card rounded-2xl">
-          <div className="flex items-center justify-between mb-3">
-            <h4 className="font-semibold text-sm text-foreground">
-              Detailed Report
-            </h4>
-            <Badge variant="outline" className="text-[10px]">
-              Gemini
-            </Badge>
-          </div>
-
+      ) : (
+        <div className="p-5 panel rounded-md space-y-2.5">
+          <span className="index-label block">FULL REPORT</span>
           {loading.analysis ? (
-            <div className="flex items-center gap-2 py-4 text-xs text-muted-foreground">
-              <Loader2 className="w-4 h-4 animate-spin text-primary" />
-              <span>Compiling report...</span>
+            <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-mint" />
+              <span>Compiling...</span>
             </div>
           ) : (
-            <div className="p-3.5 rounded-xl surface-inset text-xs text-foreground leading-relaxed max-h-80 overflow-y-auto whitespace-pre-wrap">
+            <div className="p-3 rounded-[4px] bg-background border border-border text-xs text-foreground leading-relaxed max-h-72 overflow-y-auto whitespace-pre-wrap">
               {detailedAnalysis}
             </div>
           )}

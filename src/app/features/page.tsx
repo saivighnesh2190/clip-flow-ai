@@ -19,159 +19,99 @@ import {
 export const metadata: Metadata = {
   title: "Features — ClipFlow",
   description:
-    "Explore the multi-platform tracking, diagnostics, analytics, and roadmap features inside ClipFlow.",
+    "Explore multi-platform tracking, diagnostics, analytics, and roadmap features inside ClipFlow.",
 };
 
-const featureGroups = [
+const groups = [
   {
-    category: "Progress Tracking",
+    idx: "01",
+    name: "Progress Tracking",
     items: [
-      {
-        title: "Multi-Platform Sync",
-        description:
-          "Connect LeetCode and Codeforces using public handles to view stats in one place.",
-        icon: Link2,
-      },
-      {
-        title: "On-Demand Refresh",
-        description:
-          "Pull fresh solved counts, difficulty breakdowns, and contest ratings anytime.",
-        icon: Zap,
-      },
-      {
-        title: "Historical Snapshots",
-        description:
-          "Daily progress snapshots build long-term activity charts automatically.",
-        icon: BarChart3,
-      },
+      { title: "Multi-Platform Sync", desc: "Connect public LeetCode and Codeforces handles in one ledger.", icon: Link2 },
+      { title: "On-Demand Refresh", desc: "Pull fresh solve counts, ratings, and tags anytime.", icon: Zap },
+      { title: "Historical Snapshots", desc: "Daily records build longitudinal activity charts.", icon: BarChart3 },
     ],
   },
   {
-    category: "AI Guidance",
+    idx: "02",
+    name: "AI Guidance",
     items: [
-      {
-        title: "Topic Recommendations",
-        description:
-          "Receive focused practice suggestions grounded in your actual solved history.",
-        icon: Brain,
-      },
-      {
-        title: "Weakness Diagnostics",
-        description:
-          "Spot lagging algorithmic patterns before technical screening rounds.",
-        icon: Target,
-      },
-      {
-        title: "4-Tier Hint Ladder",
-        description:
-          "Unlock intuition, invariant, edge cases, and pseudocode without instant spoilers.",
-        icon: Map,
-      },
+      { title: "Topic Recommendations", desc: "Focused suggestions grounded in your real solve history.", icon: Brain },
+      { title: "Weakness Diagnostics", desc: "Flag lagging patterns before technical screens.", icon: Target },
+      { title: "4-Tier Hint Ladder", desc: "Intuition, invariant, edge cases, then complexity.", icon: Map },
     ],
   },
   {
-    category: "Analytics & Habits",
+    idx: "03",
+    name: "Analytics & Habits",
     items: [
-      {
-        title: "Time-Range Views",
-        description:
-          "Inspect 30-day, 90-day, and 1-year trends across both competitive platforms.",
-        icon: Clock,
-      },
-      {
-        title: "Domain Skill Matrix",
-        description:
-          "Measure progress across six core domains from Greedy to Trees & Graphs.",
-        icon: TrendingUp,
-      },
-      {
-        title: "Streaks & Goals",
-        description:
-          "Set daily, weekly, or rating targets and keep your practice habit visible.",
-        icon: Flame,
-      },
+      { title: "Time-Range Views", desc: "Switch between 30-day, 90-day, and 1-year windows.", icon: Clock },
+      { title: "Skill Matrix", desc: "Track six core competitive programming domains.", icon: TrendingUp },
+      { title: "Streaks & Goals", desc: "Daily, weekly, and rating targets stay visible.", icon: Flame },
     ],
   },
   {
-    category: "Roadmap",
+    idx: "04",
+    name: "Planned Roadmap",
     items: [
-      {
-        title: "Club Leaderboards",
-        description:
-          "Planned: compare weekly progress with peers inside university coding clubs.",
-        icon: Users,
-      },
-      {
-        title: "Study Groups",
-        description:
-          "Planned: shared interview prep tracks for small accountability circles.",
-        icon: BookOpen,
-      },
-      {
-        title: "Shareable Summaries",
-        description:
-          "Planned: exportable progress snapshots for portfolios and resumes.",
-        icon: Share2,
-      },
+      { title: "Club Leaderboards", desc: "Weekly comparison tables for college coding clubs.", icon: Users },
+      { title: "Study Groups", desc: "Shared interview tracks for accountability groups.", icon: BookOpen },
+      { title: "Shareable Summaries", desc: "Exportable snapshots for resumes and portfolios.", icon: Share2 },
     ],
   },
 ];
 
 export default function FeaturesPage() {
   return (
-    <main className="min-h-screen apple-canvas-ambient text-foreground">
+    <main className="min-h-screen terminal-canvas text-foreground">
       <Navbar />
 
-      <section className="pt-28 pb-14 md:pt-36 md:pb-20 border-b border-border/60">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
-            Features
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] text-foreground mb-5">
-            Everything you need to master DSA.
-          </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Purpose-built tracking, domain diagnostics, and guided practice for
-            students and competitive programmers.
-          </p>
+      <section className="pt-[108px] pb-14 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="index-label mb-3">CAPABILITIES // FULL SPEC</p>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.03] mb-4">
+              Every tool for deliberate DSA prep<span className="text-mint">.</span>
+            </h1>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Built for students and competitive programmers who want clean
+              telemetry over cluttered dashboards.
+            </p>
+          </div>
         </div>
       </section>
 
-      {featureGroups.map((section, idx) => (
-        <section
-          key={section.category}
-          className={`py-16 md:py-20 border-b border-border/60 ${
-            idx % 2 === 1 ? "bg-secondary/25" : ""
-          }`}
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-8">
-              {section.category}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {section.items.map((item) => {
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+        {groups.map((g) => (
+          <section key={g.name}>
+            <div className="flex items-baseline gap-3 mb-5">
+              <span className="font-mono text-xs text-mint">{g.idx}</span>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
+                {g.name}
+              </h2>
+            </div>
+
+            <div className="bento-frame rounded-md overflow-hidden grid-cols-1 md:grid-cols-3">
+              {g.items.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div
-                    key={item.title}
-                    className="surface-card surface-card-interactive rounded-2xl p-6"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4">
-                      <Icon className="w-5 h-5" />
+                  <div key={item.title} className="bento-cell p-6 space-y-3">
+                    <div className="w-9 h-9 rounded-[4px] border border-border bg-surface-2 flex items-center justify-center text-mint">
+                      <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-base font-semibold text-foreground mb-2 tracking-tight">
+                    <h3 className="font-display font-semibold text-base text-foreground tracking-tight">
                       {item.title}
                     </h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      {item.description}
+                      {item.desc}
                     </p>
                   </div>
                 );
               })}
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        ))}
+      </div>
 
       <Footer />
     </main>

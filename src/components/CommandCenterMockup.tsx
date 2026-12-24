@@ -1,369 +1,311 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import {
-  Flame,
-  Sparkles,
-  Lightbulb,
-  Lock,
-  Unlock,
-  Terminal,
-  TrendingUp,
-  Layers,
-  Activity,
-} from "lucide-react";
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
+import { Lock, Unlock, Terminal, Lightbulb } from "lucide-react";
 
-const heatmapData = [
-  [0, 1, 2, 3, 2, 4, 3],
-  [1, 2, 4, 2, 3, 1, 0],
-  [2, 3, 3, 4, 4, 2, 3],
-  [0, 1, 3, 2, 1, 3, 4],
-  [2, 4, 3, 1, 4, 3, 2],
-  [3, 2, 4, 4, 3, 2, 4],
-  [1, 3, 2, 4, 3, 4, 3],
-  [2, 3, 4, 3, 2, 4, 4],
-  [1, 2, 3, 2, 3, 1, 2],
-  [3, 4, 3, 4, 2, 3, 4],
+const ratingSeries = [
+  { round: "R952", rating: 1318 },
+  { round: "R958", rating: 1364 },
+  { round: "R962", rating: 1349 },
+  { round: "R969", rating: 1412 },
+  { round: "R974", rating: 1468 },
+  { round: "R981", rating: 1451 },
+  { round: "R986", rating: 1524 },
+  { round: "R993", rating: 1582 },
+  { round: "R998", rating: 1620 },
 ];
 
-const topicBreakdown = [
-  { name: "Dynamic Programming", solved: 82, total: 120, color: "bg-primary" },
-  { name: "Graphs & BFS/DFS", solved: 94, total: 110, color: "bg-emerald-500" },
-  { name: "Binary Search", solved: 41, total: 60, color: "bg-primary" },
-  {
-    name: "Monotonic Stack (Gap)",
-    solved: 14,
-    total: 45,
-    color: "bg-rose-500",
-    isGap: true,
-  },
+const topicGaps = [
+  { label: "Graphs / DSU", pct: 86, tone: "dot-mint", value: "94/110" },
+  { label: "Dynamic Prog", pct: 68, tone: "bg-foreground", value: "82/120" },
+  { label: "Binary Search", pct: 62, tone: "dot-amber", value: "37/60" },
+  { label: "Monotonic Stack", pct: 31, tone: "dot-rose", value: "14/45", gap: true },
 ];
 
-const recentActivity = [
-  {
-    id: "LC 739",
-    title: "Daily Temperatures",
-    platform: "LeetCode",
-    difficulty: "Medium",
-    verdict: "Accepted",
-    time: "2h ago",
-  },
-  {
-    id: "CF 1985D",
-    title: "Manhattan Circle",
-    platform: "Codeforces",
-    difficulty: "1100",
-    verdict: "Accepted",
-    time: "5h ago",
-  },
-  {
-    id: "LC 239",
-    title: "Sliding Window Maximum",
-    platform: "LeetCode",
-    difficulty: "Hard",
-    verdict: "TLE → Reviewed",
-    time: "Yesterday",
-  },
-  {
-    id: "CF 1974C",
-    title: "Beautiful Triple Pairs",
-    platform: "Codeforces",
-    difficulty: "1400",
-    verdict: "Accepted",
-    time: "2d ago",
-  },
+const miniHeatmap = [
+  [1, 2, 0, 3, 2, 4, 3],
+  [2, 1, 3, 2, 4, 2, 1],
+  [0, 3, 2, 4, 3, 3, 4],
+  [2, 2, 4, 1, 3, 2, 3],
+  [3, 4, 2, 3, 4, 4, 2],
+  [1, 3, 3, 4, 2, 3, 4],
+  [2, 1, 2, 3, 4, 2, 3],
+  [3, 4, 3, 2, 3, 4, 4],
+  [1, 2, 4, 3, 2, 1, 3],
+  [2, 3, 3, 4, 4, 3, 4],
+  [0, 2, 3, 2, 3, 4, 2],
+  [3, 4, 4, 3, 4, 3, 4],
+];
+
+const submissionLog = [
+  { id: "LC-739", title: "Daily Temperatures", tag: "STACK", verdict: "AC", ms: "14ms", ok: true },
+  { id: "CF-1985D", title: "Manhattan Circle", tag: "MATH", verdict: "AC", ms: "46ms", ok: true },
+  { id: "LC-239", title: "Sliding Window Max", tag: "DEQUE", verdict: "TLE", ms: "—", ok: false },
+  { id: "CF-1974C", title: "Beautiful Triple Pairs", tag: "HASH", verdict: "AC", ms: "62ms", ok: true },
 ];
 
 export default function CommandCenterMockup() {
-  const [activeTab, setActiveTab] = useState<"insights" | "drill" | "activity">(
-    "insights"
-  );
-  const [hintOpen, setHintOpen] = useState(false);
+  const [tab, setTab] = useState<"telemetry" | "hints" | "log">("telemetry");
+  const [unlockedTiers, setUnlockedTiers] = useState<number>(1);
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+
+  const isDark = resolvedTheme !== "light";
+  const accentStroke = isDark ? "#34d399" : "#047857";
+  const gridStroke = isDark ? "#20242d" : "#d4cdc0";
+  const tickFill = isDark ? "#8f96a4" : "#59544b";
+
+  const hints = [
+    {
+      t: "T1",
+      name: "Intuition",
+      spoiler: "0%",
+      body: "Each bar expands left and right until blocked by a strictly shorter bar.",
+    },
+    {
+      t: "T2",
+      name: "Invariant",
+      spoiler: "25%",
+      body: "Keep stack indices sorted by increasing height; popping locks the right bound.",
+    },
+    {
+      t: "T3",
+      name: "Trap",
+      spoiler: "60%",
+      body: "Append a sentinel height of 0 so residual bars flush at the end in one pass.",
+    },
+    {
+      t: "T4",
+      name: "Complexity",
+      spoiler: "FULL",
+      body: "O(N) time amortized — each index pushes once and pops once. O(N) stack space.",
+    },
+  ];
 
   return (
-    <div className="relative mx-auto max-w-5xl rounded-2xl surface-elevated overflow-hidden">
-      {/* Window Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-border bg-secondary/40 select-none">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/75" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/75" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/75" />
-          </div>
-          <span className="font-mono text-[11px] text-muted-foreground hidden sm:inline-flex items-center gap-1.5">
-            <Terminal className="w-3 h-3 text-primary" />
-            clipflow / workspace
-          </span>
+    <div className="panel crosshair-corner rounded-lg overflow-hidden">
+      {/* Terminal Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-border bg-surface-2">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+          <Terminal className="w-3.5 h-3.5 text-mint" />
+          <span className="text-foreground font-medium">clipflow</span>
+          <span className="opacity-50">/</span>
+          <span>sample-telemetry</span>
         </div>
 
-        {/* Interactive Tab Switcher */}
+        {/* Sharp Segmented Switcher */}
         <div
-          className="tactical-switcher inline-flex items-center"
+          className="inline-flex border border-border rounded-[4px] overflow-hidden bg-background"
           role="tablist"
-          aria-label="Preview workspace tabs"
+          aria-label="Preview modes"
         >
           {(
             [
-              { id: "insights", label: "Diagnostic", icon: Sparkles },
-              { id: "drill", label: "Hint Ladder", icon: Layers },
-              { id: "activity", label: "Activity", icon: Activity },
+              { id: "telemetry", label: "TELEMETRY" },
+              { id: "hints", label: "HINTS" },
+              { id: "log", label: "LOG" },
             ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
+          ).map((item) => {
+            const active = tab === item.id;
             return (
               <button
-                key={tab.id}
+                key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
+                onClick={() => setTab(item.id)}
+                className={`px-2.5 py-1 font-mono text-[10px] tracking-wider transition-colors cursor-pointer ${
                   active
-                    ? "bg-card text-foreground shadow-xs border border-border/80"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-foreground text-background font-semibold"
+                    : "text-muted-foreground hover:text-foreground hover:bg-surface-2"
                 }`}
               >
-                <Icon className="w-3 h-3" />
-                <span>{tab.label}</span>
+                {item.label}
               </button>
             );
           })}
         </div>
 
-        <div className="hidden md:flex items-center gap-2 font-mono text-[11px]">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            LC Synced
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 tabular-nums">
-            CF 1,620
-          </span>
-        </div>
+        <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] text-mint">
+          <span className="w-1.5 h-1.5 rounded-full dot-mint" />
+          SAMPLE FEED
+        </span>
       </div>
 
-      {/* Main Body */}
-      <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Left Column: Unified Summary (5 Cols) */}
-        <div className="lg:col-span-5 space-y-4">
-          {/* Profile Summary */}
-          <div className="flex items-center justify-between p-3.5 rounded-xl surface-inset">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center font-mono text-xs font-semibold text-primary">
-                SV
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground leading-tight">
-                  saivighnesh
+      {/* Body */}
+      <div className="p-4 sm:p-5">
+        {tab === "telemetry" && (
+          <div className="space-y-4 animate-fade-in">
+            {/* Top Metric Trio */}
+            <div className="grid grid-cols-3 border border-border rounded-[6px] divide-x divide-border bg-surface-2/60 tabular-nums">
+              <div className="p-3">
+                <p className="index-label mb-1.5">Solved</p>
+                <p className="font-mono text-xl sm:text-2xl font-bold text-foreground">
+                  407
                 </p>
-                <p className="text-xs font-mono text-muted-foreground tabular-nums mt-0.5">
-                  LC 1,842 • CF Specialist
+                <p className="font-mono text-[10px] text-mint mt-0.5">+18 wk</p>
+              </div>
+              <div className="p-3">
+                <p className="index-label mb-1.5">CF Rating</p>
+                <p className="font-mono text-xl sm:text-2xl font-bold text-foreground">
+                  1,620
+                </p>
+                <p className="font-mono text-[10px] text-mint mt-0.5">
+                  +302 delta
+                </p>
+              </div>
+              <div className="p-3">
+                <p className="index-label mb-1.5">Gap Alert</p>
+                <p className="font-mono text-xl sm:text-2xl font-bold text-rose-signal">
+                  31%
+                </p>
+                <p className="font-mono text-[10px] text-muted-foreground mt-0.5 truncate">
+                  Mono Stack
                 </p>
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-[11px] font-mono text-amber-600 dark:text-amber-400 font-medium tabular-nums">
-              <Flame className="w-3 h-3" />
-              48d
-            </div>
-          </div>
-
-          {/* Solved Distribution */}
-          <div className="p-4 rounded-xl surface-inset space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                Unified Solved
-              </span>
-              <span className="text-sm font-mono font-semibold text-foreground tabular-nums">
-                407{" "}
-                <span className="text-xs text-muted-foreground font-normal">
-                  problems
-                </span>
-              </span>
-            </div>
-
-            <div className="h-2 rounded-full bg-background overflow-hidden flex gap-0.5 p-0.5 border border-border/60">
-              <div
-                className="h-full bg-emerald-500 rounded-l-full"
-                style={{ width: "35%" }}
-                title="Easy: 142"
-              />
-              <div
-                className="h-full bg-amber-500"
-                style={{ width: "53%" }}
-                title="Medium: 218"
-              />
-              <div
-                className="h-full bg-rose-500 rounded-r-full"
-                style={{ width: "12%" }}
-                title="Hard: 47"
-              />
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 pt-0.5 text-center tabular-nums">
-              <div>
-                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium block">
-                  Easy
-                </span>
-                <span className="text-sm font-mono font-semibold text-foreground">
-                  142
+            {/* Real Recharts Area Curve */}
+            <div className="border border-border rounded-[6px] p-3.5 bg-background/40">
+              <div className="flex items-center justify-between mb-2">
+                <span className="index-label">Rating Trajectory (9 Rounds)</span>
+                <span className="font-mono text-[10px] text-mint">
+                  PEAK 1,620 • EXPERT
                 </span>
               </div>
-              <div>
-                <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium block">
-                  Medium
-                </span>
-                <span className="text-sm font-mono font-semibold text-foreground">
-                  218
-                </span>
-              </div>
-              <div>
-                <span className="text-[11px] text-rose-600 dark:text-rose-400 font-medium block">
-                  Hard
-                </span>
-                <span className="text-sm font-mono font-semibold text-foreground">
-                  47
-                </span>
+              <div className="h-[148px] w-full">
+                {mounted && (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={ratingSeries}
+                      margin={{ top: 6, right: 6, left: -24, bottom: 0 }}
+                    >
+                      <defs>
+                        <linearGradient
+                          id="mintAreaFill"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor={accentStroke}
+                            stopOpacity={0.28}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor={accentStroke}
+                            stopOpacity={0}
+                          />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid
+                        strokeDasharray="2 4"
+                        stroke={gridStroke}
+                        vertical={false}
+                      />
+                      <XAxis
+                        dataKey="round"
+                        tick={{ fontSize: 10, fill: tickFill, fontFamily: "var(--font-mono)" }}
+                        axisLine={{ stroke: gridStroke }}
+                        tickLine={false}
+                      />
+                      <YAxis
+                        domain={[1250, 1680]}
+                        tick={{ fontSize: 10, fill: tickFill, fontFamily: "var(--font-mono)" }}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: isDark ? "#0e1015" : "#fbfaf6",
+                          border: `1px solid ${isDark ? "#323846" : "#b4ab9a"}`,
+                          borderRadius: "4px",
+                          fontSize: "11px",
+                          fontFamily: "var(--font-mono)",
+                          color: isDark ? "#f2f0ea" : "#141310",
+                        }}
+                      />
+                      <Area
+                        type="monotone"
+                        dataKey="rating"
+                        stroke={accentStroke}
+                        strokeWidth={2}
+                        fill="url(#mintAreaFill)"
+                        activeDot={{ r: 4, fill: accentStroke, strokeWidth: 0 }}
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                )}
               </div>
             </div>
-          </div>
 
-          {/* Topic Coverage */}
-          <div className="p-4 rounded-xl surface-inset space-y-3">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
-              Pattern Coverage
-            </span>
-
-            <div className="space-y-2.5 text-xs">
-              {topicBreakdown.map((topic) => {
-                const pct = Math.round((topic.solved / topic.total) * 100);
-                return (
-                  <div key={topic.name}>
-                    <div className="flex justify-between mb-1 tabular-nums">
+            {/* Bottom Split: Domain Bars + Mini Heatmap */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="border border-border rounded-[6px] p-3 space-y-2 bg-background/40">
+                <span className="index-label block">Pattern Coverage</span>
+                {topicGaps.map((t) => (
+                  <div key={t.label} className="space-y-1 tabular-nums">
+                    <div className="flex justify-between font-mono text-[10px]">
                       <span
                         className={
-                          topic.isGap
-                            ? "text-rose-600 dark:text-rose-400 font-medium"
-                            : "text-muted-foreground"
+                          t.gap ? "text-rose-signal font-semibold" : "text-muted-foreground"
                         }
                       >
-                        {topic.name}
+                        {t.label}
                       </span>
-                      <span
-                        className={`font-mono ${
-                          topic.isGap
-                            ? "text-rose-600 dark:text-rose-400 font-semibold"
-                            : "text-foreground"
-                        }`}
-                      >
-                        {topic.solved}/{topic.total}
-                      </span>
+                      <span className="text-foreground">{t.value}</span>
                     </div>
-                    <div className="h-1.5 rounded-full bg-background overflow-hidden border border-border/50">
+                    <div className="h-[4px] bg-surface-2 overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${topic.color}`}
-                        style={{ width: `${pct}%` }}
+                        className={`h-full ${t.tone}`}
+                        style={{ width: `${t.pct}%` }}
                       />
                     </div>
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Dynamic Tab View (7 Cols) */}
-        <div className="lg:col-span-7 flex flex-col justify-between gap-4">
-          {activeTab === "insights" && (
-            <div className="flex-1 flex flex-col justify-between gap-4 animate-fade-in">
-              <div className="p-5 rounded-xl surface-inset border-primary/20 space-y-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-primary" />
-                    <span className="text-xs font-semibold text-foreground">
-                      Pattern Gap Diagnostic
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                    High Priority
-                  </span>
-                </div>
-
-                <div className="space-y-1.5">
-                  <p className="text-sm font-semibold text-foreground">
-                    Monotonic Stack &amp; Sliding Window Minimums
-                  </p>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Recent submissions show 3 timeout failures on range-maximum
-                    problems. Replacing nested scans with a monotonic deque cuts
-                    time complexity from O(N·K) down to O(N).
-                  </p>
-                </div>
-
-                {/* Targeted Problem */}
-                <div className="p-3.5 rounded-lg bg-card border border-border space-y-2.5">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 font-semibold">
-                          HARD
-                        </span>
-                        <span className="text-xs font-semibold text-foreground">
-                          84. Largest Rectangle in Histogram
-                        </span>
-                      </div>
-                      <p className="text-[11px] font-mono text-muted-foreground">
-                        Target: 25 min • Expected Space: O(N)
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setHintOpen(!hintOpen)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium rounded-full apple-glass-pill text-foreground cursor-pointer"
-                      aria-expanded={hintOpen}
-                    >
-                      <Lightbulb className="w-3 h-3 text-amber-500" />
-                      {hintOpen ? "Hide Hint" : "Show Hint"}
-                    </button>
-                  </div>
-
-                  {hintOpen && (
-                    <div className="pt-2.5 border-t border-border text-xs text-muted-foreground leading-relaxed animate-fade-in">
-                      Keep indices in the stack so heights stay strictly
-                      increasing. When a shorter bar arrives, pop and compute
-                      area using the popped height as the bottleneck.
-                    </div>
-                  )}
-                </div>
+                ))}
               </div>
 
-              {/* Submission Heatmap */}
-              <div className="p-4 rounded-xl surface-inset">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                    Recent Consistency (Sample)
-                  </span>
-                  <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-medium tabular-nums">
-                    +4 solved today
+              <div className="border border-border rounded-[6px] p-3 flex flex-col justify-between bg-background/40">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="index-label">12-Wk Cadence</span>
+                  <span className="font-mono text-[10px] text-amber-signal">
+                    48d streak
                   </span>
                 </div>
-
-                <div className="grid grid-flow-col grid-rows-7 gap-1.5 justify-start overflow-x-auto pb-1">
-                  {heatmapData.map((col, colIdx) =>
-                    col.map((val, rowIdx) => {
-                      const colors = [
-                        "bg-background border border-border/70",
-                        "bg-emerald-500/25",
-                        "bg-emerald-500/50",
-                        "bg-emerald-500/75",
-                        "bg-emerald-500",
-                      ];
+                <div className="grid grid-flow-col grid-rows-7 gap-1 justify-between">
+                  {miniHeatmap.map((col, ci) =>
+                    col.map((v, ri) => {
+                      const cls =
+                        v === 0
+                          ? "bg-surface-2"
+                          : v === 1
+                          ? "bg-[var(--signal-mint)]/25"
+                          : v === 2
+                          ? "bg-[var(--signal-mint)]/50"
+                          : v === 3
+                          ? "bg-[var(--signal-mint)]/75"
+                          : "bg-[var(--signal-mint)]";
                       return (
                         <div
-                          key={`${colIdx}-${rowIdx}`}
-                          className={`w-3.5 h-3.5 rounded-[3px] ${colors[val]}`}
-                          title={`${val * 2} submissions`}
+                          key={`${ci}-${ri}`}
+                          className={`w-2.5 h-2.5 rounded-[2px] ${cls}`}
                         />
                       );
                     })
@@ -371,148 +313,134 @@ export default function CommandCenterMockup() {
                 </div>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {activeTab === "drill" && (
-            <div className="flex-1 p-5 rounded-xl surface-inset space-y-3 animate-fade-in">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-semibold text-foreground">
-                  4-Tier Progressive Hint Ladder
-                </span>
-                <span className="text-[11px] font-mono text-muted-foreground">
-                  LC 84 • Monotonic Stack
-                </span>
+        {tab === "hints" && (
+          <div className="space-y-3 animate-fade-in">
+            <div className="flex items-center justify-between pb-2.5 border-b border-border">
+              <div>
+                <p className="font-mono text-xs font-semibold text-foreground">
+                  LC-84 // Largest Rectangle in Histogram
+                </p>
+                <p className="font-mono text-[10px] text-muted-foreground mt-0.5">
+                  Click any locked tier to reveal progressively
+                </p>
               </div>
+              <span className="px-2 py-0.5 rounded-[4px] bg-rose-soft text-rose-signal font-mono text-[10px] font-semibold">
+                HARD
+              </span>
+            </div>
 
-              {[
-                {
-                  tier: "T1",
-                  title: "Core Intuition",
-                  level: "0% Spoiler",
-                  unlocked: true,
-                  text: "For each bar, the widest rectangle using its full height extends until a shorter bar blocks it on the left or right.",
-                },
-                {
-                  tier: "T2",
-                  title: "Invariant",
-                  level: "25% Spoiler",
-                  unlocked: true,
-                  text: "Maintain a stack of bar indices with increasing heights so each pop immediately resolves its right boundary.",
-                },
-                {
-                  tier: "T3",
-                  title: "Edge Cases",
-                  level: "60% Spoiler",
-                  unlocked: false,
-                  text: "Flush remaining stack bars with a sentinel height of 0.",
-                },
-                {
-                  tier: "T4",
-                  title: "Pseudocode",
-                  level: "Full Reveal",
-                  unlocked: false,
-                  text: "O(N) time, O(N) auxiliary space.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.tier}
-                  className="p-3 rounded-lg bg-card border border-border flex items-start gap-3"
-                >
-                  <span
-                    className={`px-1.5 py-0.5 rounded font-mono text-[10px] font-semibold shrink-0 mt-0.5 ${
-                      item.unlocked
-                        ? "bg-primary/10 text-primary border border-primary/20"
-                        : "bg-secondary text-muted-foreground border border-border"
+            <div className="space-y-2">
+              {hints.map((h, i) => {
+                const open = i < unlockedTiers;
+                return (
+                  <button
+                    key={h.t}
+                    type="button"
+                    onClick={() => setUnlockedTiers(Math.max(unlockedTiers, i + 1))}
+                    className={`w-full text-left p-3 rounded-[6px] border transition-colors cursor-pointer ${
+                      open
+                        ? "border-[var(--signal-mint)]/40 bg-surface-2"
+                        : "border-border bg-background/50 hover:border-[var(--line-strong)]"
                     }`}
                   >
-                    {item.tier}
-                  </span>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-foreground">
-                        {item.title}
+                    <div className="flex items-center justify-between font-mono text-[11px]">
+                      <span className="flex items-center gap-2 font-semibold text-foreground">
+                        <span className={open ? "text-mint" : "text-muted-foreground"}>
+                          {h.t}
+                        </span>
+                        <span>{h.name}</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-mono text-muted-foreground">
-                        {item.unlocked ? (
-                          <Unlock className="w-3 h-3 text-emerald-500" />
+                      <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
+                        {open ? (
+                          <Unlock className="w-3 h-3 text-mint" />
                         ) : (
                           <Lock className="w-3 h-3" />
                         )}
-                        {item.level}
+                        {h.spoiler}
                       </span>
                     </div>
                     <p
-                      className={`text-xs mt-1 leading-relaxed ${
-                        item.unlocked
-                          ? "text-muted-foreground"
-                          : "text-muted-foreground/50 italic"
+                      className={`text-xs mt-1.5 leading-relaxed ${
+                        open
+                          ? "text-foreground/90"
+                          : "text-muted-foreground/60 font-mono"
                       }`}
                     >
-                      {item.unlocked
-                        ? item.text
-                        : "Locked until requested inside Workspace."}
+                      {open ? h.body : "[ click to unlock tier ]"}
                     </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-muted-foreground">
+              <span className="inline-flex items-center gap-1">
+                <Lightbulb className="w-3 h-3 text-amber-signal" />
+                {unlockedTiers}/4 unlocked
+              </span>
+              {unlockedTiers > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setUnlockedTiers(1)}
+                  className="text-mint hover:underline cursor-pointer"
+                >
+                  reset ladder
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {tab === "log" && (
+          <div className="space-y-3 animate-fade-in">
+            <div className="flex items-center justify-between font-mono text-[10px] text-muted-foreground pb-2 border-b border-border">
+              <span>RECENT SUBMISSIONS // SAMPLE</span>
+              <span className="text-mint">75% AC RATE</span>
+            </div>
+
+            <div className="divide-y divide-border border border-border rounded-[6px] overflow-hidden bg-background/40">
+              {submissionLog.map((row) => (
+                <div
+                  key={row.id}
+                  className="px-3.5 py-3 flex items-center justify-between gap-3 font-mono text-xs"
+                >
+                  <div className="min-w-0 flex items-center gap-3">
+                    <span className="text-muted-foreground shrink-0 text-[11px]">
+                      {row.id}
+                    </span>
+                    <span className="text-foreground font-sans font-medium truncate">
+                      {row.title}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0 text-[10px]">
+                    <span className="hidden sm:inline px-1.5 py-0.5 border border-border rounded-[3px] text-muted-foreground">
+                      {row.tag}
+                    </span>
+                    <span className="text-muted-foreground w-9 text-right tabular-nums">
+                      {row.ms}
+                    </span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-[3px] font-semibold w-9 text-center ${
+                        row.ok
+                          ? "bg-mint-soft text-mint"
+                          : "bg-amber-soft text-amber-signal"
+                      }`}
+                    >
+                      {row.verdict}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
-          )}
 
-          {activeTab === "activity" && (
-            <div className="flex-1 p-5 rounded-xl surface-inset flex flex-col justify-between gap-3 animate-fade-in">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-semibold text-foreground">
-                    Recent Synchronized Submissions
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
-                    <TrendingUp className="w-3 h-3" />
-                    +42 this month
-                  </span>
-                </div>
-
-                <div className="divide-y divide-border rounded-lg border border-border bg-card overflow-hidden">
-                  {recentActivity.map((item) => (
-                    <div
-                      key={item.id}
-                      className="px-3.5 py-3 flex items-center justify-between gap-3 text-xs"
-                    >
-                      <div className="min-w-0">
-                        <p className="font-medium text-foreground truncate">
-                          <span className="font-mono text-muted-foreground mr-2">
-                            {item.id}
-                          </span>
-                          {item.title}
-                        </p>
-                        <p className="text-[11px] text-muted-foreground mt-0.5">
-                          {item.platform} • {item.difficulty}
-                        </p>
-                      </div>
-                      <div className="text-right shrink-0">
-                        <span
-                          className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-medium ${
-                            item.verdict === "Accepted"
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                              : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                          }`}
-                        >
-                          {item.verdict}
-                        </span>
-                        <span className="block text-[10px] text-muted-foreground font-mono mt-0.5">
-                          {item.time}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <p className="text-[11px] text-muted-foreground">
-                Illustrative sample telemetry. Connect your own handles in
-                Workspace to pull live data.
-              </p>
-            </div>
-          )}
-        </div>
+            <p className="font-mono text-[10px] text-muted-foreground">
+              &gt; Connect your public handles in Workspace for live sync.
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

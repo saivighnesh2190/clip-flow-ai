@@ -11,12 +11,12 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen apple-canvas-ambient text-foreground antialiased selection:bg-primary/20 selection:text-primary">
+    <main className="min-h-screen terminal-canvas text-foreground antialiased overflow-x-clip">
       <Navbar />
       <Hero />
       <SocialProof />
-      <LiveDiagnosticDemo />
       <Features />
+      <LiveDiagnosticDemo />
       <HowItWorks />
       <Testimonials />
       <Comparison />
