@@ -1,102 +1,76 @@
 "use client";
 
-import { 
-  GraduationCap, 
-  Trophy, 
-  Briefcase, 
-  Users, 
-  ArrowRight,
-  TrendingUp,
-  Target,
-  Terminal
-} from "lucide-react";
-
-const personas = [
+const tracks = [
   {
-    role: "Campus Placement Sprints",
-    target: "Targeting FAANG & Product Companies",
-    icon: GraduationCap,
-    quote: "Grinding random questions on LeetCode was burning me out. ClipFlow diagnosed that my Graph and Tree DP coverage was at 22%. Three weeks of targeted drills took me through Google and Microsoft technical rounds.",
-    metric: "400+ Problems Indexed",
-    badge: "Tier-1 Placement"
+    idx: "01",
+    role: "Campus Placement Prep",
+    summary:
+      "Replace scattered profile tabs and outdated spreadsheets with a single verified view of your Easy/Medium/Hard balance and weak topics before technical screens.",
+    tag: "INTERVIEWS",
+    focus: "Topic Coverage",
   },
   {
-    role: "Competitive Programming Climb",
-    target: "Codeforces Specialist & Candidate Master",
-    icon: Trophy,
-    quote: "Having my Codeforces contest delta synced side-by-side with LeetCode gives me a single place to inspect contest performance dips. The speed insights helped me break past the 1600 rating barrier.",
-    metric: "1,620 Specialist",
-    badge: "Rating Trajectory"
+    idx: "02",
+    role: "Competitive Rating Climb",
+    summary:
+      "Inspect Codeforces contest trajectory alongside solved tag distributions so you know whether DP, Greedy, or Graphs are actually holding back your rating.",
+    tag: "CONTESTS",
+    focus: "Rating Curve",
   },
   {
-    role: "Structured Daily Consistency",
-    target: "Engineering Students & Self-Taught Devs",
-    icon: Target,
-    quote: "The 45-minute daily practice queue completely removes decision fatigue. You sit down, open ClipFlow, and your two high-yield problems are already prioritized with zero spoilers.",
-    metric: "48-Day Habit Streak",
-    badge: "Habit Engine"
-  }
+    idx: "03",
+    role: "Daily Deliberate Practice",
+    summary:
+      "Set daily or weekly targets, maintain visible streaks, and consult the 4-tier progressive hint ladder instead of spoiling hard problems too early.",
+    tag: "HABITS",
+    focus: "4-Tier Hints",
+  },
 ];
 
 export default function Testimonials() {
   return (
-    <section id="use-cases" className="py-20 md:py-28 border-b border-border/40 relative">
+    <section
+      id="use-cases"
+      className="py-20 md:py-24 border-b border-border bg-surface-1/50"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-xs font-mono text-muted-foreground mb-4">
-            <Users className="w-3.5 h-3.5 text-indigo-500" />
-            <span>Target Workflows</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">
-            Built for serious algorithmic builders.
+        <div className="mb-10">
+          <p className="index-label mb-3">04 // BUILT FOR</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.035em] text-foreground">
+            Three ways builders use ClipFlow.
           </h2>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            From university placement cycles to high-rated contest rounds, engineered for deliberate practice.
-          </p>
         </div>
 
-        {/* Persona Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {personas.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.role}
-                className="obsidian-card rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-6 hover:border-indigo-500/40 transition-all duration-300"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary text-muted-foreground border border-border">
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="text-base font-semibold text-foreground">
-                      {item.role}
-                    </h3>
-                    <p className="text-xs font-mono text-indigo-400 mt-0.5">
-                      {item.target}
-                    </p>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed italic">
-                    "{item.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-border/60 flex items-center justify-between font-mono text-xs">
-                  <span className="text-muted-foreground text-[11px]">Key Outcome:</span>
-                  <span className="text-foreground font-semibold">{item.metric}</span>
-                </div>
+        {/* Editorial Horizontal Ledger Rows */}
+        <div className="border-t border-border divide-y divide-border">
+          {tracks.map((t) => (
+            <div
+              key={t.idx}
+              className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center group"
+            >
+              <div className="md:col-span-4 flex items-baseline gap-4">
+                <span className="font-mono text-xs text-mint tabular-nums shrink-0">
+                  {t.idx}
+                </span>
+                <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+                  {t.role}
+                </h3>
               </div>
-            );
-          })}
+
+              <p className="md:col-span-6 text-sm text-muted-foreground leading-relaxed">
+                {t.summary}
+              </p>
+
+              <div className="md:col-span-2 flex md:flex-col md:items-end gap-2">
+                <span className="font-mono text-[10px] px-2 py-0.5 rounded-[3px] border border-border bg-surface-1 text-foreground">
+                  {t.tag}
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {t.focus}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,113 +1,104 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle, Terminal } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
     id: "faq-1",
-    question: "How does ClipFlow sync progress without requiring my passwords?",
-    answer: "ClipFlow only requires your public usernames for LeetCode and Codeforces. It queries the platforms' public APIs and GraphQL endpoints to retrieve your publicly visible solved list, submission counts, and contest rating history. We never ask for, collect, or store your passwords.",
+    q: "How does ClipFlow sync without my passwords?",
+    a: "It queries public LeetCode GraphQL and Codeforces REST endpoints using only your public handle. Passwords and session cookies are never requested or stored.",
   },
   {
     id: "faq-2",
-    question: "How does the Gemini diagnostic engine analyze my weaknesses?",
-    answer: "ClipFlow categorizes your solved problems into 14 foundational algorithmic patterns (e.g. Monotonic Stack, Disjoint Set Union, 2D State DP). The Gemini engine evaluates your distribution and timeout logs to detect where you are over-relying on brute-force O(N²) approaches or under-practicing core patterns.",
+    q: "Do I need a Gemini API key?",
+    a: "No key is needed for syncing stats, difficulty balance, rating tracking, or the Skill Matrix. Add a free Gemini key in Profile when you want personalized diagnostics and the 4-tier hint coach.",
   },
   {
     id: "faq-3",
-    question: "What makes the 'Zero-Spoiler' hint mode different from regular AI bots?",
-    answer: "Generic LLMs often output the entire solution or code on the first prompt, ruining the learning process. ClipFlow enforces a strict 3-tier disclosure ladder: Level 1 provides the mathematical invariant; Level 2 provides the target time/space complexity; Level 3 provides pseudo-code architecture. You preserve the problem-solving struggle.",
+    q: "Can I preview the dashboard before signing up?",
+    a: "Yes. Open Workspace and either plug in a public handle or click Load Demo Data to explore charts, ratings, and the Skill Matrix immediately.",
   },
   {
     id: "faq-4",
-    question: "Is ClipFlow genuinely free for engineering students?",
-    answer: "Yes. All core capabilities—multi-platform telemetry, unified solved matrix, pattern gap diagnostics, and daily drills—are completely free and open-source. Optional pro team tiers for university clubs and mentor cohorts are planned for future releases.",
+    q: "How is the hint ladder different from ChatGPT?",
+    a: "Regular chat dumps full code on the first prompt. ClipFlow gates guidance behind four explicit tiers—intuition, invariant, edge cases, and complexity—so you reveal only what you need.",
   },
   {
     id: "faq-5",
-    question: "Which platforms are supported right now?",
-    answer: "LeetCode and Codeforces are fully supported and live today with real-time sync. CodeChef integration is in active development and scheduled for the next release.",
-  },
-  {
-    id: "faq-6",
-    question: "Can I use ClipFlow for campus placement and off-campus FAANG prep?",
-    answer: "Yes, specifically. The curriculum ladders are indexed against the 70 highest-frequency interview patterns asked during technical screenings at Google, Amazon, Microsoft, Uber, and top-tier product startups.",
+    q: "Is billing actually active?",
+    a: "No. Everything built today is free and open source under MIT. Pro and Team tiers describe future roadmap ideas only.",
   },
 ];
 
 export default function FAQ() {
   const [openId, setOpenId] = useState<string | null>("faq-1");
 
-  const toggleFaq = (id: string) => {
-    setOpenId(openId === id ? null : id);
-  };
-
   return (
-    <section id="faq" className="py-20 md:py-28 border-b border-border/40 relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-xs font-mono text-muted-foreground mb-4">
-            <HelpCircle className="w-3.5 h-3.5 text-indigo-500" />
-            <span>Technical FAQ</span>
+    <section id="faq" className="py-20 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Sticky Left Heading */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24">
+            <p className="index-label mb-3">06 // FAQ</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.035em] text-foreground mb-4">
+              Quick answers.
+            </h2>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+              Straight details on public-API sync, privacy, and how AI keys are
+              handled.
+            </p>
+            <a
+              href="mailto:nsaivighnesh@zohomail.in"
+              className="font-mono text-xs text-mint hover:underline underline-offset-4"
+            >
+              nsaivighnesh@zohomail.in →
+            </a>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">
-            Frequently asked questions.
-          </h2>
-          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Everything you need to know about the telemetry engine, privacy model, and AI diagnostics.
-          </p>
-        </div>
+          {/* Right Flush Hairline Accordion */}
+          <div className="lg:col-span-8 border-t border-border divide-y divide-border">
+            {faqs.map((faq) => {
+              const isOpen = openId === faq.id;
+              return (
+                <div key={faq.id}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(isOpen ? null : faq.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={faq.id}
+                    className="w-full py-5 flex items-center justify-between gap-6 text-left group cursor-pointer"
+                  >
+                    <span className="font-display text-base sm:text-lg font-semibold tracking-tight text-foreground group-hover:text-mint transition-colors">
+                      {faq.q}
+                    </span>
+                    <span className="w-6 h-6 rounded-[4px] border border-border flex items-center justify-center shrink-0 text-muted-foreground group-hover:border-[var(--line-strong)]">
+                      {isOpen ? (
+                        <Minus className="w-3.5 h-3.5 text-mint" />
+                      ) : (
+                        <Plus className="w-3.5 h-3.5" />
+                      )}
+                    </span>
+                  </button>
 
-        {/* FAQ Accordion List */}
-        <div className="space-y-3">
-          {faqs.map((faq) => {
-            const isOpen = openId === faq.id;
-            return (
-              <div
-                key={faq.id}
-                className="obsidian-card rounded-xl overflow-hidden transition-all duration-200"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(faq.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={faq.id}
-                  className="w-full px-5 py-4 sm:px-6 sm:py-4.5 flex items-center justify-between text-left hover:bg-muted/30 transition-colors cursor-pointer"
-                >
-                  <span className="text-sm font-medium text-foreground pr-4">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-foreground" : ""
+                  <div
+                    id={faq.id}
+                    className={`grid transition-all duration-200 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
                     }`}
-                  />
-                </button>
-
-                <div
-                  id={faq.id}
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/40 pt-3">
-                    {faq.answer}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-5 text-sm text-muted-foreground leading-relaxed max-w-2xl">
+                        {faq.a}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Quick Question Fallback */}
-        <div className="text-center mt-12 text-xs font-mono text-muted-foreground">
-          Need custom university cohort support?{" "}
-          <a href="mailto:nsaivighnesh@zohomail.in" className="text-foreground underline underline-offset-4 hover:text-indigo-400 transition-colors">
-            Contact engineering
-          </a>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

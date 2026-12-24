@@ -1,144 +1,119 @@
 import { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Card } from "@/components/ui/card";
+import {
+  Link2,
+  Zap,
+  BarChart3,
+  Brain,
+  Target,
+  Map,
+  Clock,
+  TrendingUp,
+  Flame,
+  Users,
+  BookOpen,
+  Share2,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Features - ClipFlow",
-    description: "Explore all the powerful features that make ClipFlow the best DSA progress tracking tool.",
+  title: "Features — ClipFlow",
+  description:
+    "Explore multi-platform tracking, diagnostics, analytics, and roadmap features inside ClipFlow.",
 };
 
-const features = [
-    {
-        category: "Progress Tracking",
-        items: [
-            {
-                title: "Multi-Platform Sync",
-                description: "Connect LeetCode and Codeforces. All your progress in one unified dashboard.",
-                icon: "🔗",
-            },
-            {
-                title: "Real-Time Updates",
-                description: "See your stats update instantly as you solve problems. No manual refresh needed.",
-                icon: "⚡",
-            },
-            {
-                title: "Historical Data",
-                description: "Access your complete coding history with detailed logs of every problem solved.",
-                icon: "📊",
-            },
-        ],
-    },
-    {
-        category: "AI Intelligence",
-        items: [
-            {
-                title: "Smart Recommendations",
-                description: "Get personalized problem suggestions based on your skill level and learning goals.",
-                icon: "🧠",
-            },
-            {
-                title: "Weakness Analysis",
-                description: "AI identifies your weak topics and creates focused practice plans to improve.",
-                icon: "🎯",
-            },
-            {
-                title: "Learning Paths",
-                description: "Follow AI-curated paths for specific goals like FAANG interviews or competitive programming.",
-                icon: "🛤️",
-            },
-        ],
-    },
-    {
-        category: "Analytics & Insights",
-        items: [
-            {
-                title: "Time Tracking",
-                description: "Know exactly how much time you spend coding. Identify your most productive hours.",
-                icon: "⏱️",
-            },
-            {
-                title: "Topic Mastery",
-                description: "Visual progress bars for each DSA topic from Arrays to Dynamic Programming.",
-                icon: "📈",
-            },
-            {
-                title: "Consistency Streaks",
-                description: "Build habits with daily streaks and get motivated to code every day.",
-                icon: "🔥",
-            },
-        ],
-    },
-    {
-        category: "Social & Collaboration",
-        items: [
-            {
-                title: "Friends & Leaderboards",
-                description: "Add friends, compare progress, and compete on weekly leaderboards.",
-                icon: "👥",
-            },
-            {
-                title: "Study Groups",
-                description: "Create or join study groups to prepare together for interviews.",
-                icon: "📚",
-            },
-            {
-                title: "Share Progress",
-                description: "Generate beautiful shareable cards of your achievements for LinkedIn and Twitter.",
-                icon: "🎉",
-            },
-        ],
-    },
+const groups = [
+  {
+    idx: "01",
+    name: "Progress Tracking",
+    items: [
+      { title: "Multi-Platform Sync", desc: "Connect public LeetCode and Codeforces handles in one ledger.", icon: Link2 },
+      { title: "On-Demand Refresh", desc: "Pull fresh solve counts, ratings, and tags anytime.", icon: Zap },
+      { title: "Historical Snapshots", desc: "Daily records build longitudinal activity charts.", icon: BarChart3 },
+    ],
+  },
+  {
+    idx: "02",
+    name: "AI Guidance",
+    items: [
+      { title: "Topic Recommendations", desc: "Focused suggestions grounded in your real solve history.", icon: Brain },
+      { title: "Weakness Diagnostics", desc: "Flag lagging patterns before technical screens.", icon: Target },
+      { title: "4-Tier Hint Ladder", desc: "Intuition, invariant, edge cases, then complexity.", icon: Map },
+    ],
+  },
+  {
+    idx: "03",
+    name: "Analytics & Habits",
+    items: [
+      { title: "Time-Range Views", desc: "Switch between 30-day, 90-day, and 1-year windows.", icon: Clock },
+      { title: "Skill Matrix", desc: "Track six core competitive programming domains.", icon: TrendingUp },
+      { title: "Streaks & Goals", desc: "Daily, weekly, and rating targets stay visible.", icon: Flame },
+    ],
+  },
+  {
+    idx: "04",
+    name: "Planned Roadmap",
+    items: [
+      { title: "Club Leaderboards", desc: "Weekly comparison tables for college coding clubs.", icon: Users },
+      { title: "Study Groups", desc: "Shared interview tracks for accountability groups.", icon: BookOpen },
+      { title: "Shareable Summaries", desc: "Exportable snapshots for resumes and portfolios.", icon: Share2 },
+    ],
+  },
 ];
 
 export default function FeaturesPage() {
-    return (
-        <main className="min-h-screen">
-            <Navbar />
+  return (
+    <main className="min-h-screen terminal-canvas text-foreground">
+      <Navbar />
 
-            {/* Hero */}
-            <section className="pt-32 pb-16 md:pt-40 md:pb-24 relative overflow-hidden">
-                <div className="absolute inset-0 gradient-purple opacity-20" />
-                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                        Features
-                    </span>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-                        Everything you need to <span className="gradient-text">master DSA</span>
-                    </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                        Powerful features designed by competitive programmers, for competitive programmers
-                    </p>
-                </div>
-            </section>
+      <section className="pt-[108px] pb-14 border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="index-label mb-3">CAPABILITIES // FULL SPEC</p>
+            <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.03] mb-4">
+              Every tool for deliberate DSA prep<span className="text-mint">.</span>
+            </h1>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Built for students and competitive programmers who want clean
+              telemetry over cluttered dashboards.
+            </p>
+          </div>
+        </div>
+      </section>
 
-            {/* Features Sections */}
-            {features.map((section, sectionIndex) => (
-                <section
-                    key={sectionIndex}
-                    className={`py-20 ${sectionIndex % 2 === 1 ? "bg-muted/30" : ""}`}
-                >
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-12 text-center">
-                            {section.category}
-                        </h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            {section.items.map((item, itemIndex) => (
-                                <Card
-                                    key={itemIndex}
-                                    className="p-6 border-border/50 hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                                >
-                                    <div className="text-4xl mb-4">{item.icon}</div>
-                                    <h3 className="text-lg font-semibold text-foreground mb-2">{item.title}</h3>
-                                    <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
-                                </Card>
-                            ))}
-                        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-14">
+        {groups.map((g) => (
+          <section key={g.name}>
+            <div className="flex items-baseline gap-3 mb-5">
+              <span className="font-mono text-xs text-mint">{g.idx}</span>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-foreground">
+                {g.name}
+              </h2>
+            </div>
+
+            <div className="bento-frame rounded-md overflow-hidden grid-cols-1 md:grid-cols-3">
+              {g.items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="bento-cell p-6 space-y-3">
+                    <div className="w-9 h-9 rounded-[4px] border border-border bg-surface-2 flex items-center justify-center text-mint">
+                      <Icon className="w-4 h-4" />
                     </div>
-                </section>
-            ))}
+                    <h3 className="font-display font-semibold text-base text-foreground tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
 
-            <Footer />
-        </main>
-    );
+      <Footer />
+    </main>
+  );
 }

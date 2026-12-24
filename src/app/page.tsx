@@ -11,12 +11,12 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground antialiased selection:bg-indigo-500/20 selection:text-indigo-400">
+    <main className="min-h-screen terminal-canvas text-foreground antialiased overflow-x-clip">
       <Navbar />
       <Hero />
       <SocialProof />
-      <LiveDiagnosticDemo />
       <Features />
+      <LiveDiagnosticDemo />
       <HowItWorks />
       <Testimonials />
       <Comparison />
