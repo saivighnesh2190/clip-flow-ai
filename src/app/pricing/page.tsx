@@ -123,7 +123,7 @@ export default function PricingPage() {
                 <div>
                   <div className="flex items-center justify-between mb-6 font-mono text-[10px]">
                     <span className="text-muted-foreground">
-                      {p.code} // {p.name.toUpperCase()}
+                      {p.code} {"//"} {p.name.toUpperCase()}
                     </span>
                     <span
                       className={`px-2 py-0.5 rounded-[3px] font-semibold ${

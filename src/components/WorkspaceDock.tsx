@@ -20,11 +20,11 @@ export default function WorkspaceDock({
             <Terminal className="w-3.5 h-3.5 text-mint" />
             CLIPFLOW
           </span>
-          <span className="opacity-40">//</span>
+          <span className="opacity-40">{"//"}</span>
           <span className="tabular-nums">
             SOLVED: <strong className="text-foreground">{totalSolved}</strong>
           </span>
-          <span className="opacity-40">//</span>
+          <span className="opacity-40">{"//"}</span>
           <span className="tabular-nums">SYNC: {lastSyncTime}</span>
         </div>
 

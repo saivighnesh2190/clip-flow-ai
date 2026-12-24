@@ -181,7 +181,7 @@ export default function SkillMatrix({
                     </div>
                     <div className="min-w-0">
                       <span className="font-mono text-[10px] text-muted-foreground block">
-                        {domain.code} // {domain.category}
+                        {domain.code} {"//"} {domain.category}
                       </span>
                       <h3 className="font-display font-semibold text-sm text-foreground tracking-tight truncate">
                         {domain.name}

@@ -158,7 +158,7 @@ export default function LiveDiagnosticDemo() {
                   )}
                   <div className="min-w-0">
                     <span className="font-mono text-[10px] text-muted-foreground block mb-1">
-                      {item.data.index} // {item.meta}
+                      {item.data.index} {"//"} {item.meta}
                     </span>
                     <span className="font-display text-sm sm:text-base font-semibold tracking-tight block">
                       {item.label}
