@@ -2,175 +2,192 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Check, Minus, ArrowUpRight } from "lucide-react";
+import { 
+  Check, 
+  X, 
+  Sparkles, 
+  ShieldCheck, 
+  ArrowRight,
+  Zap,
+  BarChart2
+} from "lucide-react";
 
 const matrixData = [
-  { feature: "Multi-Platform Sync (LC + CF)", clipflow: true, sheets: false, premium: false, ai: false },
-  { feature: "Public Handles Only (Zero Passwords)", clipflow: true, sheets: true, premium: true, ai: true },
-  { feature: "Automated Pattern Gap Matrix", clipflow: true, sheets: false, premium: false, ai: "Manual" },
-  { feature: "4-Tier Zero-Spoiler Hint Ladder", clipflow: true, sheets: false, premium: false, ai: "Leaky" },
-  { feature: "Contest Rating Curve & Velocity", clipflow: true, sheets: "Manual", premium: false, ai: false },
-  { feature: "Free & Open Source Core", clipflow: true, sheets: true, premium: false, ai: "Capped" },
+  { feature: "Multi-Platform Telemetry (LC + CF)", clipflow: true, sheets: false, premium: false, genericAi: false },
+  { feature: "Zero Passwords / No OAuth Required", clipflow: true, sheets: true, premium: true, genericAi: true },
+  { feature: "Automated Pattern Gap Diagnostics", clipflow: true, sheets: false, premium: false, genericAi: "Manual" },
+  { feature: "Zero-Spoiler Stepwise Hints", clipflow: true, sheets: false, premium: false, genericAi: "Unreliable" },
+  { feature: "Contest Rating & Trend Analytics", clipflow: true, sheets: "Manual", premium: false, genericAi: false },
+  { feature: "100% Free Core Access", clipflow: true, sheets: true, premium: false, genericAi: "Limited" },
 ];
 
-function Mark({ val }: { val: boolean | string }) {
-  if (typeof val === "boolean") {
-    return val ? (
-      <Check className="w-4 h-4 text-mint" aria-label="Yes" />
-    ) : (
-      <Minus className="w-4 h-4 text-muted-foreground/35" aria-label="No" />
-    );
-  }
-  return <span className="font-mono text-[11px] text-muted-foreground">{val}</span>;
-}
+const plans = [
+  {
+    name: "Community Core",
+    price: "$0",
+    period: "forever free",
+    description: "Full telemetry, pattern diagnostics, and daily drills for student engineers.",
+    features: [
+      "LeetCode & Codeforces sync",
+      "Unified Solved Matrix & topic coverage",
+      "Gemini pattern gap diagnostics",
+      "Daily targeted practice queues",
+      "Contest rating trajectory tracking",
+      "Community GitHub support",
+    ],
+    cta: "Launch Workspace Free",
+    href: "/signup",
+    popular: true,
+  },
+  {
+    name: "Placement Pro",
+    price: "$5",
+    period: "per month",
+    description: "Deep mock interviews, automated Big-O code audits, and team study rooms.",
+    features: [
+      "Everything in Community Core",
+      "Unlimited deep Gemini code audits",
+      "Company-specific mock question ladders",
+      "Shared cohort leaderboards & club views",
+      "Priority API telemetry synchronization",
+      "Direct Discord engineering access",
+    ],
+    cta: "Coming Soon (Beta)",
+    href: "/signup",
+    popular: false,
+  },
+];
 
 export default function Comparison() {
   return (
-    <section id="comparison" className="py-20 md:py-24 border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        <div>
-          <p className="index-label mb-3">05 // BENCHMARK &amp; PRICING</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.035em] text-foreground">
-            Compare against your current setup.
+    <section id="comparison" className="py-20 md:py-28 border-b border-border/40 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-xs font-mono text-muted-foreground mb-4">
+            <BarChart2 className="w-3.5 h-3.5 text-indigo-500" />
+            <span>Competitive Benchmark</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">
+            Why engineers switch to ClipFlow.
           </h2>
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+            Compare manual spreadsheets, expensive subscriptions, and generic LLM chats against a dedicated algorithmic engine.
+          </p>
         </div>
 
-        {/* Architectural Spec Table */}
-        <div className="border border-border rounded-lg overflow-hidden bg-surface-1">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[640px]">
-              <thead>
-                <tr className="border-b border-border bg-surface-2 font-mono text-[10px] uppercase tracking-wider">
-                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
-                    Capability
-                  </th>
-                  <th className="px-5 py-3.5 text-mint font-semibold bg-mint-soft/50">
-                    ClipFlow
-                  </th>
-                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
-                    Spreadsheets
-                  </th>
-                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
-                    LC Premium
-                  </th>
-                  <th className="px-5 py-3.5 text-muted-foreground font-medium">
-                    Generic AI
-                  </th>
+        {/* Feature Comparison Table */}
+        <div className="obsidian-card rounded-xl overflow-x-auto mb-16">
+          <table className="w-full text-left text-xs font-mono border-collapse">
+            <thead>
+              <tr className="border-b border-border bg-secondary/50">
+                <th className="p-4 text-muted-foreground font-semibold">CAPABILITY</th>
+                <th className="p-4 text-indigo-400 font-bold bg-indigo-500/10">CLIPFLOW AI</th>
+                <th className="p-4 text-muted-foreground font-normal">EXCEL / SHEETS</th>
+                <th className="p-4 text-muted-foreground font-normal">LEETCODE PREMIUM</th>
+                <th className="p-4 text-muted-foreground font-normal">GENERIC CHATGPT</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/60">
+              {matrixData.map((row, idx) => (
+                <tr key={idx} className="hover:bg-muted/30 transition-colors">
+                  <td className="p-4 font-sans text-xs font-medium text-foreground">
+                    {row.feature}
+                  </td>
+                  <td className="p-4 bg-indigo-500/[0.04]">
+                    <div className="flex items-center gap-1.5 text-indigo-400 font-semibold">
+                      <Check className="w-4 h-4 text-indigo-500" />
+                      <span>Native</span>
+                    </div>
+                  </td>
+                  <td className="p-4 text-muted-foreground">
+                    {typeof row.sheets === "boolean" ? (
+                      row.sheets ? <Check className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-muted-foreground/40" />
+                    ) : (
+                      <span>{row.sheets}</span>
+                    )}
+                  </td>
+                  <td className="p-4 text-muted-foreground">
+                    {typeof row.premium === "boolean" ? (
+                      row.premium ? <Check className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-muted-foreground/40" />
+                    ) : (
+                      <span>{row.premium}</span>
+                    )}
+                  </td>
+                  <td className="p-4 text-muted-foreground">
+                    {typeof row.genericAi === "boolean" ? (
+                      row.genericAi ? <Check className="w-4 h-4 text-emerald-500" /> : <X className="w-4 h-4 text-muted-foreground/40" />
+                    ) : (
+                      <span>{row.genericAi}</span>
+                    )}
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-border text-sm">
-                {matrixData.map((row) => (
-                  <tr key={row.feature} className="hover:bg-surface-2/40 transition-colors">
-                    <td className="px-5 py-3.5 font-medium text-foreground">
-                      {row.feature}
-                    </td>
-                    <td className="px-5 py-3.5 bg-mint-soft/25">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-mint">
-                        <Check className="w-3.5 h-3.5" />
-                        NATIVE
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5"><Mark val={row.sheets} /></td>
-                    <td className="px-5 py-3.5"><Mark val={row.premium} /></td>
-                    <td className="px-5 py-3.5"><Mark val={row.ai} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </div>
 
-        {/* Hairline Joined 2-Column Pricing Ledger */}
-        <div className="bento-frame rounded-lg overflow-hidden grid-cols-1 md:grid-cols-2">
-          <div className="bento-cell p-7 sm:p-9 flex flex-col justify-between gap-8">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
-                  Community Core
-                </span>
-                <span className="px-2 py-0.5 rounded-[3px] bg-mint-soft text-mint font-mono text-[10px] font-semibold">
-                  AVAILABLE
-                </span>
+        {/* Pricing Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {plans.map((plan) => (
+            <div
+              key={plan.name}
+              className={`obsidian-card rounded-xl p-6 sm:p-8 flex flex-col justify-between relative ${
+                plan.popular ? "border-indigo-500/50 shadow-indigo-500/5" : ""
+              }`}
+            >
+              {plan.popular && (
+                <div className="absolute -top-3 left-6">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500 text-white shadow-sm">
+                    Recommended for Students
+                  </span>
+                </div>
+              )}
+
+              <div>
+                <div className="flex justify-between items-baseline mb-4">
+                  <h3 className="text-lg font-semibold text-foreground">{plan.name}</h3>
+                  <div className="text-right">
+                    <span className="text-3xl font-bold font-mono text-foreground">{plan.price}</span>
+                    <span className="text-xs font-mono text-muted-foreground ml-1.5">/{plan.period}</span>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-6">
+                  {plan.description}
+                </p>
+
+                <div className="space-y-2.5 pt-4 border-t border-border/60">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block mb-2">
+                    Included capabilities:
+                  </span>
+                  {plan.features.map((feat) => (
+                    <div key={feat} className="flex items-center gap-2.5 text-xs text-foreground">
+                      <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
+                      <span>{feat}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <div className="flex items-baseline gap-2 tabular-nums mb-3">
-                <span className="font-display text-5xl font-bold tracking-tight text-foreground">
-                  $0
-                </span>
-                <span className="font-mono text-xs text-muted-foreground">
-                  / FOREVER FREE
-                </span>
+
+              <div className="pt-8">
+                <Button
+                  className={`w-full h-10 text-xs font-medium ${
+                    plan.popular
+                      ? "bg-foreground text-background hover:bg-foreground/90"
+                      : "bg-secondary text-foreground hover:bg-muted border border-border"
+                  }`}
+                  asChild
+                >
+                  <Link href={plan.href} className="flex items-center justify-center gap-1.5">
+                    {plan.cta}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </Button>
               </div>
-              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                Every feature shipped today—sync, skill matrix, rating charts,
-                goals, and Gemini drills via your own API key.
-              </p>
-              <ul className="space-y-2.5 pt-5 border-t border-border text-sm text-foreground">
-                {[
-                  "LeetCode & Codeforces live sync",
-                  "6-domain Skill Matrix & difficulty rings",
-                  "4-tier progressive hint ladder",
-                  "Goals, streaks & daily snapshots",
-                ].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-mint shrink-0" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-
-            <Button size="lg" variant="mint" className="w-full" asChild>
-              <Link href="/dashboard">
-                Open Workspace
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
-
-          <div className="bento-cell p-7 sm:p-9 flex flex-col justify-between gap-8">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
-                  Pro &amp; Clubs
-                </span>
-                <span className="px-2 py-0.5 rounded-[3px] border border-border text-muted-foreground font-mono text-[10px]">
-                  ROADMAP
-                </span>
-              </div>
-              <div className="flex items-baseline gap-2 tabular-nums mb-3">
-                <span className="font-display text-5xl font-bold tracking-tight text-foreground">
-                  $5
-                </span>
-                <span className="font-mono text-xs text-muted-foreground">
-                  / PLANNED MO
-                </span>
-              </div>
-              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                Future options for coding clubs and cohorts. Billing is not
-                connected—nothing can be charged.
-              </p>
-              <ul className="space-y-2.5 pt-5 border-t border-border text-sm text-muted-foreground">
-                {[
-                  "Everything in Community Core",
-                  "Managed AI quota options",
-                  "Club leaderboards & shared goals",
-                  "1-year exports & cohort views",
-                ].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5">
-                    <Minus className="w-4 h-4 opacity-50 shrink-0" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <Button size="lg" variant="outline" className="w-full" asChild>
-              <Link href="/pricing">
-                View Full Pricing Spec
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
+          ))}
         </div>
       </div>
     </section>

@@ -6,470 +6,408 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-geist), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
 
-  --color-surface-1: var(--surface-1);
-  --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
-  --color-signal-mint: var(--signal-mint);
-  --color-signal-amber: var(--signal-amber);
-  --color-signal-rose: var(--signal-rose);
-  --color-line-strong: var(--line-strong);
-
-  --color-chart-1: var(--signal-mint);
-  --color-chart-2: var(--signal-amber);
-  --color-chart-3: var(--signal-rose);
-  --color-chart-4: var(--foreground);
-  --color-chart-5: var(--muted-foreground);
-
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 14px;
+  /* Apple & Glassy UI Color Tokens */
+  --color-apple-blue: #0066cc;
+  --color-apple-blue-dark: #2997ff;
+  --color-apple-jade: #33d69f;
+  --color-apple-gold: #ffbd38;
+  --color-apple-rose: #ff5c7a;
+  --color-apple-violet: #9b80ff;
+  --color-apple-charcoal: #16161a;
+  --color-apple-tile: #202127;
 }
 
-/* ── Warm Archival Paper (Light Mode) ──────────────────────────── */
 :root {
-  --radius: 6px;
-  --background: #f2efe7;
-  --foreground: #141310;
+  --radius: 1rem;
+  --background: #faf9f7;
+  --foreground: #1d1d1f;
+  --card: rgba(255, 255, 255, 0.75);
+  --card-foreground: #1d1d1f;
+  --popover: rgba(255, 255, 255, 0.88);
+  --popover-foreground: #1d1d1f;
+  --primary: #0066cc;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(0, 0, 0, 0.05);
+  --secondary-foreground: #1d1d1f;
+  --muted: rgba(0, 0, 0, 0.04);
+  --muted-foreground: #6e6e73;
+  --accent: rgba(0, 0, 0, 0.06);
+  --accent-foreground: #1d1d1f;
+  --destructive: #ff3b30;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.06);
+  --ring: #0066cc;
+  --chart-1: #0066cc;
+  --chart-2: #33d69f;
+  --chart-3: #ffbd38;
+  --chart-4: #ff5c7a;
+  --chart-5: #9b80ff;
+  --sidebar: #f5f5f7;
+  --sidebar-foreground: #1d1d1f;
+  --sidebar-primary: #0066cc;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(0, 0, 0, 0.05);
+  --sidebar-accent-foreground: #1d1d1f;
+  --sidebar-border: rgba(0, 0, 0, 0.08);
+  --sidebar-ring: #0066cc;
 
-  --surface-1: #fbfaf6;
-  --surface-2: #e9e4d8;
-  --surface-3: #ded7c7;
-  --surface-bar: #f2efe7;
-
-  --border: #d4cdc0;
-  --line-strong: #b4ab9a;
-  --input: #c6beb0;
-
-  --card: #fbfaf6;
-  --card-foreground: #141310;
-  --popover: #fbfaf6;
-  --popover-foreground: #141310;
-
-  --primary: #047857;
-  --primary-foreground: #fbfaf6;
-  --secondary: #e9e4d8;
-  --secondary-foreground: #141310;
-  --muted: #e9e4d8;
-  --muted-foreground: #59544b;
-  --accent: #e1dbc9;
-  --accent-foreground: #141310;
-  --destructive: #be123c;
-  --ring: #047857;
-
-  --signal-mint: #047857;
-  --signal-mint-soft: rgba(4, 120, 87, 0.1);
-  --signal-amber: #b45309;
-  --signal-amber-soft: rgba(180, 83, 9, 0.11);
-  --signal-rose: #be123c;
-  --signal-rose-soft: rgba(190, 18, 60, 0.09);
-
-  --grid-hairline: rgba(20, 19, 16, 0.045);
-  --topbar-height: 60px;
+  /* Glassy UI Core Tokens (Light) */
+  --glassy-glass: 255 255 255;
+  --glassy-edge: 0 0 0;
+  --glassy-edge-alpha: 0.10;
+  --glassy-control-alpha: 0.85;
+  --glassy-bevel:
+    inset 0 0 12px -4px rgb(255 255 255 / 0.5),
+    inset 1px 1px 1px -1px rgb(255 255 255 / 0.8),
+    inset -1px -1px 1px -1px rgb(0 0 0 / 0.05),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --glassy-specular: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.3) 35%,
+    rgba(255, 255, 255, 0.1) 70%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  --glassy-raised: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 28px -6px rgb(0 0 0 / 0.08);
+  --glassy-floating: 0 4px 16px rgb(0 0 0 / 0.06), 0 24px 48px -12px rgb(0 0 0 / 0.12);
 }
 
-/* ── Matte Obsidian Terminal (Dark Mode) ───────────────────────── */
 .dark {
-  --background: #08090c;
-  --foreground: #f2f0ea;
+  /* Apple charcoal page backdrop - not flat pitch black, leaving glass room to bend */
+  --background: #141416;
+  --foreground: #f5f5f7;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #f5f5f7;
+  --popover: rgba(28, 28, 32, 0.85);
+  --popover-foreground: #f5f5f7;
+  --primary: #2997ff;
+  --primary-foreground: #ffffff;
+  --secondary: rgba(255, 255, 255, 0.06);
+  --secondary-foreground: #f5f5f7;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #98989d;
+  --accent: rgba(255, 255, 255, 0.08);
+  --accent-foreground: #f5f5f7;
+  --destructive: #ff5c7a;
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #2997ff;
+  --chart-1: #2997ff;
+  --chart-2: #33d69f;
+  --chart-3: #ffbd38;
+  --chart-4: #ff5c7a;
+  --chart-5: #9b80ff;
+  --sidebar: #18181b;
+  --sidebar-foreground: #f5f5f7;
+  --sidebar-primary: #2997ff;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(255, 255, 255, 0.06);
+  --sidebar-accent-foreground: #f5f5f7;
+  --sidebar-border: rgba(255, 255, 255, 0.10);
+  --sidebar-ring: #2997ff;
 
-  --surface-1: #0e1015;
-  --surface-2: #14171e;
-  --surface-3: #1c2029;
-  --surface-bar: #08090c;
-
-  --border: #20242d;
-  --line-strong: #323846;
-  --input: #2b303c;
-
-  --card: #0e1015;
-  --card-foreground: #f2f0ea;
-  --popover: #14171e;
-  --popover-foreground: #f2f0ea;
-
-  --primary: #34d399;
-  --primary-foreground: #08090c;
-  --secondary: #14171e;
-  --secondary-foreground: #f2f0ea;
-  --muted: #14171e;
-  --muted-foreground: #8f96a4;
-  --accent: #1c2029;
-  --accent-foreground: #f2f0ea;
-  --destructive: #fb7185;
-  --ring: #34d399;
-
-  --signal-mint: #34d399;
-  --signal-mint-soft: rgba(52, 211, 153, 0.1);
-  --signal-amber: #fbbf24;
-  --signal-amber-soft: rgba(251, 191, 36, 0.1);
-  --signal-rose: #fb7185;
-  --signal-rose-soft: rgba(251, 113, 133, 0.1);
-
-  --grid-hairline: rgba(242, 240, 234, 0.032);
+  /* Glassy UI Core Tokens (Dark) */
+  --glassy-glass: 245 245 247;
+  --glassy-edge: 245 245 247;
+  --glassy-edge-alpha: 0.18;
+  --glassy-control-alpha: 0.08;
+  --glassy-bevel:
+    inset 0 0 14px -4px rgb(255 255 255 / 0.06),
+    inset 1.5px 2.5px 1px -2px rgb(255 255 255 / 0.35),
+    inset -1.5px -2px 1px -2px rgb(255 255 255 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --glassy-specular: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.07) 35%,
+    rgba(255, 255, 255, 0.03) 70%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  --glassy-raised: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -8px rgb(0 0 0 / 0.55);
+  --glassy-floating: 0 4px 20px rgb(0 0 0 / 0.4), 0 32px 72px -16px rgb(0 0 0 / 0.7);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border outline-ring/40;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-blue-500/20 selection:text-blue-400;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   html {
     scroll-behavior: smooth;
   }
-
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-    selection-color: var(--primary-foreground);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-
-  ::selection {
-    background-color: var(--signal-mint);
-    color: var(--primary-foreground);
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-  }
 }
 
-/* Precision Canvas — clean matte paper/obsidian, whisper-faint top rail grid */
-.terminal-canvas {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse 65% 38% at 72% 0%, var(--signal-mint-soft), transparent 72%);
-}
-
-/* Hero Architectural Hairline Rule Overlay (masked softly to upper zone) */
-.hero-rule-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 65%, transparent 100%);
-}
-
-/* Structural Panel Primitives */
-.panel {
-  background-color: var(--surface-1);
-  border: 1px solid var(--border);
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.panel-interactive:hover {
-  border-color: var(--line-strong);
-}
-
-.panel-inset {
-  background-color: var(--surface-2);
-  border: 1px solid var(--border);
-}
-
-/* Hairline Joined Bento Grid */
-.bento-frame {
-  background-color: var(--border);
-  border: 1px solid var(--border);
-  display: grid;
-  gap: 1px;
-}
-
-.bento-cell {
-  background-color: var(--surface-1);
-  transition: background-color 0.16s ease;
-}
-
-.bento-cell:hover {
-  background-color: color-mix(in srgb, var(--surface-1) 88%, var(--surface-2));
-}
-
-/* Corner Crosshair Tick Decoration (subtle drafting-instrument detail) */
-.crosshair-corner {
-  position: relative;
-}
-
-.crosshair-corner::before,
-.crosshair-corner::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  pointer-events: none;
-  border-color: var(--line-strong);
-}
-
-.crosshair-corner::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid var(--line-strong);
-  border-left: 1px solid var(--line-strong);
-}
-
-.crosshair-corner::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1px solid var(--line-strong);
-  border-right: 1px solid var(--line-strong);
-}
-
-/* Sharp Tactile Inputs */
-.field-input {
-  background-color: var(--surface-2);
-  border: 1px solid var(--input);
-  color: var(--foreground);
-  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.field-input::placeholder {
-  color: var(--muted-foreground);
-  opacity: 0.78;
-}
-
-.field-input:focus {
-  outline: none;
-  background-color: var(--surface-1);
-  border-color: var(--signal-mint);
-  box-shadow: 0 0 0 2px var(--signal-mint-soft);
-}
-
-/* Architectural Sticky Header Bar */
-.topbar-surface {
-  background-color: var(--surface-bar);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-}
-
-/* High-Contrast Primary Button (solid ink — zero glossy gradient) */
-.btn-ink {
-  background-color: var(--foreground);
-  color: var(--background);
-  border: 1px solid var(--foreground);
-  transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
-}
-
-.btn-ink:hover {
-  opacity: 0.88;
-}
-
-.btn-ink:active {
-  transform: translateY(1px);
-}
-
-/* Electric Mint Signal Button (reserved for high-intent terminal actions) */
-.btn-mint {
-  background-color: var(--signal-mint);
-  color: var(--primary-foreground);
-  border: 1px solid var(--signal-mint);
-  transition: filter 0.14s ease, transform 0.14s ease;
-}
-
-.btn-mint:hover {
-  filter: brightness(1.06);
-}
-
-.btn-mint:active {
-  transform: translateY(1px);
-}
-
-/* Sharp Ghost / Hairline Outline Control */
-.btn-outline-hairline {
-  background-color: transparent;
-  color: var(--foreground);
-  border: 1px solid var(--line-strong);
-  transition: background-color 0.14s ease, border-color 0.14s ease;
-}
-
-.btn-outline-hairline:hover {
-  background-color: var(--surface-2);
-  border-color: var(--foreground);
-}
-
-/* Compatibility aliases mapped to new crisp system */
+/* Ambient Spatial Canvas */
 .apple-canvas-ambient {
   background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(41, 151, 255, 0.09), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(155, 128, 255, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 15% 25%, rgba(51, 214, 159, 0.05), transparent 60%);
+  background-attachment: fixed;
 }
 
-.surface-card,
-.apple-glass,
-.hardware-cartridge {
-  background-color: var(--surface-1);
-  border: 1px solid var(--border);
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+:root:not(.dark) .apple-canvas-ambient {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 102, 204, 0.05), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(155, 128, 255, 0.03), transparent 60%);
 }
 
-.surface-card-interactive:hover {
-  border-color: var(--line-strong);
+/* Apple & Glassy UI Crafted Classes */
+.apple-glass {
+  position: relative;
+  isolation: isolate;
+  background-color: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: var(--glassy-bevel), var(--glassy-raised);
 }
 
-.surface-elevated {
-  background-color: var(--surface-1);
-  border: 1px solid var(--line-strong);
+.apple-glass::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 40%, rgba(255, 255, 255, 0.28) 60%, transparent 100%);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  pointer-events: none;
 }
 
-.surface-inset {
-  background-color: var(--surface-2);
-  border: 1px solid var(--border);
+:root:not(.dark) .apple-glass {
+  background-color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: var(--glassy-bevel), var(--glassy-raised);
 }
 
-.surface-input {
-  background-color: var(--surface-2);
-  border: 1px solid var(--input);
-  color: var(--foreground);
-  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
-}
-
-.surface-input::placeholder {
-  color: var(--muted-foreground);
-  opacity: 0.78;
-}
-
-.surface-input:focus {
-  outline: none;
-  background-color: var(--surface-1);
-  border-color: var(--signal-mint);
-  box-shadow: 0 0 0 2px var(--signal-mint-soft);
-}
-
-.apple-button-prominent {
-  background-color: var(--foreground);
-  color: var(--background);
-  border: 1px solid var(--foreground);
-  transition: opacity 0.14s ease, transform 0.14s ease;
-}
-
-.apple-button-prominent:hover {
-  opacity: 0.88;
+:root:not(.dark) .apple-glass::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
 }
 
 .apple-glass-pill {
-  background-color: var(--surface-1);
-  border: 1px solid var(--line-strong);
-  color: var(--foreground);
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 8px -2px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .apple-glass-pill:hover {
-  background-color: var(--surface-2);
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 14px -2px rgba(0, 0, 0, 0.35);
 }
 
-.tactical-switcher {
-  background-color: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 2px;
-  border-radius: 6px;
+:root:not(.dark) .apple-glass-pill {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
+/* Apple Action Blue Button - Translucent Slab */
+.apple-button-prominent {
+  position: relative;
+  background: linear-gradient(180deg, #339cff 0%, #0066cc 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 6px 16px -2px rgba(0, 102, 204, 0.45);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-button-prominent:hover {
+  background: linear-gradient(180deg, #42a5ff 0%, #0071e3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    0 8px 22px -2px rgba(0, 102, 204, 0.6);
+  transform: translateY(-0.5px);
+}
+
+.apple-button-prominent:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Apple Intelligence Iridescent Rim */
 .apple-intelligence-aura {
-  border-color: color-mix(in srgb, var(--signal-mint) 36%, var(--border));
+  position: relative;
 }
 
-/* Status Indicators */
-.dot-mint {
-  background-color: var(--signal-mint);
-}
-.dot-amber {
-  background-color: var(--signal-amber);
-}
-.dot-rose {
-  background-color: var(--signal-rose);
-}
-
-.text-mint {
-  color: var(--signal-mint);
-}
-.text-amber-signal {
-  color: var(--signal-amber);
-}
-.text-rose-signal {
-  color: var(--signal-rose);
+.apple-intelligence-aura::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #33d69f 0%, #2997ff 35%, #9b80ff 70%, #ff5c7a 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
 }
 
-.bg-mint-soft {
-  background-color: var(--signal-mint-soft);
-}
-.bg-amber-soft {
-  background-color: var(--signal-amber-soft);
-}
-.bg-rose-soft {
-  background-color: var(--signal-rose-soft);
+.apple-intelligence-aura:hover::after {
+  opacity: 0.95;
 }
 
-/* Crisp Editorial Index Label */
-.index-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
+/* Glass Floating Island Header */
+.apple-island-dock {
+  background: rgba(22, 22, 26, 0.72);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 32px -4px rgba(0, 0, 0, 0.45);
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+:root:not(.dark) .apple-island-dock {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 28px -4px rgba(0, 0, 0, 0.1);
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+/* Precision Subtle Grid Overlay */
+.grid-subtle {
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-fade-in {
-    animation: none;
-  }
-  * {
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Minimal Scrollbars */
+/* Custom Apple Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--line-strong);
-  border-radius: 3px;
+  background: rgba(140, 145, 164, 0.25);
+  border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted-foreground);
+  background: rgba(140, 145, 164, 0.45);
+}
+
+/* Tactical Cartridge & Cockpit Craft Tokens */
+.hardware-cartridge {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 36px -8px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hardware-cartridge:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 18px 44px -8px rgba(0, 0, 0, 0.6);
+}
+
+:root:not(.dark) .hardware-cartridge {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.08);
+}
+
+/* Status LED Beacon */
+.status-beacon-green {
+  box-shadow: 0 0 12px 2px rgba(51, 214, 159, 0.6);
+}
+
+.status-beacon-amber {
+  box-shadow: 0 0 12px 2px rgba(255, 189, 56, 0.6);
+}
+
+.status-beacon-blue {
+  box-shadow: 0 0 12px 2px rgba(41, 151, 255, 0.6);
+}
+
+/* Tactical Segment Controller */
+.tactical-switcher {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px;
+  border-radius: 9999px;
+}
+
+:root:not(.dark) .tactical-switcher {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Micro Tactical Grid for Charts */
+.tactical-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

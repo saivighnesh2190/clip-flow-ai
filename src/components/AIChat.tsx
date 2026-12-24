@@ -139,11 +139,11 @@ export default function AIChat({ stats }: AIChatProps) {
     }
 
     return (
-        <Card className="flex flex-col h-[540px] surface-card rounded-2xl relative overflow-hidden">
+        <Card className="flex flex-col h-[540px] apple-glass rounded-3xl relative overflow-hidden border border-white/10 dark:border-white/10 shadow-2xl">
             {/* Header */}
-            <div className="px-5 py-4 border-b border-border flex items-center justify-between bg-secondary/30">
+            <div className="px-5 py-4 border-b border-white/10 dark:border-white/10 flex items-center justify-between bg-white/[0.02]">
                 <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl surface-inset flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl apple-glass-pill flex items-center justify-center">
                         <Bot className="w-4 h-4 text-primary" />
                     </div>
                     <div>
@@ -151,7 +151,7 @@ export default function AIChat({ stats }: AIChatProps) {
                             <h4 className="font-semibold text-sm text-foreground tracking-tight">
                                 ClipFlow AI Tutor
                             </h4>
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         </div>
                         <p className="text-[11px] text-muted-foreground">DSA Algorithmic Specialist</p>
                     </div>
@@ -170,7 +170,7 @@ export default function AIChat({ stats }: AIChatProps) {
                         className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                     >
                         {msg.role === "assistant" && (
-                            <div className="w-7 h-7 rounded-full surface-inset flex items-center justify-center shrink-0 mt-0.5">
+                            <div className="w-7 h-7 rounded-full apple-glass-pill flex items-center justify-center shrink-0 mt-0.5">
                                 <Sparkles className="w-3.5 h-3.5 text-primary" />
                             </div>
                         )}
@@ -179,7 +179,7 @@ export default function AIChat({ stats }: AIChatProps) {
                             className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm leading-relaxed ${
                                 msg.role === "user"
                                     ? "apple-button-prominent rounded-tr-xs text-white"
-                                    : "surface-inset rounded-tl-xs text-foreground"
+                                    : "apple-glass-pill rounded-tl-xs text-foreground bg-white/[0.06] dark:bg-white/[0.06]"
                             }`}
                         >
                             <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -195,10 +195,10 @@ export default function AIChat({ stats }: AIChatProps) {
 
                 {isLoading && (
                     <div className="flex gap-3 justify-start">
-                        <div className="w-7 h-7 rounded-full surface-inset flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-7 h-7 rounded-full apple-glass-pill flex items-center justify-center shrink-0 mt-0.5">
                             <Sparkles className="w-3.5 h-3.5 text-primary" />
                         </div>
-                        <div className="surface-inset rounded-2xl rounded-tl-xs px-4 py-3 flex items-center gap-1.5">
+                        <div className="apple-glass-pill rounded-2xl rounded-tl-xs px-4 py-3 flex items-center gap-1.5">
                             <span className="w-1.5 h-1.5 bg-primary/60 rounded-full animate-bounce [animation-delay:-0.3s]" />
                             <span className="w-1.5 h-1.5 bg-primary/80 rounded-full animate-bounce [animation-delay:-0.15s]" />
                             <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" />
@@ -208,29 +208,26 @@ export default function AIChat({ stats }: AIChatProps) {
             </div>
 
             {/* Prompt Starters & Input Area */}
-            <div className="p-4 border-t border-border bg-secondary/20 space-y-3">
+            <div className="p-4 border-t border-white/10 dark:border-white/10 bg-white/[0.02] space-y-3">
                 {/* Suggested Starters */}
-                <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
                     <button
-                        type="button"
                         onClick={() => sendMessage("Diagnose my pattern gap based on my solved problems")}
-                        className="px-3 py-1 rounded-full apple-glass-pill text-muted-foreground hover:text-foreground text-[11px] whitespace-nowrap transition-colors cursor-pointer"
+                        className="px-3 py-1 rounded-full apple-glass-pill text-muted-foreground hover:text-foreground text-[11px] whitespace-nowrap transition-colors"
                     >
-                        Pattern Gap Analysis
+                        🎯 Pattern Gap Analysis
                     </button>
                     <button
-                        type="button"
                         onClick={() => sendMessage("Suggest 3 Codeforces Div 2 problems to reach 1200")}
-                        className="px-3 py-1 rounded-full apple-glass-pill text-muted-foreground hover:text-foreground text-[11px] whitespace-nowrap transition-colors cursor-pointer"
+                        className="px-3 py-1 rounded-full apple-glass-pill text-muted-foreground hover:text-foreground text-[11px] whitespace-nowrap transition-colors"
                     >
-                        Reach Pupil (1200)
+                        📈 Reach Pupil (1200)
                     </button>
                     <button
-                        type="button"
                         onClick={() => sendMessage("Explain Topological Sort with Kahn's Algorithm")}
-                        className="px-3 py-1 rounded-full apple-glass-pill text-muted-foreground hover:text-foreground text-[11px] whitespace-nowrap transition-colors cursor-pointer"
+                        className="px-3 py-1 rounded-full apple-glass-pill text-muted-foreground hover:text-foreground text-[11px] whitespace-nowrap transition-colors"
                     >
-                        Explain Topo Sort
+                        💡 Explain Topo Sort
                     </button>
                 </div>
 
@@ -242,14 +239,14 @@ export default function AIChat({ stats }: AIChatProps) {
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={handleKeyDown}
                         placeholder="Ask about your algorithmic progress or problem intuition..."
-                        className="flex-1 h-10 px-4 rounded-full surface-input text-xs sm:text-sm pr-12"
+                        className="flex-1 px-4 py-2.5 rounded-full apple-glass text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 border border-white/10 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-all pr-12"
                         disabled={isLoading}
                     />
                     <Button
                         onClick={() => sendMessage()}
                         disabled={isLoading || !input.trim()}
                         size="icon-sm"
-                        className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full apple-button-prominent shadow-sm"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full apple-button-prominent shadow-sm"
                     >
                         <Send className="w-3.5 h-3.5" />
                     </Button>
