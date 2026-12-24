@@ -1,46 +1,58 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "@/components/BrandMark";
 
 export default function NotFound() {
-    return (
-        <main className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-            {/* Background */}
-            <div className="absolute inset-0 gradient-purple opacity-20" />
+  return (
+    <main className="min-h-screen apple-canvas-ambient text-foreground flex items-center justify-center p-4">
+      <div className="max-w-md w-full surface-elevated rounded-2xl p-8 sm:p-10 text-center">
+        <div className="flex justify-center mb-6">
+          <BrandMark size="lg" />
+        </div>
 
-            <div className="relative z-10 text-center max-w-lg">
-                {/* 404 Text */}
-                <h1 className="text-8xl md:text-9xl font-bold text-foreground mb-4">404</h1>
+        <p className="font-mono text-xs uppercase tracking-widest text-primary mb-2">
+          Error 404
+        </p>
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-3">
+          Page not found
+        </h1>
+        <p className="text-sm text-muted-foreground mb-7 leading-relaxed">
+          The page you are looking for does not exist or has been moved.
+        </p>
 
-                {/* Message */}
-                <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
-                    Page not found
-                </h2>
-                <p className="text-muted-foreground mb-8">
-                    Oops! The page you&apos;re looking for doesn&apos;t exist or has been moved.
-                    Let&apos;s get you back on track.
-                </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Button
+            asChild
+            size="default"
+            className="w-full sm:w-auto rounded-full apple-button-prominent px-6"
+          >
+            <Link href="/">Go Home</Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="default"
+            className="w-full sm:w-auto rounded-full apple-glass-pill px-6"
+          >
+            <Link href="/dashboard">Open Workspace</Link>
+          </Button>
+        </div>
 
-                {/* Actions */}
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <Button asChild size="lg" className="font-semibold">
-                        <Link href="/">Go Home</Link>
-                    </Button>
-                    <Button asChild variant="outline" size="lg" className="font-semibold">
-                        <Link href="/contact">Contact Support</Link>
-                    </Button>
-                </div>
-
-                {/* Quick Links */}
-                <div className="mt-12 pt-8 border-t border-border/50">
-                    <p className="text-sm text-muted-foreground mb-4">Or check out these pages:</p>
-                    <div className="flex flex-wrap justify-center gap-4 text-sm">
-                        <Link href="/features" className="text-primary hover:underline">Features</Link>
-                        <Link href="/pricing" className="text-primary hover:underline">Pricing</Link>
-                        <Link href="/use-cases" className="text-primary hover:underline">Use Cases</Link>
-                        <Link href="/about" className="text-primary hover:underline">About</Link>
-                    </div>
-                </div>
-            </div>
-        </main>
-    );
+        <div className="mt-8 pt-6 border-t border-border flex flex-wrap justify-center gap-4 text-xs text-muted-foreground">
+          <Link href="/features" className="hover:text-foreground transition-colors">
+            Features
+          </Link>
+          <Link href="/pricing" className="hover:text-foreground transition-colors">
+            Pricing
+          </Link>
+          <Link href="/use-cases" className="hover:text-foreground transition-colors">
+            Use Cases
+          </Link>
+          <Link href="/about" className="hover:text-foreground transition-colors">
+            About
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }

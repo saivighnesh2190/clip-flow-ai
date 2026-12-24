@@ -1,208 +1,245 @@
 import { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Check, Minus, Info, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "Pricing - ClipFlow",
-    description: "ClipFlow is currently free to use. Paid tiers are planned and not yet available.",
+  title: "Pricing — ClipFlow",
+  description:
+    "ClipFlow is currently free to use. Paid tiers are planned and not yet available.",
 };
 
 const plans = [
-    {
-        name: "Free",
-        price: "$0",
-        priceInr: "₹0",
-        period: "forever",
-        description: "Perfect for getting started",
-        features: [
-            "LeetCode & Codeforces tracking",
-            "Basic dashboard",
-            "10 AI messages per day",
-            "30-day analytics history",
-            "1 goal at a time",
-        ],
-        notIncluded: [
-            "Unlimited AI messages",
-            "1-year analytics",
-            "Priority support",
-            "Team features",
-        ],
-        cta: "Get Started Free",
-        href: "/signup",
-        popular: false,
-    },
-    {
-        name: "Pro",
-        price: "$5",
-        priceInr: "₹415",
-        period: "/month",
-        description: "For serious coders",
-        features: [
-            "Everything in Free",
-            "Unlimited AI messages",
-            "1-year analytics history",
-            "Unlimited goals",
-            "Priority support",
-            "Advanced insights",
-            "Export data",
-        ],
-        notIncluded: [
-            "Team features",
-        ],
-        cta: "Coming Soon",
-        href: "/checkout?plan=pro",
-        popular: true,
-    },
-    {
-        name: "Team",
-        price: "$15",
-        priceInr: "₹1,245",
-        period: "/month",
-        description: "For coding groups & clubs",
-        features: [
-            "Everything in Pro",
-            "Up to 5 team members",
-            "Shared goals & streaks",
-            "Team analytics dashboard",
-            "Admin controls",
-            "Dedicated support",
-        ],
-        notIncluded: [],
-        cta: "Coming Soon",
-        href: "/checkout?plan=team",
-        popular: false,
-    },
+  {
+    name: "Free",
+    price: "$0",
+    priceInr: "₹0",
+    period: "forever",
+    description: "Everything currently built into ClipFlow.",
+    features: [
+      "LeetCode & Codeforces tracking",
+      "Unified workspace & skill matrix",
+      "Gemini insights with your own API key",
+      "Daily analytics & streak history",
+      "Goals & progress tracking",
+    ],
+    notIncluded: [
+      "Hosted AI quota",
+      "Exportable cohort reports",
+      "Team leaderboards",
+    ],
+    cta: "Open Workspace",
+    href: "/dashboard",
+    badge: "Current Plan",
+    highlighted: true,
+  },
+  {
+    name: "Pro",
+    price: "$5",
+    priceInr: "₹415",
+    period: "/month",
+    description: "Planned tier for heavy individual practice.",
+    features: [
+      "Everything in Free",
+      "Managed AI message quota",
+      "1-year analytics retention",
+      "CSV & PDF progress exports",
+      "Priority issue triage",
+    ],
+    notIncluded: ["Team features"],
+    cta: "Preview Roadmap",
+    href: "/checkout?plan=pro",
+    badge: "Planned",
+    highlighted: false,
+  },
+  {
+    name: "Team",
+    price: "$15",
+    priceInr: "₹1,245",
+    period: "/month",
+    description: "Planned tier for coding clubs & cohorts.",
+    features: [
+      "Everything in Pro",
+      "Up to 5 team members",
+      "Shared goals & streaks",
+      "Club leaderboard views",
+      "Admin controls",
+    ],
+    notIncluded: [],
+    cta: "Preview Roadmap",
+    href: "/checkout?plan=team",
+    badge: "Planned",
+    highlighted: false,
+  },
 ];
 
 const faqItems = [
-    {
-        question: "Is anything paid right now?",
-        answer: "No. Every feature currently built into ClipFlow is free. The Pro and Team columns describe what paid tiers would include if billing is added later.",
-    },
-    {
-        question: "What counts as an AI message?",
-        answer: "Each question you ask the AI assistant sends one request to the Gemini API. A daily limit is applied per account to stay inside the free API quota.",
-    },
-    {
-        question: "What payment methods do you accept?",
-        answer: "None yet. No payment gateway is integrated, so the checkout page is a non-functional placeholder.",
-    },
-    {
-        question: "Will it stay free?",
-        answer: "The core tracking and analytics are intended to stay free. This is a student project, not a commercial product.",
-    },
+  {
+    question: "Is anything paid right now?",
+    answer:
+      "No. Every feature currently built into ClipFlow is free. The Pro and Team columns describe planned tiers if billing is added later.",
+  },
+  {
+    question: "How do AI features work without billing?",
+    answer:
+      "You bring your own free Gemini API key in Profile. Requests go through your quota, keeping hosting costs zero.",
+  },
+  {
+    question: "What payment methods do you accept?",
+    answer:
+      "None yet. No payment gateway is connected, so the checkout route is a non-functional preview.",
+  },
+  {
+    question: "Will core tracking stay free?",
+    answer:
+      "Yes. Core progress tracking, analytics, and the open-source codebase are intended to remain free.",
+  },
 ];
 
 export default function PricingPage() {
-    return (
-        <main className="min-h-screen">
-            <Navbar />
+  return (
+    <main className="min-h-screen apple-canvas-ambient text-foreground">
+      <Navbar />
 
-            {/* Hero */}
-            <section className="pt-32 pb-16 md:pt-40 md:pb-24 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-blue-500/10" />
-                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                        Pricing
-                    </span>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-                        Simple, <span className="bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">transparent pricing</span>
-                    </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-                        ClipFlow is free to use right now. The Pro and Team tiers below describe the planned
-                        roadmap - no payment gateway is connected, so nothing can be charged.
-                    </p>
-                </div>
-            </section>
+      {/* Hero */}
+      <section className="pt-28 pb-12 md:pt-36 md:pb-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
+            Pricing
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] text-foreground mb-5">
+            Simple, transparent pricing.
+          </h1>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            ClipFlow is free to use today. Pro and Team tiers below outline the
+            planned roadmap—no payment gateway is connected.
+          </p>
+        </div>
+      </section>
 
-            {/* Pricing Cards */}
-            <section className="pb-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                        {plans.map((plan, index) => (
-                            <Card
-                                key={index}
-                                className={`relative p-8 border-2 ${plan.popular
-                                    ? "border-primary shadow-xl md:scale-105 bg-gradient-to-b from-primary/5 to-transparent"
-                                    : "border-border/50"
-                                    } hover:shadow-lg transition-all duration-300`}
-                            >
-                                {plan.popular && (
-                                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-medium rounded-full">
-                                        Planned
-                                    </div>
-                                )}
-
-                                <div className="text-center mb-8">
-                                    <h3 className="text-xl font-bold text-foreground mb-2">{plan.name}</h3>
-                                    <div className="flex items-baseline justify-center gap-1">
-                                        <span className="text-4xl font-bold text-foreground">{plan.price}</span>
-                                        <span className="text-muted-foreground">{plan.period}</span>
-                                    </div>
-                                    <p className="text-sm text-muted-foreground mt-1">{plan.priceInr}{plan.period !== "forever" ? "/mo" : ""}</p>
-                                    <p className="text-sm text-muted-foreground mt-2">{plan.description}</p>
-                                </div>
-
-                                <ul className="space-y-3 mb-6">
-                                    {plan.features.map((feature, featureIndex) => (
-                                        <li key={featureIndex} className="flex items-center gap-3">
-                                            <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                                            </svg>
-                                            <span className="text-sm text-foreground">{feature}</span>
-                                        </li>
-                                    ))}
-                                    {plan.notIncluded.map((feature, featureIndex) => (
-                                        <li key={`not-${featureIndex}`} className="flex items-center gap-3">
-                                            <svg className="w-5 h-5 text-muted-foreground/30 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                            </svg>
-                                            <span className="text-sm text-muted-foreground/50">{feature}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <Button
-                                    className={`w-full ${plan.popular ? "bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 border-0" : ""}`}
-                                    variant={plan.popular ? "default" : "outline"}
-                                    size="lg"
-                                    asChild
-                                >
-                                    <Link href={plan.href}>{plan.cta}</Link>
-                                </Button>
-                            </Card>
-                        ))}
-                    </div>
-
-                    <div className="text-center mt-12">
-                        <p className="text-muted-foreground text-sm">
-                            ℹ️ Billing is not live. Paid tiers are shown as a roadmap only.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* FAQ */}
-            <section className="py-20 bg-muted/30">
-                <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
-                        Frequently Asked Questions
+      {/* Cards */}
+      <section className="pb-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {plans.map((plan) => (
+              <div
+                key={plan.name}
+                className={`surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${
+                  plan.highlighted
+                    ? "border-primary/45 ring-1 ring-primary/15"
+                    : ""
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <h2 className="text-lg font-semibold text-foreground tracking-tight">
+                      {plan.name}
                     </h2>
-                    <div className="space-y-6">
-                        {faqItems.map((item, index) => (
-                            <div key={index} className="bg-card rounded-xl p-6 border border-border/50">
-                                <h3 className="font-semibold text-foreground mb-2">{item.question}</h3>
-                                <p className="text-muted-foreground text-sm">{item.answer}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+                    <span
+                      className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
+                        plan.highlighted
+                          ? "bg-primary/10 text-primary border-primary/25"
+                          : "bg-secondary text-muted-foreground border-border"
+                      }`}
+                    >
+                      {plan.badge}
+                    </span>
+                  </div>
 
-            <Footer />
-        </main>
-    );
+                  <div className="flex items-baseline gap-1.5 tabular-nums">
+                    <span className="text-4xl font-semibold tracking-tight text-foreground">
+                      {plan.price}
+                    </span>
+                    <span className="text-xs font-mono text-muted-foreground">
+                      {plan.period}
+                    </span>
+                  </div>
+                  <p className="text-xs font-mono text-muted-foreground mt-1 tabular-nums">
+                    {plan.priceInr}
+                    {plan.period !== "forever" ? "/mo" : ""}
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-3 mb-6">
+                    {plan.description}
+                  </p>
+
+                  <ul className="space-y-2.5 pt-5 border-t border-border/70">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-center gap-2.5 text-sm text-foreground"
+                      >
+                        <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                    {plan.notIncluded.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-center gap-2.5 text-sm text-muted-foreground/60"
+                      >
+                        <Minus className="w-4 h-4 text-muted-foreground/40 shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-8">
+                  <Button
+                    className={`w-full h-10 rounded-full text-sm font-medium ${
+                      plan.highlighted
+                        ? "apple-button-prominent"
+                        : "apple-glass-pill"
+                    }`}
+                    variant={plan.highlighted ? "default" : "outline"}
+                    asChild
+                  >
+                    <Link
+                      href={plan.href}
+                      className="flex items-center justify-center gap-2"
+                    >
+                      {plan.cta}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <Info className="w-4 h-4 text-primary shrink-0" />
+            <span>
+              Billing is not live. Paid tiers are shown for roadmap clarity only.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 border-t border-border/60 bg-secondary/20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-center mb-10">
+            Pricing FAQ
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {faqItems.map((item) => (
+              <div key={item.question} className="surface-card rounded-2xl p-6">
+                <h3 className="font-semibold text-sm text-foreground mb-2">
+                  {item.question}
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
 }

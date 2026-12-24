@@ -1,179 +1,191 @@
 "use client";
 
-import { 
-  Terminal, 
-  Cpu, 
-  Zap, 
-  TrendingUp, 
-  Layers, 
-  ShieldCheck, 
-  CheckCircle2, 
-  Flame, 
-  Code2, 
-  Compass, 
-  BarChart3,
+import {
+  Terminal,
+  Cpu,
+  TrendingUp,
   Lightbulb,
-  ArrowRight
+  ShieldCheck,
 } from "lucide-react";
 
 export default function Features() {
   return (
-    <section id="features" className="py-20 md:py-28 border-b border-border/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-xs font-mono text-muted-foreground mb-4">
-            <Layers className="w-3.5 h-3.5 text-indigo-500" />
-            <span>Architecture & Capabilities</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">
-            Engineered for algorithmic mastery.
+    <section id="features" className="py-20 md:py-28 border-b border-border/60">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
+            Capabilities
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-4">
+            Engineered for deliberate practice.
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Eliminate the guesswork of interview prep with structured data pipelines, automated diagnosis, and targeted execution.
+            Replace stale spreadsheets with live multi-platform tracking,
+            automated gap analysis, and guided hints.
           </p>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Card 1: Multi-Platform (Spans 2 cols on lg) */}
-          <div className="lg:col-span-2 obsidian-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+        {/* Clean Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Card 1 */}
+          <div className="lg:col-span-2 surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5">
                 <Terminal className="w-5 h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">
-                Unified Multi-Platform Telemetry
+              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
+                Unified Multi-Platform Sync
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mb-6">
-                Connect your public handles from LeetCode and Codeforces. ClipFlow aggregates your complete solve history, 
-                contest submissions, and difficulty distributions into a single, clean telemetry pipeline without requiring credentials.
+                Connect your public handles from LeetCode and Codeforces.
+                ClipFlow pulls solve counts, difficulty distributions, and
+                contest standings into one workspace without asking for
+                passwords.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-border/60 font-mono text-xs">
-              <div className="p-3 rounded-lg bg-secondary/50 border border-border/50">
-                <span className="text-muted-foreground block text-[11px]">LeetCode Sync</span>
-                <span className="text-foreground font-semibold">GraphQL Engine</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-border/70 text-xs">
+              <div className="p-3.5 rounded-xl surface-inset">
+                <span className="text-muted-foreground block text-[11px] mb-0.5">
+                  LeetCode
+                </span>
+                <span className="text-foreground font-semibold font-mono">
+                  GraphQL API
+                </span>
               </div>
-              <div className="p-3 rounded-lg bg-secondary/50 border border-border/50">
-                <span className="text-muted-foreground block text-[11px]">Codeforces Sync</span>
-                <span className="text-foreground font-semibold">Official REST API</span>
+              <div className="p-3.5 rounded-xl surface-inset">
+                <span className="text-muted-foreground block text-[11px] mb-0.5">
+                  Codeforces
+                </span>
+                <span className="text-foreground font-semibold font-mono">
+                  Official REST API
+                </span>
               </div>
-              <div className="col-span-2 sm:col-span-1 p-3 rounded-lg bg-secondary/50 border border-border/50">
-                <span className="text-muted-foreground block text-[11px]">CodeChef Sync</span>
-                <span className="text-indigo-400 font-semibold">Native Parser</span>
+              <div className="p-3.5 rounded-xl surface-inset">
+                <span className="text-muted-foreground block text-[11px] mb-0.5">
+                  CodeChef
+                </span>
+                <span className="text-amber-600 dark:text-amber-400 font-semibold font-mono">
+                  In Development
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Card 2: AI Pattern Gap Detection */}
-          <div className="obsidian-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Card 2 */}
+          <div className="surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">
+              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
                 Pattern Gap Diagnostics
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                Gemini analyzes your solved breakdown by algorithmic paradigm to spot hidden blind spots—like 
-                lagging behind on Monotonic Stacks, Bitmask DP, or Tree Path Sums.
+                Gemini evaluates your solved tag distribution to flag weak
+                domains like Monotonic Stacks, DP transitions, or graph cycles.
               </p>
             </div>
 
-            <div className="p-3 rounded-lg bg-secondary/50 border border-border/50 font-mono text-xs text-muted-foreground">
-              <div className="flex items-center justify-between text-indigo-400 mb-1">
-                <span>Diagnostic Accuracy</span>
-                <span>94.8%</span>
+            <div className="p-3.5 rounded-xl surface-inset text-xs">
+              <div className="flex items-center justify-between mb-2 tabular-nums">
+                <span className="text-muted-foreground">Skill Tree Depth</span>
+                <span className="text-primary font-mono font-semibold">
+                  6 Core Domains
+                </span>
               </div>
-              <div className="w-full bg-muted h-1.5 rounded-full overflow-hidden">
-                <div className="bg-indigo-500 h-full rounded-full w-[94%]" />
+              <div className="w-full bg-background h-1.5 rounded-full overflow-hidden border border-border/50">
+                <div className="bg-primary h-full rounded-full w-[78%]" />
               </div>
             </div>
           </div>
 
-          {/* Card 3: Contest Rating Progression */}
-          <div className="obsidian-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Card 3 */}
+          <div className="surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-5">
                 <TrendingUp className="w-5 h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">
+              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
                 Contest Rating Trajectory
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Track your rating variance across Codeforces rounds and LeetCode bi-weekly contests. Measure your true velocity toward Guardian and Specialist tiers.
+                Track rating changes across Codeforces rounds and LeetCode
+                contests, plus daily consistency streaks in Analytics.
               </p>
             </div>
 
-            <div className="mt-6 flex items-center gap-3 font-mono text-xs">
-              <div className="flex items-center gap-1.5 text-emerald-500">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>+142 Rating Delta</span>
-              </div>
-              <span className="text-border">|</span>
-              <span className="text-muted-foreground">Last 6 Contests</span>
+            <div className="mt-6 pt-4 border-t border-border/70 flex items-center gap-2 text-xs font-mono tabular-nums">
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                +142 rating delta
+              </span>
+              <span className="text-border">•</span>
+              <span className="text-muted-foreground">Sample trend</span>
             </div>
           </div>
 
-          {/* Card 4: Progressive Zero-Spoiler Hints */}
-          <div className="obsidian-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Card 4 */}
+          <div className="surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-5">
                 <Lightbulb className="w-5 h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">
-                Zero-Spoiler Progressive Hints
+              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
+                Progressive Hint Ladder
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Stuck on a Hard problem? Receive structured 3-tier nudges: Invariant hint first, Complexity constraint second, Pseudo-code architecture last.
+                Stuck on a hard problem? Unlock hints step by step: intuition
+                first, invariant second, edge cases third, pseudocode last.
               </p>
             </div>
 
             <div className="mt-6 space-y-1.5 font-mono text-[11px]">
-              <div className="px-2.5 py-1 rounded bg-secondary/80 text-muted-foreground border border-border/50">
-                Level 1: Core Mathematical Invariant
+              <div className="px-3 py-1.5 rounded-lg surface-inset text-muted-foreground flex items-center justify-between">
+                <span>T1 • Core Intuition</span>
+                <span className="text-emerald-600 dark:text-emerald-400">0%</span>
               </div>
-              <div className="px-2.5 py-1 rounded bg-secondary/80 text-muted-foreground border border-border/50">
-                Level 2: Time/Space Complexity Boundary
+              <div className="px-3 py-1.5 rounded-lg surface-inset text-muted-foreground flex items-center justify-between">
+                <span>T2 • Invariant</span>
+                <span className="text-primary">25%</span>
               </div>
             </div>
           </div>
 
-          {/* Card 5: Placement & Core Company Alignment (Spans 2 cols on lg) */}
-          <div className="lg:col-span-2 obsidian-card rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+          {/* Card 5 */}
+          <div className="lg:col-span-2 surface-card surface-card-interactive rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-500 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-5">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-2">
-                Placement & Interview Readiness Index
+              <h3 className="text-lg sm:text-xl font-semibold text-foreground tracking-tight mb-2">
+                Domain Readiness Breakdown
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mb-6">
-                Evaluate your problem distribution against verified interview rubrics for top tier tech firms. 
-                Focus on the 70 high-yield patterns that constitute 85% of technical screening rounds.
+                Benchmark your topic distribution across the high-frequency
+                patterns behind technical screens so your next practice hour
+                targets the weakest link.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-border/60 font-mono text-xs">
-              <div className="p-2.5 rounded-lg bg-secondary/40 border border-border/40 text-center">
-                <span className="text-muted-foreground block text-[10px]">Google Core</span>
-                <span className="text-emerald-500 font-bold">88% Ready</span>
-              </div>
-              <div className="p-2.5 rounded-lg bg-secondary/40 border border-border/40 text-center">
-                <span className="text-muted-foreground block text-[10px]">Amazon High-Yield</span>
-                <span className="text-emerald-500 font-bold">92% Ready</span>
-              </div>
-              <div className="p-2.5 rounded-lg bg-secondary/40 border border-border/40 text-center">
-                <span className="text-muted-foreground block text-[10px]">Meta Dynamic Prog</span>
-                <span className="text-amber-500 font-bold">74% Ready</span>
-              </div>
-              <div className="p-2.5 rounded-lg bg-secondary/40 border border-border/40 text-center">
-                <span className="text-muted-foreground block text-[10px]">Uber Graphs & DSU</span>
-                <span className="text-emerald-500 font-bold">86% Ready</span>
-              </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-border/70 text-xs tabular-nums">
+              {[
+                { label: "Greedy", value: "88%", color: "text-emerald-600 dark:text-emerald-400" },
+                { label: "Graphs & DSU", value: "82%", color: "text-emerald-600 dark:text-emerald-400" },
+                { label: "Dynamic Prog.", value: "68%", color: "text-amber-600 dark:text-amber-400" },
+                { label: "Monotonic Stack", value: "31%", color: "text-rose-600 dark:text-rose-400" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="p-3 rounded-xl surface-inset text-center"
+                >
+                  <span className="text-muted-foreground block text-[11px] mb-0.5">
+                    {item.label}
+                  </span>
+                  <span className={`font-mono font-semibold ${item.color}`}>
+                    {item.value}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

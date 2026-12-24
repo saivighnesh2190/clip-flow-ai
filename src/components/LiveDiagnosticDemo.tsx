@@ -1,19 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { 
-  Cpu, 
-  Sparkles, 
-  CheckCircle2, 
-  Terminal, 
-  Layers, 
-  TrendingUp, 
-  ArrowRight,
-  Code2,
-  Clock,
-  ShieldCheck,
-  Target
-} from "lucide-react";
+import { AlertTriangle, Lightbulb, Clock } from "lucide-react";
 
 interface TopicDiagnostic {
   topic: string;
@@ -24,7 +12,7 @@ interface TopicDiagnostic {
   targetDrills: {
     id: string;
     title: string;
-    difficulty: "EASY" | "MEDIUM" | "HARD";
+    difficulty: "MEDIUM" | "HARD";
     timeTarget: string;
     keyIdea: string;
   }[];
@@ -35,183 +23,285 @@ const diagnosticsData: Record<string, TopicDiagnostic> = {
     topic: "Monotonic Stack & Deque",
     category: "Arrays & Stacks",
     interviewWeight: "High (Google, Meta, Uber)",
-    typicalMistake: "Falling back to O(N²) nested loops because indices were not stored alongside values.",
-    optimalMindset: "Maintain invariant: elements inside the stack are strictly increasing or decreasing. A pop signifies an element has found its 'next greater' or boundary.",
+    typicalMistake:
+      "Falling back to O(N²) nested loops because indices were not stored alongside values.",
+    optimalMindset:
+      "Maintain the invariant that elements inside the stack stay strictly increasing or decreasing. Each pop resolves a boundary or next-greater element.",
     targetDrills: [
-      { id: "LC 739", title: "Daily Temperatures", difficulty: "MEDIUM", timeTarget: "15 min", keyIdea: "Decreasing monotonic stack storing index differences" },
-      { id: "LC 84", title: "Largest Rectangle in Histogram", difficulty: "HARD", timeTarget: "25 min", keyIdea: "Compute left and right smaller boundaries with a single pass" },
-      { id: "LC 239", title: "Sliding Window Maximum", difficulty: "HARD", timeTarget: "25 min", keyIdea: "Monotonic deque removing out-of-window front elements" }
-    ]
+      {
+        id: "LC 739",
+        title: "Daily Temperatures",
+        difficulty: "MEDIUM",
+        timeTarget: "15 min",
+        keyIdea: "Decreasing monotonic stack storing index differences",
+      },
+      {
+        id: "LC 84",
+        title: "Largest Rectangle in Histogram",
+        difficulty: "HARD",
+        timeTarget: "25 min",
+        keyIdea: "Compute left and right smaller boundaries in a single pass",
+      },
+      {
+        id: "LC 239",
+        title: "Sliding Window Maximum",
+        difficulty: "HARD",
+        timeTarget: "25 min",
+        keyIdea: "Monotonic deque evicting out-of-window front indices",
+      },
+    ],
   },
   "binary-search": {
     topic: "Binary Search on Answer Space",
     category: "Searching & Optimization",
     interviewWeight: "Very High (Google, Amazon, Bloomberg)",
-    typicalMistake: "Confining binary search to sorted arrays instead of recognizing monotonic predicate functions f(x) -> boolean.",
-    optimalMindset: "If answer x satisfies f(x) and f is monotonically non-decreasing, the optimal answer can be searched in O(log(High - Low)).",
+    typicalMistake:
+      "Confining binary search to sorted arrays instead of spotting monotonic predicate functions f(x) -> boolean.",
+    optimalMindset:
+      "Whenever a feasible answer x stays feasible for larger values, search the minimum valid answer in O(log(High - Low)).",
     targetDrills: [
-      { id: "LC 875", title: "Koko Eating Bananas", difficulty: "MEDIUM", timeTarget: "15 min", keyIdea: "Search speed k in range [1, max(piles)], test feasibility in O(N)" },
-      { id: "LC 1011", title: "Capacity To Ship Packages Within D Days", difficulty: "MEDIUM", timeTarget: "18 min", keyIdea: "Feasibility function f(capacity) checking ship day count <= D" },
-      { id: "LC 410", title: "Split Array Largest Sum", difficulty: "HARD", timeTarget: "25 min", keyIdea: "Binary search maximum sum threshold with greedy chunking" }
-    ]
+      {
+        id: "LC 875",
+        title: "Koko Eating Bananas",
+        difficulty: "MEDIUM",
+        timeTarget: "15 min",
+        keyIdea: "Search speed k in [1, max(piles)], verify feasibility in O(N)",
+      },
+      {
+        id: "LC 1011",
+        title: "Capacity To Ship Packages Within D Days",
+        difficulty: "MEDIUM",
+        timeTarget: "18 min",
+        keyIdea: "Predicate checks whether shipping days remain ≤ D",
+      },
+      {
+        id: "LC 410",
+        title: "Split Array Largest Sum",
+        difficulty: "HARD",
+        timeTarget: "25 min",
+        keyIdea: "Binary search max subarray sum using greedy partitioning",
+      },
+    ],
   },
   "dynamic-programming": {
     topic: "Multidimensional & State DP",
     category: "Dynamic Programming",
     interviewWeight: "Critical (Goldman Sachs, Google, Atlassian)",
-    typicalMistake: "Jumping directly into tabulation before writing down the recurrence relation and base conditions.",
-    optimalMindset: "First formulate pure recursive state f(i, j, state). Cache it with memoization. Once verified, invert to iterative bottom-up table to optimize space.",
+    typicalMistake:
+      "Jumping straight into bottom-up tables before defining the recurrence relation and base cases.",
+    optimalMindset:
+      "Write the recursive state f(i, j, state) first, add memoization to verify transitions, then invert to an iterative table to reduce space.",
     targetDrills: [
-      { id: "LC 1143", title: "Longest Common Subsequence", difficulty: "MEDIUM", timeTarget: "20 min", keyIdea: "2D grid state dp[i][j] comparing string heads with 1-character shifts" },
-      { id: "LC 300", title: "Longest Increasing Subsequence", difficulty: "MEDIUM", timeTarget: "18 min", keyIdea: "O(N log N) patience sorting via binary search on tail array" },
-      { id: "LC 72", title: "Edit Distance", difficulty: "HARD", timeTarget: "30 min", keyIdea: "Three-way transition: insert, delete, or replace character" }
-    ]
+      {
+        id: "LC 1143",
+        title: "Longest Common Subsequence",
+        difficulty: "MEDIUM",
+        timeTarget: "20 min",
+        keyIdea: "2D grid state dp[i][j] advancing matching string heads",
+      },
+      {
+        id: "LC 300",
+        title: "Longest Increasing Subsequence",
+        difficulty: "MEDIUM",
+        timeTarget: "18 min",
+        keyIdea: "O(N log N) patience sorting via binary search on tails",
+      },
+      {
+        id: "LC 72",
+        title: "Edit Distance",
+        difficulty: "HARD",
+        timeTarget: "30 min",
+        keyIdea: "Three-way transition: insert, delete, or replace character",
+      },
+    ],
   },
-  "graphs": {
+  graphs: {
     topic: "Topological Sort & Disjoint Set Union",
     category: "Graph Theory",
     interviewWeight: "High (Microsoft, Amazon, Apple)",
-    typicalMistake: "Using naive DFS for cycle detection in directed graphs without maintaining a recursion visiting stack.",
-    optimalMindset: "For dependency ordering, use Kahn's in-degree BFS algorithm. For connected components and dynamic merging, use DSU with path compression and union by rank.",
+    typicalMistake:
+      "Running naive DFS for cycle detection in directed graphs without tracking the active recursion stack.",
+    optimalMindset:
+      "Use Kahn's in-degree BFS for dependency ordering. Use DSU with path compression and union by rank for dynamic connectivity.",
     targetDrills: [
-      { id: "LC 207", title: "Course Schedule", difficulty: "MEDIUM", timeTarget: "18 min", keyIdea: "Cycle detection via in-degree counting in Kahn's algorithm" },
-      { id: "LC 684", title: "Redundant Connection", difficulty: "MEDIUM", timeTarget: "15 min", keyIdea: "DSU find-parent check: if parents match, edge creates a cycle" },
-      { id: "LC 269", title: "Alien Dictionary", difficulty: "HARD", timeTarget: "28 min", keyIdea: "Build directed graph from adjacent word prefixes, run topo sort" }
-    ]
-  }
+      {
+        id: "LC 207",
+        title: "Course Schedule",
+        difficulty: "MEDIUM",
+        timeTarget: "18 min",
+        keyIdea: "Cycle detection via in-degree reduction in Kahn's algorithm",
+      },
+      {
+        id: "LC 684",
+        title: "Redundant Connection",
+        difficulty: "MEDIUM",
+        timeTarget: "15 min",
+        keyIdea: "DSU find-parent check: matching roots reveal a cycle",
+      },
+      {
+        id: "LC 269",
+        title: "Alien Dictionary",
+        difficulty: "HARD",
+        timeTarget: "28 min",
+        keyIdea: "Build directed edges from adjacent words, then topo sort",
+      },
+    ],
+  },
 };
+
+const topicTabs = [
+  { id: "monotonic-stack", label: "Monotonic Stack" },
+  { id: "binary-search", label: "Binary Search" },
+  { id: "dynamic-programming", label: "State DP" },
+  { id: "graphs", label: "Topo Sort & DSU" },
+];
 
 export default function LiveDiagnosticDemo() {
   const [selectedKey, setSelectedKey] = useState<string>("monotonic-stack");
   const diagnostic = diagnosticsData[selectedKey];
 
   return (
-    <section id="diagnostic-demo" className="py-20 md:py-28 border-b border-border/40 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-border text-xs font-mono text-muted-foreground mb-4">
-            <Cpu className="w-3.5 h-3.5 text-indigo-500" />
-            <span>Interactive Simulator</span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">
-            Test the algorithmic diagnostic engine.
+    <section
+      id="diagnostic-demo"
+      className="py-20 md:py-28 border-b border-border/60"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
+            Interactive Preview
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-4">
+            Test the diagnostic engine.
           </h2>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
-            Select an interview topic below to see how ClipFlow synthesizes weakness telemetry, 
-            identifies the core misconception, and generates a structured drill path.
+            Pick an algorithmic pattern below to inspect how ClipFlow pinpoints
+            common mistakes and builds a focused drill ladder.
           </p>
         </div>
 
-        {/* Interactive Topic Selector Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-          {[
-            { id: "monotonic-stack", label: "Monotonic Stack" },
-            { id: "binary-search", label: "Binary Search on Answer" },
-            { id: "dynamic-programming", label: "State Dynamic Programming" },
-            { id: "graphs", label: "Topological Sort & DSU" },
-          ].map((topic) => (
-            <button
-              key={topic.id}
-              onClick={() => setSelectedKey(topic.id)}
-              className={`px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
-                selectedKey === topic.id
-                  ? "bg-foreground text-background shadow-sm scale-102"
-                  : "bg-secondary/70 text-muted-foreground hover:text-foreground hover:bg-muted border border-border/50"
-              }`}
-            >
-              {topic.label}
-            </button>
-          ))}
+        {/* Segmented Topic Switcher */}
+        <div className="flex justify-center mb-8">
+          <div
+            className="tactical-switcher inline-flex flex-wrap items-center justify-center gap-1"
+            role="tablist"
+            aria-label="Diagnostic topics"
+          >
+            {topicTabs.map((topic) => {
+              const active = selectedKey === topic.id;
+              return (
+                <button
+                  key={topic.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedKey(topic.id)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                    active
+                      ? "apple-button-prominent text-white shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {topic.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Diagnostic Output Card */}
-        <div className="obsidian-card rounded-xl p-6 md:p-8 max-w-4xl mx-auto">
-          {/* Card Top Metadata */}
+        {/* Output Surface Card */}
+        <div
+          key={selectedKey}
+          className="surface-card rounded-2xl p-6 sm:p-8 animate-fade-in"
+        >
+          {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
             <div>
-              <div className="flex items-center gap-2.5 mb-1">
-                <span className="text-base font-semibold text-foreground">
+              <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
+                <h3 className="text-lg font-semibold text-foreground tracking-tight">
                   {diagnostic.topic}
-                </span>
-                <span className="text-xs font-mono px-2 py-0.5 rounded bg-secondary text-muted-foreground border border-border">
+                </h3>
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-secondary text-muted-foreground border border-border">
                   {diagnostic.category}
                 </span>
               </div>
-              <p className="text-xs font-mono text-indigo-500 font-medium">
-                Interview Weighting: {diagnostic.interviewWeight}
+              <p className="text-xs text-primary font-medium">
+                Interview weight: {diagnostic.interviewWeight}
               </p>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>Automated Drill Ready</span>
-            </div>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-600 dark:text-emerald-400 self-start sm:self-auto shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              Drill Ready
+            </span>
           </div>
 
-          {/* Core Misconception & Mindset Breakdown */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-6 border-b border-border">
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-rose-400">
-                <span>⚠️ Common Pitfall Diagnosed:</span>
+          {/* Pitfall vs Intuitive Model */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-6 border-b border-border">
+            <div className="p-4 rounded-xl surface-inset space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">
+                <AlertTriangle className="w-3.5 h-3.5" />
+                <span>Common Pitfall</span>
               </div>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {diagnostic.typicalMistake}
               </p>
             </div>
 
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-400">
-                <span>💡 Correct Intuitive Model:</span>
+            <div className="p-4 rounded-xl surface-inset space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                <Lightbulb className="w-3.5 h-3.5" />
+                <span>Optimal Mental Model</span>
               </div>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {diagnostic.optimalMindset}
               </p>
             </div>
           </div>
 
-          {/* Generated High-Yield Practice Queue */}
+          {/* Drill Ladder */}
           <div className="pt-6">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-4">
-              Curated Targeted Practice Drill (3-Stage Ladder)
+            <h4 className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-4">
+              Targeted 3-Problem Progression
             </h4>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {diagnostic.targetDrills.map((drill, idx) => (
-                <div 
+                <div
                   key={drill.id}
-                  className="p-3.5 rounded-lg bg-secondary/40 border border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-indigo-500/40 transition-colors"
+                  className="p-4 rounded-xl surface-inset flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-primary/35 transition-colors"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs font-mono font-bold text-muted-foreground w-6">
+                  <div className="flex items-start sm:items-center gap-3.5">
+                    <span className="text-xs font-mono font-semibold text-muted-foreground w-6 tabular-nums pt-0.5 sm:pt-0">
                       0{idx + 1}
                     </span>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-semibold text-foreground">
-                          {drill.id}: {drill.title}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-semibold text-foreground">
+                          <span className="font-mono text-muted-foreground font-medium mr-1.5">
+                            {drill.id}
+                          </span>
+                          {drill.title}
                         </span>
-                        <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-semibold ${
-                          drill.difficulty === "HARD"
-                            ? "bg-rose-500/10 text-rose-400 border border-rose-500/20"
-                            : "bg-amber-500/10 text-amber-500 border border-amber-500/20"
-                        }`}>
+                        <span
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold ${
+                            drill.difficulty === "HARD"
+                              ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
+                              : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20"
+                          }`}
+                        >
                           {drill.difficulty}
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Key idea: {drill.keyIdea}
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {drill.keyIdea}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground self-end sm:self-center">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5" />
-                      {drill.timeTarget}
-                    </span>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground tabular-nums self-end sm:self-center shrink-0">
+                    <Clock className="w-3.5 h-3.5" />
+                    {drill.timeTarget}
+                  </span>
                 </div>
               ))}
             </div>

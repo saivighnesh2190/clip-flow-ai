@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground antialiased selection:bg-indigo-500/20 selection:text-indigo-400">
+    <main className="min-h-screen apple-canvas-ambient text-foreground antialiased selection:bg-primary/20 selection:text-primary">
       <Navbar />
       <Hero />
       <SocialProof />

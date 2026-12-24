@@ -10,9 +10,9 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          "border-white/20 bg-primary/90 text-primary-foreground backdrop-blur-md",
+          "border-primary/30 bg-primary text-primary-foreground",
         secondary:
-          "border-white/10 bg-secondary/80 text-secondary-foreground backdrop-blur-md",
+          "border-border bg-secondary text-secondary-foreground",
         destructive:
           "border-rose-500/20 bg-rose-500/10 text-rose-500 backdrop-blur-md",
         outline:

@@ -16,13 +16,23 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ClipFlow — The High-Craft DSA Progress Intelligence Platform",
-  description: "Unified telemetry across LeetCode, Codeforces, and CodeChef. Automated pattern-gap diagnostics, real-time rating tracking, and zero-spoiler AI drills.",
-  keywords: ["DSA", "LeetCode", "Codeforces", "CodeChef", "algorithmic interview", "AI DSA tracker", "competitive programming"],
+  title: "ClipFlow — DSA Progress Intelligence & Pattern Diagnostics",
+  description:
+    "Unified telemetry across LeetCode and Codeforces. Automated pattern-gap diagnostics, contest rating tracking, and progressive zero-spoiler AI drills.",
+  keywords: [
+    "DSA",
+    "LeetCode",
+    "Codeforces",
+    "CodeChef",
+    "algorithmic interview",
+    "AI DSA tracker",
+    "competitive programming",
+  ],
   authors: [{ name: "N Sai Vighnesh" }],
   openGraph: {
-    title: "ClipFlow — The High-Craft DSA Progress Intelligence Platform",
-    description: "Unified telemetry across LeetCode, Codeforces, and CodeChef. Automated pattern-gap diagnostics.",
+    title: "ClipFlow — DSA Progress Intelligence & Pattern Diagnostics",
+    description:
+      "Unified telemetry across LeetCode and Codeforces with automated pattern-gap diagnostics.",
     type: "website",
   },
 };
@@ -34,7 +44,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased apple-canvas-ambient text-foreground min-h-screen selection:bg-blue-500/20 selection:text-blue-400`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased apple-canvas-ambient text-foreground min-h-screen selection:bg-primary/20 selection:text-primary`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

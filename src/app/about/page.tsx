@@ -1,155 +1,163 @@
 import { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Card } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Target, Lock, Globe, Code2 } from "lucide-react";
 
 export const metadata: Metadata = {
-    title: "About - ClipFlow",
-    description: "Learn about our mission to help every coder master data structures and algorithms.",
+  title: "About — ClipFlow",
+  description:
+    "Learn about the open-source student project built to make DSA practice measurable.",
 };
 
-const team = [
-    {
-        name: "N Sai Vighnesh",
-        role: "Developer",
-        avatar: "SV",
-        bio: "Computer Science student at KL University. Built ClipFlow end to end - Next.js frontend, Supabase backend, and the Gemini-powered insight layer.",
-    },
-];
-
 const stats = [
-    { number: "2", label: "Platforms Integrated" },
-    { number: "Next.js 15", label: "Framework" },
-    { number: "Gemini", label: "AI Model" },
-    { number: "Open Source", label: "License" },
+  { number: "2 Live", label: "Platforms Integrated" },
+  { number: "Next.js 16", label: "Framework" },
+  { number: "Gemini", label: "AI Model" },
+  { number: "Open Source", label: "License" },
 ];
 
 const values = [
-    {
-        title: "Student-First",
-        description: "Every decision starts with 'How does this help students learn better?'",
-        icon: "🎯",
-    },
-    {
-        title: "Data Privacy",
-        description: "Your progress data is yours. We never sell it, and you can delete it anytime.",
-        icon: "🔒",
-    },
-    {
-        title: "Free to Use",
-        description: "Core tracking and analytics are free. No paywall on the features that matter for practice.",
-        icon: "🌍",
-    },
-    {
-        title: "Open Source",
-        description: "The full codebase is public on GitHub. Read it, fork it, or open an issue.",
-        icon: "💬",
-    },
+  {
+    title: "Student-First",
+    description:
+      "Every decision starts with how to make deliberate practice clearer and less stressful.",
+    icon: Target,
+  },
+  {
+    title: "Privacy by Default",
+    description:
+      "Public handles only—no passwords collected, and Gemini keys are stored encrypted.",
+    icon: Lock,
+  },
+  {
+    title: "Free Core Access",
+    description:
+      "Tracking, skill breakdowns, and analytics stay free without paywalls on essentials.",
+    icon: Globe,
+  },
+  {
+    title: "Open Source",
+    description:
+      "The full codebase is public on GitHub. Read it, fork it, or suggest improvements.",
+    icon: Code2,
+  },
 ];
 
 export default function AboutPage() {
-    return (
-        <main className="min-h-screen">
-            <Navbar />
+  return (
+    <main className="min-h-screen apple-canvas-ambient text-foreground">
+      <Navbar />
 
-            {/* Hero */}
-            <section className="pt-32 pb-16 md:pt-40 md:pb-24 relative overflow-hidden">
-                <div className="absolute inset-0 gradient-purple opacity-20" />
-                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                        About Us
-                    </span>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
-                        A student project to make <span className="gradient-text">DSA practice measurable</span>
-                    </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-                        ClipFlow is an independent, open-source project built by a student, for students.
-                        The goal is simple: make DSA practice measurable without paying for a bootcamp
-                        or maintaining yet another spreadsheet.
-                    </p>
+      <section className="pt-28 pb-14 md:pt-36 md:pb-20 border-b border-border/60">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-xs font-medium uppercase tracking-wider text-primary mb-3">
+            About
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.035em] text-foreground mb-5">
+            Making DSA practice measurable.
+          </h1>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            ClipFlow is an independent, open-source project built to replace
+            messy spreadsheets with clear multi-platform analytics and guided
+            practice.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-12 bg-secondary/25 border-b border-border/60">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground tabular-nums">
+                  {stat.number}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 border-b border-border/60">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-6 text-center">
+            The Story
+          </h2>
+          <div className="space-y-4 text-muted-foreground text-sm sm:text-base leading-relaxed">
+            <p>
+              ClipFlow started as a personal itch. Preparing for campus
+              placements meant solving problems on LeetCode and competing on
+              Codeforces, while progress lived in two separate profile tabs and
+              a stale spreadsheet.
+            </p>
+            <p>
+              The harder question was never how many total problems were solved,
+              but what to practice next—which algorithmic patterns were genuinely
+              weak versus just feeling unfamiliar.
+            </p>
+            <p>
+              So ClipFlow brings public profile telemetry into one workspace,
+              tracks rating and streak trends over time, and pairs Gemini with a
+              progressive hint ladder so practice stays thoughtful.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-20 bg-secondary/25 border-b border-border/60">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground mb-10 text-center">
+            Core Principles
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {values.map((value) => {
+              const Icon = value.icon;
+              return (
+                <div
+                  key={value.title}
+                  className="surface-card rounded-2xl p-6 text-center"
+                >
+                  <div className="w-10 h-10 mx-auto rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-4">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-semibold text-sm text-foreground mb-2">
+                    {value.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {value.description}
+                  </p>
                 </div>
-            </section>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-            {/* Stats */}
-            <section className="py-16 bg-muted/30">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                        {stats.map((stat, index) => (
-                            <div key={index} className="text-center">
-                                <p className="text-2xl md:text-3xl font-bold text-foreground">{stat.number}</p>
-                                <p className="text-muted-foreground mt-1">{stat.label}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+      <section className="py-16 md:py-20">
+        <div className="max-w-md mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-8">
+            Built By
+          </h2>
+          <div className="surface-card rounded-2xl p-7">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-mono font-semibold text-lg">
+              SV
+            </div>
+            <h3 className="font-semibold text-base text-foreground">
+              N Sai Vighnesh
+            </h3>
+            <p className="text-xs text-primary font-medium mt-0.5 mb-3">
+              Creator &amp; Developer
+            </p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Computer Science student at KL University. Built ClipFlow end to
+              end with Next.js, Supabase, and the Gemini API.
+            </p>
+          </div>
+        </div>
+      </section>
 
-            {/* Story */}
-            <section className="py-20">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">Our Story</h2>
-                    <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
-                        <p>
-                            ClipFlow started as a personal problem. Preparing for campus placements meant solving
-                            problems on LeetCode and competing on Codeforces, but progress lived in two separate
-                            profile pages and a messy spreadsheet.
-                        </p>
-                        <p>
-                            Spreadsheets got stale fast, and the harder question was never answered: what should I
-                            practice next? Am I actually weak in graphs, or does it just feel that way?
-                        </p>
-                        <p>
-                            So I built ClipFlow — a single dashboard that pulls public profile data from both
-                            platforms, charts progress over time, and uses the Gemini API to turn that raw history
-                            into concrete practice suggestions.
-                        </p>
-                        <p>
-                            It is a working project under active development, not a company. The full source is on
-                            GitHub, and feedback or contributions are welcome.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* Values */}
-            <section className="py-20 bg-muted/30">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-12 text-center">Our Values</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {values.map((value, index) => (
-                            <Card key={index} className="p-6 border-border/50 text-center">
-                                <div className="text-4xl mb-4">{value.icon}</div>
-                                <h3 className="font-semibold text-foreground mb-2">{value.title}</h3>
-                                <p className="text-muted-foreground text-sm">{value.description}</p>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Team */}
-            <section className="py-20">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-12 text-center">Who Built This</h2>
-                    <div className="grid grid-cols-1 max-w-md mx-auto gap-8">
-                        {team.map((member, index) => (
-                            <Card key={index} className="p-6 border-border/50 text-center hover:shadow-lg transition-shadow">
-                                <Avatar className="w-20 h-20 mx-auto mb-4">
-                                    <AvatarFallback className="bg-gradient-to-br from-purple-start to-purple-end text-foreground font-bold text-xl">
-                                        {member.avatar}
-                                    </AvatarFallback>
-                                </Avatar>
-                                <h3 className="font-semibold text-foreground">{member.name}</h3>
-                                <p className="text-primary text-sm mb-2">{member.role}</p>
-                                <p className="text-muted-foreground text-sm">{member.bio}</p>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <Footer />
-        </main>
-    );
+      <Footer />
+    </main>
+  );
 }

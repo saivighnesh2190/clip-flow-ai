@@ -1,103 +1,88 @@
 "use client";
 
-import { 
-  Terminal, 
-  Code2, 
-  Cpu, 
-  Shield, 
-  GitBranch, 
-  Database,
-  Layers,
-  Sparkles
-} from "lucide-react";
-
 const stats = [
-  { value: "400+", label: "Verified Problem Patterns" },
-  { value: "0ms", label: "Credential Exposure (Public Telemetry)" },
-  { value: "14", label: "Core Algorithmic Classifications" },
-  { value: "100%", label: "Free & Open Source on GitHub" },
+  { value: "2 Live", label: "Platform Integrations" },
+  { value: "0", label: "Passwords Stored" },
+  { value: "4-Tier", label: "Progressive Hint Ladder" },
+  { value: "100%", label: "Free & Open Source" },
 ];
 
 const platforms = [
   {
     name: "LeetCode",
-    type: "GraphQL Sync",
-    status: "Live & Active",
-    statusColor: "text-emerald-500",
-    badge: "LC API"
+    type: "GraphQL API",
+    status: "Live",
+    dotClass: "bg-emerald-500",
+    statusClass: "text-emerald-600 dark:text-emerald-400",
+    badge: "LC",
   },
   {
     name: "Codeforces",
-    type: "Contest REST API",
-    status: "Live & Active",
-    statusColor: "text-emerald-500",
-    badge: "CF API"
+    type: "Official REST API",
+    status: "Live",
+    dotClass: "bg-emerald-500",
+    statusClass: "text-emerald-600 dark:text-emerald-400",
+    badge: "CF",
   },
   {
     name: "CodeChef",
     type: "Rankings Parser",
-    status: "In Staging",
-    statusColor: "text-amber-500",
-    badge: "CC Beta"
+    status: "In Progress",
+    dotClass: "bg-amber-500",
+    statusClass: "text-amber-600 dark:text-amber-400",
+    badge: "CC",
   },
   {
-    name: "Gemini 2.5",
-    type: "Algorithmic Diagnostic",
-    status: "Production",
-    statusColor: "text-indigo-400",
-    badge: "Google AI"
-  }
+    name: "Google Gemini",
+    type: "Diagnostic Engine",
+    status: "BYO Key",
+    dotClass: "bg-primary",
+    statusClass: "text-primary",
+    badge: "AI",
+  },
 ];
 
 export default function SocialProof() {
   return (
-    <section className="py-16 md:py-24 border-b border-border/40 relative bg-secondary/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Platform Integration Ticker */}
-        <div className="text-center mb-10">
-          <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-            Synchronized Platforms & Algorithmic Engines
-          </p>
-        </div>
+    <section className="py-16 md:py-20 border-b border-border/60 bg-secondary/30">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="text-center text-xs font-medium uppercase tracking-wider text-muted-foreground mb-8">
+          Connected Platforms &amp; Engines
+        </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-14">
           {platforms.map((p) => (
             <div
               key={p.name}
-              className="p-4 rounded-xl obsidian-card flex flex-col justify-between hover:border-indigo-500/40 transition-colors"
+              className="p-4 rounded-xl surface-card surface-card-interactive flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono font-bold text-foreground">
+                  <span className="text-sm font-semibold text-foreground">
                     {p.name}
                   </span>
                   <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-secondary text-muted-foreground border border-border">
                     {p.badge}
                   </span>
                 </div>
-                <p className="text-xs text-muted-foreground font-mono">
-                  {p.type}
-                </p>
+                <p className="text-xs text-muted-foreground">{p.type}</p>
               </div>
 
-              <div className="mt-4 pt-2.5 border-t border-border/60 flex items-center gap-1.5 text-[11px] font-mono">
-                <span className={`w-1.5 h-1.5 rounded-full ${p.statusColor === 'text-emerald-500' ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
-                <span className={p.statusColor}>{p.status}</span>
+              <div className="mt-4 pt-3 border-t border-border/70 flex items-center gap-1.5 text-xs font-medium">
+                <span className={`w-1.5 h-1.5 rounded-full ${p.dotClass}`} />
+                <span className={p.statusClass}>{p.status}</span>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Verifiable Architecture Telemetry Facts */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center max-w-5xl mx-auto pt-8 border-t border-border/40">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center max-w-4xl mx-auto pt-8 border-t border-border/60">
           {stats.map((s) => (
-            <div key={s.label} className="p-3">
-              <div className="text-2xl sm:text-3xl font-bold font-mono text-foreground mb-1">
+            <div key={s.label}>
+              <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground tabular-nums mb-1">
                 {s.value}
               </div>
-              <div className="text-xs text-muted-foreground font-mono">
-                {s.label}
-              </div>
+              <div className="text-xs text-muted-foreground">{s.label}</div>
             </div>
           ))}
         </div>
